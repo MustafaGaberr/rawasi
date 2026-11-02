@@ -12,12 +12,12 @@ npm run dev
 Open http://127.0.0.1:3000/ar.
 
 ```sh
-npm run typecheck
-npm run lint
-npm run build
+npm run check
 npm run start
 npm run qa
 ```
+
+`check` runs the type check, ESLint, and production build in order.
 
 The QA script uses a locally installed Chrome browser and checks five viewport widths, page responses, overflow, images, internal links, local filtering, plan interactions and automated accessibility. It saves stakeholder PNGs under `.qa/monthly-report-previews/` and results under `.qa/validation-results.json`.
 
