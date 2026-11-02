@@ -1,0 +1,58 @@
+
+name: Instant Sync to Fork
+
+on:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: sync-to-fork-main
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    if: github.repository_owner == 'MustafaGaberr'
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout original repository
+        uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+          persist-credentials: false
+
+      - name: Sync to new GitHub account
+        env:
+          SYNC_TOKEN: ${{ secrets.FORK_SYNC_TOKEN }}
+        run: |
+          set -euo pipefail
+          : "${SYNC_TOKEN:?Missing FORK_SYNC_TOKEN}"
+
+          REPO_NAME="${GITHUB_REPOSITORY#*/}"
+
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+
+          git remote add destination \
+            "https://x-access-token:${SYNC_TOKEN}@github.com/mustafagaberr3/${REPO_NAME}.git"
+
+          git fetch destination main
+
+          SOURCE_SHA="$(git rev-parse HEAD)"
+
+          git checkout -B fork-sync destination/main
+
+          if ! git merge-base "$SOURCE_SHA" HEAD >/dev/null; then
+            echo "Unrelated histories. Manual initial alignment required."
+            exit 1
+          fi
+
+          git merge --no-edit "$SOURCE_SHA"
+
+          git push destination HEAD:main
