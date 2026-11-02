@@ -1,0 +1,237 @@
+{
+  "passed": true,
+  "viewports": [
+    375,
+    430,
+    768,
+    1024,
+    1440
+  ],
+  "routeChecks": [
+    {
+      "route": "/ar",
+      "width": 375,
+      "overflow": false,
+      "brokenImages": 0
+    },
+    {
+      "route": "/ar/about",
+      "width": 375,
+      "overflow": false,
+      "brokenImages": 0
+    },
+    {
+      "route": "/ar/projects",
+      "width": 375,
+      "overflow": false,
+      "brokenImages": 0
+    },
+    {
+      "route": "/ar/projects/ajdal",
+      "width": 375,
+      "overflow": false,
+      "brokenImages": 0
+    },
+    {
+      "route": "/ar/media",
+      "width": 375,
+      "overflow": false,
+      "brokenImages": 0
+    },
+    {
+      "route": "/ar/media/sample-article",
+      "width": 375,
+      "overflow": false,
+      "brokenImages": 0
+    },
+    {
+      "route": "/ar",
+      "width": 430,
+      "overflow": false,
+      "brokenImages": 0
+    },
+    {
+      "route": "/ar/about",
+      "width": 430,
+      "overflow": false,
+      "brokenImages": 0
+    },
+    {
+      "route": "/ar/projects",
+      "width": 430,
+      "overflow": false,
+      "brokenImages": 0
+    },
+    {
+      "route": "/ar/projects/ajdal",
+      "width": 430,
+      "overflow": false,
+      "brokenImages": 0
+    },
+    {
+      "route": "/ar/media",
+      "width": 430,
+      "overflow": false,
+      "brokenImages": 0
+    },
+    {
+      "route": "/ar/media/sample-article",
+      "width": 430,
+      "overflow": false,
+      "brokenImages": 0
+    },
+    {
+      "route": "/ar",
+      "width": 768,
+      "overflow": false,
+      "brokenImages": 0
+    },
+    {
+      "route": "/ar/about",
+      "width": 768,
+      "overflow": false,
+      "brokenImages": 0
+    },
+    {
+      "route": "/ar/projects",
+      "width": 768,
+      "overflow": false,
+      "brokenImages": 0
+    },
+    {
+      "route": "/ar/projects/ajdal",
+      "width": 768,
+      "overflow": false,
+      "brokenImages": 0
+    },
+    {
+      "route": "/ar/media",
+      "width": 768,
+      "overflow": false,
+      "brokenImages": 0
+    },
+    {
+      "route": "/ar/media/sample-article",
+      "width": 768,
+      "overflow": false,
+      "brokenImages": 0
+    },
+    {
+      "route": "/ar",
+      "width": 1024,
+      "overflow": false,
+      "brokenImages": 0
+    },
+    {
+      "route": "/ar/about",
+      "width": 1024,
+      "overflow": false,
+      "brokenImages": 0
+    },
+    {
+      "route": "/ar/projects",
+      "width": 1024,
+      "overflow": false,
+      "brokenImages": 0
+    },
+    {
+      "route": "/ar/projects/ajdal",
+      "width": 1024,
+      "overflow": false,
+      "brokenImages": 0
+    },
+    {
+      "route": "/ar/media",
+      "width": 1024,
+      "overflow": false,
+      "brokenImages": 0
+    },
+    {
+      "route": "/ar/media/sample-article",
+      "width": 1024,
+      "overflow": false,
+      "brokenImages": 0
+    },
+    {
+      "route": "/ar",
+      "width": 1440,
+      "overflow": false,
+      "brokenImages": 0
+    },
+    {
+      "route": "/ar/about",
+      "width": 1440,
+      "overflow": false,
+      "brokenImages": 0
+    },
+    {
+      "route": "/ar/projects",
+      "width": 1440,
+      "overflow": false,
+      "brokenImages": 0
+    },
+    {
+      "route": "/ar/projects/ajdal",
+      "width": 1440,
+      "overflow": false,
+      "brokenImages": 0
+    },
+    {
+      "route": "/ar/media",
+      "width": 1440,
+      "overflow": false,
+      "brokenImages": 0
+    },
+    {
+      "route": "/ar/media/sample-article",
+      "width": 1440,
+      "overflow": false,
+      "brokenImages": 0
+    }
+  ],
+  "checkedLinks": [
+    "/ar",
+    "/ar/about",
+    "/ar/projects",
+    "/ar/media",
+    "/ar/projects/ajdal",
+    "/ar/projects/abyan-north",
+    "/ar/projects?category=%D8%B3%D9%83%D9%86%D9%8A",
+    "/ar/projects?category=%D9%85%D8%AA%D8%B9%D8%AF%D8%AF%20%D8%A7%D9%84%D8%A7%D8%B3%D8%AA%D8%AE%D8%AF%D8%A7%D9%85%D8%A7%D8%AA",
+    "/ar/projects?category=%D9%84%D9%88%D8%AC%D8%B3%D8%AA%D9%8A",
+    "/ar/media/sample-article?story=human-scale",
+    "/ar/media/sample-article?story=places",
+    "/ar/media/sample-article?story=details",
+    "/ar/projects?category=سكني",
+    "/ar/projects/palm-hills",
+    "/ar/projects/north-industrial",
+    "/ar/projects/rawasi-logistics",
+    "/ar/media/sample-article",
+    "/ar/media/sample-article?story=perspectives"
+  ],
+  "accessibility": "axe WCAG A/AA automated checks passed for six primary pages at 1440px",
+  "behavior": [
+    "project city/category/type filters and empty reset",
+    "category query links",
+    "four media filters",
+    "plot keyboard select and arrow navigation",
+    "plot category/status/search filters",
+    "mobile alternative selection",
+    "touch plot tap",
+    "mobile menu and Escape focus",
+    "reduced motion",
+    "demo contact feedback without POST"
+  ],
+  "browserErrors": [],
+  "screenshots": [
+    "C:\\Users\\Musta\\Desktop\\temp\\basheer\\Rawasi\\Rawasi\\.qa\\monthly-report-previews\\01-homepage-desktop-hero.png",
+    "C:\\Users\\Musta\\Desktop\\temp\\basheer\\Rawasi\\Rawasi\\.qa\\monthly-report-previews\\02-homepage-desktop-full.png",
+    "C:\\Users\\Musta\\Desktop\\temp\\basheer\\Rawasi\\Rawasi\\.qa\\monthly-report-previews\\03-projects-desktop.png",
+    "C:\\Users\\Musta\\Desktop\\temp\\basheer\\Rawasi\\Rawasi\\.qa\\monthly-report-previews\\04-project-detail-desktop.png",
+    "C:\\Users\\Musta\\Desktop\\temp\\basheer\\Rawasi\\Rawasi\\.qa\\monthly-report-previews\\05-masterplan-selected-plot.png",
+    "C:\\Users\\Musta\\Desktop\\temp\\basheer\\Rawasi\\Rawasi\\.qa\\monthly-report-previews\\06-media-center-desktop.png",
+    "C:\\Users\\Musta\\Desktop\\temp\\basheer\\Rawasi\\Rawasi\\.qa\\monthly-report-previews\\07-homepage-mobile.png",
+    "C:\\Users\\Musta\\Desktop\\temp\\basheer\\Rawasi\\Rawasi\\.qa\\monthly-report-previews\\08-about-desktop.png",
+    "C:\\Users\\Musta\\Desktop\\temp\\basheer\\Rawasi\\Rawasi\\.qa\\monthly-report-previews\\09-article-desktop.png"
+  ]
+}

@@ -1,0 +1,9 @@
+{
+  "focus": {
+    "tag": "A",
+    "text": "تخطَّ إلى المحتوى",
+    "outline": "solid"
+  },
+  "motion": "0s",
+  "headingSpacing": true
+}
