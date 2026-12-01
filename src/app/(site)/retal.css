@@ -369,7 +369,7 @@ html{scroll-behavior:smooth}
 .pj-btns a:hover{background:var(--ac2);border-color:var(--ac2);color:#fff}
 .pj-btns a.pj-btn-o{background:transparent;color:var(--ac)}.pj-btns a.pj-btn-o:hover{background:var(--ac);color:#fff;border-color:var(--ac)}
 .pj-gallery{padding-top:70px}
-.rt-hero-headline{font-family:var(--rt-display),var(--rt-font),serif;font-weight:400!important;line-height:1.35;font-size:clamp(60px,10vw,160px)}.rt-hero-headline span{font-weight:400!important}
+.rt-hero-headline{font-family:var(--rt-font),sans-serif;font-weight:700!important;line-height:1.35;font-size:clamp(60px,10vw,160px)}.rt-hero-headline span{font-weight:400!important}
 .rt-hero-headline{overflow:visible}.rt-hero-headline span{display:block;padding:0 .3em;white-space:nowrap}
 .rt-hero-headline{text-shadow:0 2px 6px rgba(8,20,40,.5),0 6px 50px rgba(8,20,40,.7)}.rt-hero-shade{background:linear-gradient(180deg,rgba(8,16,26,.55) 0,rgba(8,16,26,.28) 35%,rgba(8,16,26,.3) 60%,rgba(8,16,26,.7) 100%)}
 
@@ -467,7 +467,7 @@ html{scroll-behavior:smooth}
 /* font stacks: headings and body both IBM Plex Sans Arabic (bold weights for headings, light/regular for body) */
 .rt{--rt-font:var(--font-arabic),"IBM Plex Sans Arabic";--rt-body:var(--rt-font),system-ui,sans-serif;--rt-head:var(--rt-font),system-ui,sans-serif;font-family:var(--rt-body)}
 .rt h1,.rt h2,.rt h3,.rt h4,.rt .rt-h2,.rt .pj-hero h1{font-family:var(--rt-head)}
-.rt .rt-hero-headline{font-family:var(--rt-display),var(--rt-font),serif}
+.rt .rt-hero-headline{font-family:var(--rt-font),sans-serif}
 .rt h1,.rt h2,.rt h3,.rt h4{font-weight:600}
 
 /* GPU transform rail (projects): translate3d track, eased tween + inertia in one rAF loop */
@@ -491,7 +491,7 @@ html{scroll-behavior:smooth}
 .rt-hero-slide{left:0;will-change:transform}
 .rt-hero-logo{display:flex;align-items:center;gap:14px;color:#fff}
 .rt-hero-logo svg{flex:none;filter:drop-shadow(0 2px 10px rgba(0,0,0,.25))}
-.rt-hero-logo strong{display:block;font-family:var(--rt-display),var(--rt-font),serif;font-weight:400;font-size:34px;line-height:1.2;text-shadow:0 2px 14px rgba(0,0,0,.35)}
+.rt-hero-logo strong{display:block;font-family:var(--rt-font),sans-serif;font-weight:700;font-size:34px;line-height:1.2;text-shadow:0 2px 14px rgba(0,0,0,.35)}
 .rt-hero-logo small{display:block;margin-top:2px;font-size:12px;letter-spacing:.04em;opacity:.85;font-weight:300}
 .rt-hero-info{gap:34px}
 .rt-hero-facts{border-top:1px solid rgba(255,255,255,.55)}
