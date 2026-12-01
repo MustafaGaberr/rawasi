@@ -503,3 +503,30 @@ html{scroll-behavior:smooth}
 .rt-card:hover .rt-card-img::after{opacity:1}
 .rt-card .rt-card-img,.rt-card:hover .rt-card-img{transform:none}
 .rt-card .rt-card-img img,.rt-card:hover .rt-card-img img{transform:none!important;transition:none!important;animation:none}
+
+
+/* footer rework: Retal-like order, outlined buttons, stacked social rows */
+.rt-footer{padding:64px 0 28px}
+.rt-footer h4{font-size:16px;font-weight:600;margin:0 0 18px}
+.rt-btn-line{display:inline-flex;align-items:center;gap:8px;border:1px solid rgba(255,255,255,.55);padding:9px 22px;font-size:13.5px;line-height:1.6;background:transparent;transition:background .25s,color .25s}
+.rt-footer .rt-btn-line:hover{background:#fff;color:var(--ac)}
+.rt-footer .rt-foot-cols a.rt-btn-line{margin-top:18px;display:inline-flex}
+.rt-social{display:flex;flex-direction:column;gap:2px}
+.rt-footer .rt-social a{display:flex!important;align-items:center;gap:12px;border:0;border-radius:0;width:auto;height:auto;margin:6px 0!important;color:rgba(255,255,255,.78)!important;background:none;transform:none}
+.rt-footer .rt-social a:hover{color:#fff;background:none}
+.rt-footer .rt-social a svg{flex:none;width:18px;height:18px}
+.rt-offices{margin-top:48px;padding-top:0}
+.rt-offices p{color:rgba(255,255,255,.72);margin:0 0 4px}
+.rt-footer .rt-dir{margin-top:16px}
+.rt-legal{border-top:1px solid rgba(255,255,255,.22);margin-top:44px;padding-top:26px}
+
+/* credits page */
+.rt-credits-page{padding:150px 0 90px;min-height:70vh}
+.rt-credits-page h1{font-size:clamp(28px,3vw,40px);margin:0 0 10px}
+.rt-credits-page .rt-lead{max-width:640px;margin:0 0 40px}
+.rt-credits-page ul{list-style:none;margin:0;padding:0;border-top:1px solid #e3e3e3}
+.rt-credits-page li{display:grid;grid-template-columns:minmax(150px,1fr) 2fr;gap:8px 28px;padding:20px 0;border-bottom:1px solid #e3e3e3}
+.rt-credits-page li h2{font-size:17px;margin:0}
+.rt-credits-page li p{margin:0;color:#555;font-size:14.5px;line-height:1.9}
+.rt-credits-page a{color:var(--ac);text-decoration:underline}
+@media (max-width:700px){.rt-credits-page li{grid-template-columns:1fr}}

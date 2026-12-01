@@ -1,33 +1,30 @@
-import { Facebook, Instagram, Linkedin, Mail, MapPin, Phone, Twitter, Youtube } from "lucide-react";
+import { Instagram, Linkedin, Mail, MapPin, MessageCircle, Phone, Twitter, Youtube } from "lucide-react";
+
+// Real contact data from https://rawasi-sa.com/ar (contact page and footer).
+const SITE = "https://rawasi-sa.com/ar";
 export function RtFooter() {
   return (
     <footer className="rt-footer">
       <div className="rt-wrap">
         <div className="rt-foot-cols">
           <div><h4>مجتمعات رواسي</h4><a href="#">أجدال</a><a href="#">أبيان نورث</a><a href="#">بالم هيلز</a><a href="#">المنطقة الصناعية</a><a href="#">رواسي لوجستيكس</a><a className="rt-btn-line" href="#">عرض الكل</a></div>
-          <div><h4>عن رواسي</h4><a href="#">كلمة رئيس مجلس الإدارة</a><a href="#">رحلتنا</a><a href="#">بوابة الموردين</a></div>
-          <div><h4>اتصل بنا</h4><a href="#">للاستفسارات والملاحظات</a><a href="#">المركز الإعلامي</a><a href="#">الشركاء</a><a href="#">الأسئلة الشائعة</a>
-            <div className="rt-foot-ic"><a href="tel:+966000000000"><Phone size={16} /> 920 000 000</a><a href="mailto:info@example.com"><Mail size={16} /> info@example.com</a></div></div>
+          <div><h4>عن رواسي</h4><a href={`${SITE}/about`}>من نحن</a><a href={`${SITE}/services`}>الخدمات</a><a href={`${SITE}/partners`}>شركاؤنا</a></div>
+          <div><h4>اتصل بنا</h4><a href={`${SITE}/contact`}>للاستفسارات والملاحظات</a><a href={`${SITE}/articles`}>المركز الإعلامي</a>
+            <div className="rt-foot-ic"><a href="tel:+966112386090"><Phone size={16} /> <bdi>00966 11 238 60 90</bdi></a><a href="mailto:info@rawasi-sa.com"><Mail size={16} /> info@rawasi-sa.com</a><a href="https://api.whatsapp.com/send?phone=966112386090" target="_blank" rel="noopener noreferrer"><MessageCircle size={16} /> واتساب</a></div></div>
           <div><h4>تابعنا</h4><div className="rt-social">
-            <a href="#" aria-label="إكس"><Twitter /></a><a href="#" aria-label="لينكد إن"><Linkedin /></a><a href="#" aria-label="إنستجرام"><Instagram /></a><a href="#" aria-label="يوتيوب"><Youtube /></a><a href="#" aria-label="فيسبوك"><Facebook /></a>
+            <a href="https://twitter.com/rawasi_ksa" target="_blank" rel="noopener noreferrer"><Twitter size={18} /> إكس</a>
+            <a href="https://www.linkedin.com/company/%D8%B4%D8%B1%D9%83%D8%A9-%D8%B1%D9%88%D8%A7%D8%B3%D9%8A-%D8%A7%D9%84%D9%85%D8%AA%D9%82%D8%AF%D9%85%D8%A9/" target="_blank" rel="noopener noreferrer"><Linkedin size={18} /> لينكد إن</a>
+            <a href="https://instagram.com/rawasi_ksa" target="_blank" rel="noopener noreferrer"><Instagram size={18} /> إنستجرام</a>
+            <a href="https://youtube.com/@Rawasi_ksa" target="_blank" rel="noopener noreferrer"><Youtube size={18} /> يوتيوب</a>
           </div></div>
         </div>
         <div className="rt-offices">
-          <div><h4>جدة</h4><p>المقر الرئيسي، عنوان مؤقت، حي مؤقت</p><a className="rt-btn-line rt-dir" href="#"><MapPin size={15} /> احصل على الاتجاهات</a></div>
-          <div><h4>الرياض</h4><p>المكتب الإقليمي ومركز المبيعات، عنوان مؤقت</p><a className="rt-btn-line rt-dir" href="#"><MapPin size={15} /> احصل على الاتجاهات</a></div>
-          <div><h4>الخبر</h4><p>المكتب الإقليمي ومركز المبيعات، عنوان مؤقت</p><a className="rt-btn-line rt-dir" href="#"><MapPin size={15} /> احصل على الاتجاهات</a></div>
+          <div><h4>المقر الرئيسي، الرياض</h4><p>الرياض، المملكة العربية السعودية</p><a className="rt-btn-line rt-dir" href="https://www.google.com/maps?q=24.804868,46.624611" target="_blank" rel="noopener noreferrer"><MapPin size={15} /> احصل على الاتجاهات</a></div>
         </div>
-        <p className="rt-credits">
-          مصادر البيانات والصور: خرائط © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">مساهمو OpenStreetMap</a> عبر <a href="https://openfreemap.org" target="_blank" rel="noopener noreferrer">OpenFreeMap</a> و<a href="https://openmaptiles.org" target="_blank" rel="noopener noreferrer">OpenMapTiles</a>
-          {" · "}صور الأقمار الصناعية: <a href="https://cloudless.eox.at" target="_blank" rel="noopener noreferrer">EOxCloudless</a> (Contains modified Copernicus Sentinel data 2016 &amp; 2017) CC BY 4.0
-          {" · "}حدود المناطق: <a href="https://www.geoboundaries.org" target="_blank" rel="noopener noreferrer">geoBoundaries</a> CC BY 4.0
-          {" · "}خريطة الأرض: <a href="https://www.solarsystemscope.com/textures/" target="_blank" rel="noopener noreferrer">Solar System Scope</a> CC BY 4.0
-          {" · "}صور مؤقتة من <a href="https://unsplash.com" target="_blank" rel="noopener noreferrer">Unsplash</a>
-        </p>
         <div className="rt-legal">
           <img className="rt-foot-logo" src="/images/rawasi-logo-white.png" alt="رواسي العقارية" width={666} height={516} />
           <span>جميع الحقوق محفوظة © رواسي العقارية 2026</span>
-          <span><a href="#">سياسة الخصوصية</a> <b>•</b> <a href="#">تعليمات الاستخدام</a></span>
+          <span><a href="#">سياسة الخصوصية</a> <b>•</b> <a href="#">شروط الاستخدام</a></span>
         </div>
       </div>
     </footer>
