@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { Instagram, Linkedin, Mail, MapPin, MessageCircle, Phone, Twitter, Youtube } from "lucide-react";
 
 // Real contact data from https://rawasi-sa.com/ar (contact page and footer).
@@ -24,7 +25,7 @@ export function RtFooter() {
         <div className="rt-legal">
           <img className="rt-foot-logo" src="/images/rawasi-logo-white.png" alt="رواسي العقارية" width={666} height={516} />
           <span>جميع الحقوق محفوظة © رواسي العقارية 2026</span>
-          <span><a href="#">سياسة الخصوصية</a> <b>•</b> <a href="#">شروط الاستخدام</a></span>
+          <span><a href="#">سياسة الخصوصية</a> <b>•</b> <a href="#">شروط الاستخدام</a> <b>•</b> <Link href="/credits">الاعتمادات</Link></span>
         </div>
       </div>
     </footer>
