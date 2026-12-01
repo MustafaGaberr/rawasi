@@ -1,7 +1,4 @@
-/* Brand fonts (29LT Foundry, commercial). Files are NOT in the repo yet: add a licensed copy to public/fonts and they apply automatically.
-   Until then the stack falls back to the free IBM Plex Sans Arabic already loaded. */
-@font-face{font-family:"29LTZaridDisplayVF";src:url(/fonts/29LTZaridDisplayVF.woff2) format("woff2"),url(/fonts/29LTZaridDisplayVF.ttf) format("truetype");font-weight:100 900;font-style:normal;font-display:swap}
-@font-face{font-family:"29LTAzer-Light";src:url(/fonts/29LTAzer-Light.woff2) format("woff2"),url(/fonts/29LTAzer-Light.ttf) format("truetype");font-weight:300;font-style:normal;font-display:swap}
+/* Fonts: IBM Plex Sans Arabic (OFL-1.1), self-hosted via next/font in layout.tsx. Swap --rt-head / --rt-body below to change.
 .rt{--ac:#0f2c59;--ac2:#00796b;--ink:#222;--mut:#7a7a7a;--cream:#f9f7f3;--grey:#f8f8f8;--ease:cubic-bezier(.2,.7,.2,1);
   font-family:var(--rt-font),system-ui,sans-serif;font-weight:300;color:var(--ink);background:#fff;overflow-x:clip;line-height:1.9;font-size:16px}
 .rt *{box-sizing:border-box}
@@ -423,7 +420,7 @@ html{scroll-behavior:smooth}
   .gl-head{top:100px;inset-inline-start:20px;max-width:calc(100% - 40px)}
   .gl-tabs{bottom:100px}.gl-mini{bottom:26px}
 }
-.rt-h2{margin:0 0 14px;font-size:clamp(24px,2.15vw,32px);font-weight:500;line-height:1.6}
+.rt-h2{margin:0 0 14px;font-size:clamp(24px,2.15vw,32px);font-weight:600;line-height:1.6}
 .rt-h2 em{font-weight:500}
 .rt-h2--big{font-size:clamp(28px,2.6vw,38px)}
 .rt-lead{font-size:15px;line-height:2}
@@ -467,7 +464,8 @@ html{scroll-behavior:smooth}
 .gl{scroll-margin-top:-115px}.gl-panel{background:#fff}
 @media(max-width:640px){.gl{scroll-margin-top:-96px}}
 
-/* font stacks: 29LT Zarid Display for section headings, 29LT Azer Light for body */
-.rt{--rt-body:"29LTAzer-Light",var(--rt-font),system-ui,sans-serif;--rt-head:"29LTZaridDisplayVF",var(--rt-font),system-ui,sans-serif;font-family:var(--rt-body)}
+/* font stacks: headings and body both IBM Plex Sans Arabic (bold weights for headings, light/regular for body) */
+.rt{--rt-body:var(--rt-font),system-ui,sans-serif;--rt-head:var(--rt-font),system-ui,sans-serif;font-family:var(--rt-body)}
 .rt h1,.rt h2,.rt h3,.rt h4,.rt .rt-h2,.rt .pj-hero h1{font-family:var(--rt-head)}
 .rt .rt-hero-headline{font-family:var(--rt-display),var(--rt-font),serif}
+.rt h1,.rt h2,.rt h3,.rt h4{font-weight:600}

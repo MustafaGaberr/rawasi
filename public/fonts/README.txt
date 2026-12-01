@@ -1,4 +1,3 @@
-Brand fonts to add (licensed copies from 29LT Foundry):
-  29LTZaridDisplayVF.woff2   (variable, section headings)   family name: "29LTZaridDisplayVF"
-  29LTAzer-Light.woff2       (body text)                    family name: "29LTAzer-Light"
-.ttf with the same names also works as a fallback source. No code change is needed after adding the files.
+Fonts: IBM Plex Sans Arabic (SIL OFL 1.1, see OFL.txt): light 300, regular 400, semibold 600, bold 700.
+Wired in src/app/layout.tsx (next/font/local). To swap, change --rt-head / --rt-body in src/app/(site)/retal.css.
+Thmanyah fonts are not used: their license forbids web self-hosting.

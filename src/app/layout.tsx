@@ -4,13 +4,23 @@ import "./globals.css";
 const plex = localFont({
   src: [
     {
+      path: "../../public/fonts/plex-arabic-light.woff2",
+      weight: "300",
+      style: "normal",
+    },
+    {
       path: "../../public/fonts/plex-arabic-regular.woff2",
       weight: "400",
       style: "normal",
     },
     {
       path: "../../public/fonts/plex-arabic-semibold.woff2",
-      weight: "600 700",
+      weight: "600",
+      style: "normal",
+    },
+    {
+      path: "../../public/fonts/plex-arabic-bold.woff2",
+      weight: "700",
       style: "normal",
     },
   ],
