@@ -24,10 +24,10 @@ function Count({ to, suffix = "+", format }: { to: number; suffix?: string; form
 export function RtAbout() {
   return (
       <section id="about" className="rt-about rt-wrap">
-        <Reveal><p className="rt-eyebrow">عن رواسي</p></Reveal>
-        <Reveal delay={80}><h2 className="rt-h2">الجيل <em>القادم</em><br />من شركات التطوير العمراني</h2></Reveal>
-        <Reveal delay={160}><p className="rt-lead">نص تعريفي مؤقت. تعمل الشركة في تطوير المجتمعات السكنية والتجارية ومتعددة الاستخدامات، وتبني مشاريعها على الموقع المميز والجودة والالتزام بالتسليم. سيُستبدل هذا النص بمحتوى الشركة المعتمد.</p></Reveal>
-        <Reveal delay={240}><a className="rt-btn" href="#">حمّل الملف التعريفي</a></Reveal>
+        <Reveal><p className="rt-eyebrow">قصتنا</p></Reveal>
+        <Reveal delay={80}><h2 className="rt-h2">رواسي <em>العقارية</em><br />تأسست في عام 2007</h2></Reveal>
+        <Reveal delay={160}><p className="rt-lead">على مدى السنوات العشر الماضية، بدأنا مثل جميع الشركات في هذا الزراعة المباركة وهي رواسي العقارية، التي تجلب الآن ثمارها من خلال العديد من المشاريع التطويرية والتسويقية والاستثمارية والسكنية والتجارية والصناعية. تمكنت الشركة من تنويع المنتجات مع تنفيذ خطط متوازنة لتطوير الهيكل التنظيمي والإداري لضمان فعالية الخدمات المقدمة وتأهيل واستيعاب عدد من الشباب الطموحين السعوديين الذين أصبحوا جزءًا من العاملين في الشركة وأثبتوا مهاراتهم العالية في العمل. ونحن نسعى لتقديم مستوى عالٍ في المنتجات والخدمات الممتازة التي تتوافق مع رؤية المملكة 2030.</p></Reveal>
+        <Reveal delay={240}><a className="rt-btn" href="https://rawasi-sa.com/ar/about" target="_blank" rel="noopener noreferrer">من نحن</a></Reveal>
       </section>
   );
 }
@@ -36,10 +36,10 @@ export function RtCounters() {
   return (
       <section className="rt-counters rt-wrap">
         <div className="rt-counters-grid">
-          <div><Count to={6} /><p>مليون متر مربع<br />إجمالي مساحة التطوير</p></div>
-          <div><Count to={709} /><p>قطعة أرض<br />في مخطط أجدال</p></div>
-          <div><Count to={32} /><p>مليون ريال<br />إجمالي قيمة المشاريع</p></div>
-          <div><Count to={5} /><p>إجمالي<br />عدد المشاريع</p></div>
+          <div><Count to={232} suffix="" /><p>عملاء راضون</p></div>
+          <div><Count to={521} suffix="" /><p>مشاريع</p></div>
+          <div><Count to={1463} suffix="" /><p>ساعات الدعم</p></div>
+          <div><Count to={15} suffix="" /><p>عمال مجتهدين</p></div>
         </div>
         <Reveal className="rt-counters-img"><img src="/images/ph6.jpg" alt="صورة مؤقتة لمبنى معماري" loading="lazy" /></Reveal>
       </section>
