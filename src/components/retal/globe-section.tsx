@@ -1,11 +1,12 @@
 "use client";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
-import { ArrowRight, MapPin, X } from "lucide-react";
+import { ArrowRight, MapPin, Menu, X } from "lucide-react";
 import { SA_PROV, SA_VIEW, saProject, saUnproject } from "@/lib/sa-geo";
 import { projectHref, type City, type Project } from "@/lib/projects";
 import { Reveal } from "./reveal";
 import { CityMap } from "./city-map";
+import { useWarm } from "./use-warm";
 
 type Mode = "loading" | "spin" | "ready";
 type Ov = { w: number; h: number; flat: boolean; provs: { id: string; name: string; d: string; x: number; y: number }[]; cities: { slug: string; x: number; y: number }[] };
@@ -13,6 +14,8 @@ type Sel = { kind: "prov" | "city"; id: string } | null;
 
 const SAUDI = { lat: 24.2, lon: 44.6 };
 const SPIN_MS = 3800;
+// Start fetching three.js and the first (60 KB) texture the moment this module runs, not after hydration finishes.
+const early = typeof window !== "undefined" ? { three: import("three"), img: Object.assign(new Image(), { src: "/globe/earth_1k.jpg" }) } : null;
 
 // province outlines as lon/lat polylines (parsed once from the SVG path data)
 const PROV_LL = SA_PROV.map((p) => ({
@@ -25,6 +28,8 @@ const PROV_LL = SA_PROV.map((p) => ({
 }));
 
 export function GlobeSection({ cities: CITIES, projects: PROJECTS }: { cities: City[]; projects: Project[] }) {
+  const [drawer, setDrawer] = useState(false);
+  const warm = useWarm();
   const stage = useRef<HTMLDivElement>(null);
   const mount = useRef<HTMLDivElement>(null);
   const [mode, setMode] = useState<Mode>("loading");
@@ -36,6 +41,7 @@ export function GlobeSection({ cities: CITIES, projects: PROJECTS }: { cities: C
   const [cityLoad, setCityLoad] = useState(false);
   const loadT = useRef<ReturnType<typeof setTimeout>>(undefined);
   const [flying, setFlying] = useState(false);
+  useEffect(() => { if (sel) setDrawer(true); }, [sel]);
   const flyRef = useRef<(lat: number, lon: number, r: number | null, ms: number, back: boolean, cb?: () => void) => void>((_a, _b, _r, _ms, _back, cb) => { cb?.(); });
   const cvRef = useRef<string | null>(null);
   cvRef.current = cityView;
@@ -83,7 +89,7 @@ export function GlobeSection({ cities: CITIES, projects: PROJECTS }: { cities: C
     let disposed = false, raf = 0, cleanup = () => {};
     (async () => {
       const el = mount.current, box = stage.current; if (!el || !box) return;
-      const THREE = await import("three");
+      const THREE = await (early?.three ?? import("three"));
       if (disposed) return;
       const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
 
@@ -111,11 +117,16 @@ export function GlobeSection({ cities: CITIES, projects: PROJECTS }: { cities: C
         t.anisotropy = maxAniso; t.generateMipmaps = true;
         t.minFilter = THREE.LinearMipmapLinearFilter; t.magFilter = THREE.LinearFilter; return t;
       };
-      const day = prep(tl.load("/globe/earth_1k.jpg"));
-      const spec = prep(tl.load("/globe/earth_specular_2048.jpg"), false);
+      // Reuse the image that was already requested at module load (one download, no second request).
+      const day = prep(new THREE.Texture());
+      mgr.itemStart("day");
+      const pre = early?.img;
+      const fin = () => { if (pre && pre.naturalWidth) { day.image = pre; day.needsUpdate = true; mgr.itemEnd("day"); } else { tl.load("/globe/earth_1k.jpg", (t) => { day.image = t.image; day.needsUpdate = true; mgr.itemEnd("day"); }, undefined, () => mgr.itemEnd("day")); } };
+      if (pre?.complete) setTimeout(fin, 0); else if (pre) { pre.addEventListener("load", fin, { once: true }); pre.addEventListener("error", fin, { once: true }); } else setTimeout(fin, 0);
+      let spec: import("three").Texture | null = null;
 
       const earth = new THREE.Group(); scene.add(earth);
-      const earthMat = new THREE.MeshPhongMaterial({ map: day, specularMap: spec, specular: new THREE.Color(0x223344), shininess: 10 });
+      const earthMat = new THREE.MeshPhongMaterial({ map: day, specular: new THREE.Color(0x223344), shininess: 10 });
       earth.add(new THREE.Mesh(new THREE.SphereGeometry(R, 192, 128), earthMat));
       scene.add(new THREE.Mesh(new THREE.SphereGeometry(R * 1.14, 96, 64), new THREE.ShaderMaterial({
         transparent: true, side: THREE.BackSide, depthWrite: false,
@@ -166,21 +177,30 @@ export function GlobeSection({ cities: CITIES, projects: PROJECTS }: { cities: C
       let visible = true;
       const io = new IntersectionObserver(([e]) => { visible = e.isIntersecting; }, { threshold: 0 }); io.observe(el);
       let loaded = false;
-      mgr.onLoad = () => { loaded = true; setPct(100); upgrade(); setTimeout(() => { if (disposed) return; state = "spin"; setMode("spin"); t0 = performance.now(); }, 500); };
+      mgr.onLoad = () => { loaded = true; setPct(100); setTimeout(() => { if (disposed) return; state = "spin"; setMode("spin"); renderer.render(scene, camera); window.dispatchEvent(new Event("rt-globe-ready")); }, 120); };
+      // The intro only plays once the section is on screen, so the user always sees it from the start.
+      let inView = false, started = false;
+      const io2 = new IntersectionObserver(([e]) => { inView = e.isIntersecting; }, { threshold: 0.3 }); io2.observe(el);
 
       // progressive: sharp texture streams in after the light one; swap is invisible
       const nav = navigator as Navigator & { deviceMemory?: number };
       const big = renderer.capabilities.maxTextureSize >= 8192 && !matchMedia("(pointer: coarse)").matches && (nav.deviceMemory ?? 8) >= 4;
-      const upgrade = () => new THREE.TextureLoader().load(big ? "/globe/earth_8k.jpg" : "/globe/earth_4k.jpg", (hi) => {
+      const swap = (url: string, next?: () => void) => new THREE.TextureLoader().load(url, (hi) => {
         if (disposed) { hi.dispose(); return; }
-        prep(hi); const old = earthMat.map; earthMat.map = hi; earthMat.needsUpdate = true; old?.dispose();
+        prep(hi);
+        if (!spec) { spec = prep(tl.load("/globe/earth_specular_2048.jpg"), false); earthMat.specularMap = spec; }
+        const old = earthMat.map; earthMat.map = hi; earthMat.needsUpdate = true; old?.dispose();
         if (state === "ready") renderer.render(scene, camera);
+        next?.();
       });
+      // 1k (60 KB) shows first, then 4k (0.7 MB) during the intro, then 8k (2.8 MB) on big screens only.
+      const upgrade = () => swap("/globe/earth_4k.jpg", big ? () => swap("/globe/earth_8k.jpg") : undefined);
 
       const loop = () => {
         raf = requestAnimationFrame(loop);
         if (!visible) return;
         if (state === "spin") {
+          if (!started) { if (!inView) return; started = true; t0 = performance.now(); upgrade(); }
           const D = reduce ? 10 : SPIN_MS, k = Math.min(1, (performance.now() - t0) / D), e = ease(k);
           place(START.lat + (SAUDI.lat - START.lat) * e, START.lon + (SAUDI.lon - START.lon) * e, START.r + (finalDist() - START.r) * e);
           renderer.render(scene, camera);
@@ -196,7 +216,7 @@ export function GlobeSection({ cities: CITIES, projects: PROJECTS }: { cities: C
       loop(); void loaded;
 
       cleanup = () => {
-        cancelAnimationFrame(raf); ro.disconnect(); io.disconnect();
+        cancelAnimationFrame(raf); ro.disconnect(); io.disconnect(); io2.disconnect();
         scene.traverse((o) => { const m = o as import("three").Mesh; m.geometry?.dispose?.(); (m.material as import("three").Material | undefined)?.dispose?.(); });
         [earthMat.map, spec].forEach((t) => t?.dispose());
         renderer.dispose(); renderer.domElement.remove();
@@ -216,39 +236,13 @@ export function GlobeSection({ cities: CITIES, projects: PROJECTS }: { cities: C
 
   return (
     <section id="world" className="gl" aria-label="مجتمعات رواسي على الخريطة">
-      <div className="rt-wrap">
-        <Reveal><p className="rt-eyebrow">عالم رواسي</p></Reveal>
-        <Reveal delay={80}><h2 className="rt-h2">اكتشف مجتمعاتنا <em>في أنحاء المملكة</em></h2></Reveal>
-      </div>
-      <div className="rt-wrap">
-        <div className={`gl-frame gl--${mode}`}>
-          <aside className="gl-panel" aria-live="polite">
-            <div className="gl-panel-head">
-              <h3>{sel ? `مشاريع ${selName}` : "جميع المشاريع"}</h3>
-              <span className="gl-count">{shown}</span>
-            </div>
-            {sel && <button className="gl-clear" onClick={() => setSel(null)}><X size={14} /> عرض كل المشاريع</button>}
-            <div className="gl-list">
-              {groups.length === 0 && <p className="gl-empty">لا توجد مشاريع حالياً في {selName}.</p>}
-              {groups.map(({ c, items }) => (
-                <div key={c.slug} className="gl-group">
-                  <p className="gl-gk"><MapPin size={13} /> {c.name} <b>{items.length}</b></p>
-                  {c.placeholder && <p className="gl-note">المدينة مؤقتة لحين اعتماد الموقع.</p>}
-                  <ul>
-                    {items.map((p) => (
-                      <li key={p.slug}>
-                        <img src={p.image} alt="" loading="lazy" />
-                        <div><strong>{p.title}</strong><span>{p.category}</span></div>
-                        <Link href={projectHref(p)} className="gl-go" aria-label={`صفحة ${p.title}`}>عرض المشروع <ArrowRight size={14} style={{ transform: "scaleX(-1)" }} /></Link>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-              ))}
-            </div>
-          </aside>
-
-          <div className="gl-stage" ref={stage}>
+      <div className={`gl-frame gl--${mode}`}>
+        <div className="gl-head">
+          <p className="rt-eyebrow">عالم رواسي</p>
+          <h2 className="rt-h2">اكتشف مجتمعاتنا <em>في أنحاء المملكة</em></h2>
+          <button className={`gl-burger ${drawer ? "is-hidden" : ""}`} onClick={() => setDrawer(true)} aria-expanded={drawer} aria-controls="gl-drawer"><Menu size={18} /> المشاريع <b>{shown}</b></button>
+        </div>
+        <div className="gl-stage" ref={stage}>
             <div className="gl-canvas-wrap" ref={mount} />
             <div className={`gl-loader ${mode === "loading" ? "is-on" : ""}`} aria-hidden={mode !== "loading"}>
               <div className="gl-ring"><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="44" className="gl-ring-bg" /><circle cx="50" cy="50" r="44" className="gl-ring-fg" style={{ strokeDashoffset: 276 - (276 * pct) / 100 }} /></svg><span>{pct}%</span></div>
@@ -301,7 +295,33 @@ export function GlobeSection({ cities: CITIES, projects: PROJECTS }: { cities: C
             </div>
             <button className={`gl-mini ${cityView ? "is-on" : ""}`} onClick={backToGlobe} aria-label="عرض كل المملكة"><span>السعودية</span></button>
             <p className="gl-credit">خريطة الأرض: <a href="https://www.solarsystemscope.com/textures/" target="_blank" rel="noopener noreferrer">Solar System Scope</a> (CC BY 4.0)</p>
-          </div>
+          
+          <aside id="gl-drawer" className={`gl-panel ${drawer ? "is-open" : ""}`} aria-live="polite" aria-hidden={!drawer}>
+            <div className="gl-panel-head">
+              <h3>{sel ? `مشاريع ${selName}` : "جميع المشاريع"}</h3>
+              <span className="gl-count">{shown}</span>
+              <button className="gl-x" onClick={() => setDrawer(false)} aria-label="إغلاق القائمة"><X size={18} /></button>
+            </div>
+            {sel && <button className="gl-clear" onClick={() => setSel(null)}><X size={14} /> عرض كل المشاريع</button>}
+            <div className="gl-list">
+              {groups.length === 0 && <p className="gl-empty">لا توجد مشاريع حالياً في {selName}.</p>}
+              {groups.map(({ c, items }) => (
+                <div key={c.slug} className="gl-group">
+                  <p className="gl-gk"><MapPin size={13} /> {c.name} <b>{items.length}</b></p>
+                  {c.placeholder && <p className="gl-note">المدينة مؤقتة لحين اعتماد الموقع.</p>}
+                  <ul>
+                    {items.map((p) => (
+                      <li key={p.slug}>
+                        <img src={warm ? p.image : undefined} alt="" loading="lazy" />
+                        <div><strong>{p.title}</strong><span>{p.category}</span></div>
+                        <Link href={projectHref(p)} className="gl-go" aria-label={`صفحة ${p.title}`}>عرض المشروع <ArrowRight size={14} style={{ transform: "scaleX(-1)" }} /></Link>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              ))}
+            </div>
+          </aside>
         </div>
       </div>
     </section>
