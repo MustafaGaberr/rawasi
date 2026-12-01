@@ -1,4 +1,5 @@
 "use client";
+import { useWarm } from "./use-warm";
 import { useEffect, useRef, useState } from "react";
 
 type Slide = { img: string; name: string; loc?: string; type?: string; count?: string; headline?: string[] };
@@ -20,6 +21,8 @@ export function RtHero() {
     const t = setInterval(() => setI((v) => (v + 1) % slides.length), 5500);
     return () => clearInterval(t);
   }, [paused]);
+  // Only the first slide loads up front. The rest wait until the globe has drawn (see use-warm).
+  const warm = useWarm();
   const N = slides.length;
   const go = (k: number) => setI(((k % N) + N) % N);
   const track = useRef<HTMLDivElement>(null);
@@ -53,7 +56,7 @@ export function RtHero() {
       >
         {slides.map((sl, k) => (
           <div key={sl.name} className="rt-hero-slide" style={{ left: `${-k * 100}%` }} aria-hidden={k !== i}>
-            <div className="rt-hero-bg" style={{ backgroundImage: `url(${sl.img})` }} />
+            <div className="rt-hero-bg" style={{ backgroundImage: k === 0 || warm ? `url(${sl.img})` : undefined }} />
             <div className="rt-hero-shade" />
             {sl.headline ? (
               <h1 className="rt-hero-headline">{sl.headline.map((l) => <span key={l}>{l}</span>)}</h1>
@@ -86,7 +89,7 @@ export function RtHero() {
         >
           {slides.map((n, k) => (
             <button key={n.name} className={k === i ? "is-on" : ""} onClick={() => go(k)} aria-label={n.name} aria-current={k === i}>
-              <span style={{ backgroundImage: `url(${n.img})` }} />
+              <span style={{ backgroundImage: k === 0 || warm ? `url(${n.img})` : undefined }} />
             </button>
           ))}
         </div>
