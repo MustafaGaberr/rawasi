@@ -12,7 +12,7 @@ const readex = Readex_Pro({
 });
 
 export const metadata: Metadata = {
-  title: "رواسي العقارية | نموذج التصميم الجديد",
+  title: { default: "رواسي العقارية", template: "%s | رواسي العقارية" },
   robots: { index: false, follow: false },
 };
 
