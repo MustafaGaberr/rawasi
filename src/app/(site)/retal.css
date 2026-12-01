@@ -1,4 +1,4 @@
-/* Fonts: IBM Plex Sans Arabic (OFL-1.1), self-hosted via next/font in layout.tsx. Swap --rt-head / --rt-body below to change.
+/* Fonts: IBM Plex Sans Arabic (OFL-1.1), self-hosted via next/font in layout.tsx. Swap --rt-head / --rt-body below to change. */
 .rt{--ac:#0f2c59;--ac2:#00796b;--ink:#222;--mut:#7a7a7a;--cream:#f9f7f3;--grey:#f8f8f8;--ease:cubic-bezier(.2,.7,.2,1);
   font-family:var(--rt-font),system-ui,sans-serif;font-weight:300;color:var(--ink);background:#fff;overflow-x:clip;line-height:1.9;font-size:16px}
 .rt *{box-sizing:border-box}
