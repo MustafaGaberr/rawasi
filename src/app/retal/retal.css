@@ -203,7 +203,8 @@ html{scroll-behavior:smooth}
 .gl-go:hover{background:var(--ac2)}
 @media(max-width:1180px){
   .gl-copy h1{font-size:28px}
-  .gl-copy{top:auto;bottom:70px;transform:none;inset-inline:24px;width:auto}
+  .gl-copy{top:auto;bottom:24px;transform:none;inset-inline:16px;width:auto;background:rgba(255,255,255,.94);padding:20px 20px 22px;border-radius:4px;box-shadow:0 10px 40px rgba(15,44,89,.18)}
+  .gl-copy p:not(.rt-eyebrow){margin-bottom:18px}
   .gl--flying .gl-copy,.gl--map .gl-copy,.gl--back .gl-copy{transform:translateY(20px)}
   .gl-sa{inset:130px 0 0 0;height:calc(100% - 170px)}
   .gl-panel{top:auto;bottom:0;inset-inline:0;width:auto;max-height:55%;overflow:auto}
@@ -215,7 +216,7 @@ html{scroll-behavior:smooth}
 .pj-hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(15,44,89,.35),rgba(15,44,89,.05) 40%,rgba(15,44,89,.7))}
 .pj-hero .rt-wrap{position:relative;z-index:2;padding-bottom:48px}
 .pj-crumb{font-size:13px;opacity:.9;margin:0 0 10px}
-.pj-hero h1{font-size:44px;font-weight:600;margin:0;line-height:1.4}
+.pj-hero h1{font-size:44px;font-weight:600;margin:0;line-height:1.4;color:#fff}
 .pj-facts{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;margin:-1px 0 0;background:#fff;border-bottom:1px solid #e6edf4}
 .pj-facts>div{padding:26px 0}
 .pj-facts dt{font-size:12.5px;color:#6b7c93;margin:0}
