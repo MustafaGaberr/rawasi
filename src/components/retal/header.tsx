@@ -1,55 +1,100 @@
 "use client";
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
+import Link from "next/link";
 import { Phone, Search, MessageCircle, ChevronDown } from "lucide-react";
+import { projectHref, type City, type Project } from "@/lib/projects";
 
-const links = [
-  { t: "الرئيسية", active: true },
-  { t: "مجتمعاتنا", more: true },
-  { t: "عن رواسي" },
-  { t: "اتصل بنا" },
-  { t: "انضم لنا" },
-  { t: "المستثمرون", more: true },
-  { t: "الاستدامة", more: true },
-  { t: "بوابة الموردين" },
-];
+type Item = { href: string; t: string };
+type Group = { title?: string; items: Item[] };
+type Nav = { t: string; href: string; active?: boolean; groups?: Group[] };
 
-export function RtHeader() {
+// Placeholder menu content (mock). Replace with CMS data later.
+const INVESTORS: Group[] = [{ items: [
+  { t: "نظرة عامة للمستثمرين", href: "#investors" }, { t: "التقارير والإفصاحات", href: "#reports" },
+  { t: "الحوكمة", href: "#governance" }, { t: "تواصل مع علاقات المستثمرين", href: "#ir-contact" },
+] }];
+const SUSTAIN: Group[] = [{ items: [
+  { t: "رؤيتنا للاستدامة", href: "#sustainability" }, { t: "المسؤولية المجتمعية", href: "#csr" },
+  { t: "البيئة والطاقة", href: "#environment" }, { t: "تقرير الاستدامة", href: "#sustainability-report" },
+] }];
+
+export function RtHeader({ cities = [], projects = [] }: { cities?: City[]; projects?: Project[] }) {
   const [solid, setSolid] = useState(false);
-  const [over, setOver] = useState(true); // every page starts with a full-bleed photo hero, so render white first (no navy flash before hydration)
+  const [over, setOver] = useState(true); // every page starts with a full-bleed photo hero, so render white first
+  const [open, setOpen] = useState<string | null>(null);
+  const timer = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const navRef = useRef<HTMLElement>(null);
+
+  const communities: Group[] = [
+    ...cities.map((c) => ({ title: c.name, items: projects.filter((p) => p.citySlug === c.slug).map((p) => ({ t: p.title, href: projectHref(p) })) })).filter((g) => g.items.length),
+    { items: [{ t: "كل المجتمعات على الخريطة", href: "/#world" }] },
+  ];
+  const nav: Nav[] = [
+    { t: "الرئيسية", href: "/", active: true },
+    { t: "مجتمعاتنا", href: "/#world", groups: communities },
+    { t: "عن رواسي", href: "/#about" },
+    { t: "اتصل بنا", href: "#contact" },
+    { t: "انضم لنا", href: "#careers" },
+    { t: "المستثمرون", href: "#investors", groups: INVESTORS },
+    { t: "الاستدامة", href: "#sustainability", groups: SUSTAIN },
+    { t: "بوابة الموردين", href: "#suppliers" },
+  ];
+
+  const hold = (t: string) => { if (timer.current) clearTimeout(timer.current); setOpen(t); };
+  const release = () => { if (timer.current) clearTimeout(timer.current); timer.current = setTimeout(() => setOpen(null), 160); };
+  const close = useCallback(() => setOpen(null), []);
+
   useEffect(() => {
     const onScroll = () => setSolid(window.scrollY > 80);
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
-    // Over a full-bleed photo section the header text turns white.
     const imgs = document.querySelectorAll<HTMLElement>("[data-rt-over='image']");
-    const io = new IntersectionObserver(() => {
-      const hit = Array.from(imgs).some((el) => { const r = el.getBoundingClientRect(); return r.top <= 40 && r.bottom > 60; });
-      setOver(hit);
-    }, { threshold: [0, 0.01, 0.1, 0.5, 0.9, 1], rootMargin: "-40px 0px -92% 0px" });
-    imgs.forEach((d) => io.observe(d));
     const onS = () => setOver(Array.from(imgs).some((el) => { const r = el.getBoundingClientRect(); return r.top <= 40 && r.bottom > 60; }));
     window.addEventListener("scroll", onS, { passive: true }); onS();
-    return () => { window.removeEventListener("scroll", onScroll); window.removeEventListener("scroll", onS); io.disconnect(); };
-  }, []);
+    const onDoc = (e: MouseEvent) => { if (navRef.current && !navRef.current.contains(e.target as Node)) close(); };
+    document.addEventListener("pointerdown", onDoc);
+    const onKey = (e: KeyboardEvent) => { if (e.key === "Escape") close(); };
+    document.addEventListener("keydown", onKey);
+    return () => { window.removeEventListener("scroll", onScroll); window.removeEventListener("scroll", onS); document.removeEventListener("pointerdown", onDoc); document.removeEventListener("keydown", onKey); };
+  }, [close]);
+
   return (
-    <header className={`rt-header ${solid ? "is-solid" : ""} ${over ? "is-over" : ""}`}>
+    <header className={`rt-header ${solid ? "is-solid" : ""} ${over ? "is-over" : ""} ${open ? "has-open" : ""}`}>
       <div className="rt-header-in">
-        <a className="rt-logo" href="#main" aria-label="رواسي العقارية">
-          <span className="rt-logo-mark">رواسي</span>
-          <span className="rt-logo-en">RAWASI</span>
-        </a>
-        <nav className="rt-nav" aria-label="القائمة الرئيسية">
-          {links.map((l) => (
-            <a key={l.t} href="#" className={l.active ? "is-active" : ""}>
-              {l.t}{l.more && <ChevronDown size={14} />}
-            </a>
+        <Link className="rt-logo" href="/" aria-label="رواسي العقارية">
+          <img className="rt-logo-w" src="/images/rawasi-logo-white.png" alt="" width={666} height={516} />
+          <img className="rt-logo-c" src="/images/rawasi-logo-color.png" alt="رواسي العقارية" width={666} height={516} />
+        </Link>
+        <nav className="rt-nav" aria-label="القائمة الرئيسية" ref={navRef}
+          onKeyDown={(e) => { if (e.key === "Escape") close(); }}>
+          {nav.map((l) => l.groups ? (
+            <div key={l.t} className={`rt-dd ${open === l.t ? "is-open" : ""}`} onMouseEnter={() => hold(l.t)} onMouseLeave={release}
+              onBlur={(e) => { if (!e.currentTarget.contains(e.relatedTarget as Node)) close(); }}>
+              <a href={l.href} className="rt-dd-btn" aria-haspopup="true" aria-expanded={open === l.t}
+                onClick={(e) => { if (open !== l.t) { e.preventDefault(); hold(l.t); } else close(); }}
+                onKeyDown={(e) => { if (e.key === "ArrowDown") { e.preventDefault(); hold(l.t); const el = e.currentTarget; setTimeout(() => (el.nextElementSibling?.querySelector("a") as HTMLElement | null)?.focus(), 60); } }}>
+                {l.t}<ChevronDown size={14} className="rt-chev" />
+              </a>
+              <div className="rt-dd-panel" role="menu" aria-label={l.t}>
+                {l.groups.map((g, i) => (
+                  <div key={i} className="rt-dd-group">
+                    {g.title && <p className="rt-dd-title">{g.title}</p>}
+                    {g.items.map((it) => (
+                      <Link key={it.href + it.t} href={it.href} role="menuitem" onClick={close}>{it.t}</Link>
+                    ))}
+                  </div>
+                ))}
+              </div>
+            </div>
+          ) : (
+            <Link key={l.t} href={l.href} className={l.active ? "is-active" : ""}>{l.t}</Link>
           ))}
         </nav>
         <div className="rt-tools">
-          <a href="#" aria-label="اتصال"><Phone size={17} /></a>
-          <a href="#" aria-label="واتساب"><MessageCircle size={17} /></a>
-          <a href="#" aria-label="بحث"><Search size={17} /></a>
-          <a href="#" className="rt-lang">EN</a>
+          <a href="#contact" aria-label="اتصال"><Phone size={17} /></a>
+          <a href="#contact" aria-label="واتساب"><MessageCircle size={17} /></a>
+          <a href="#search" aria-label="بحث"><Search size={17} /></a>
+          <a href="#en" className="rt-lang">EN</a>
         </div>
       </div>
     </header>

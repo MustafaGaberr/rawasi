@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Readex_Pro } from "next/font/google";
 import "./retal.css";
 import { RtHeader } from "@/components/retal/header";
+import { getCities, getProjects } from "@/lib/data/repository";
 import { RtFooter } from "@/components/retal/footer";
 
 const readex = Readex_Pro({
@@ -16,10 +17,11 @@ export const metadata: Metadata = {
   robots: { index: false, follow: false },
 };
 
-export default function RetalLayout({ children }: { children: React.ReactNode }) {
+export default async function RetalLayout({ children }: { children: React.ReactNode }) {
+  const [cities, projects] = await Promise.all([getCities(), getProjects()]);
   return (
     <div className={`rt ${readex.variable}`} dir="rtl" lang="ar">
-      <RtHeader />
+      <RtHeader cities={cities} projects={projects} />
       <main id="main">{children}</main>
       <RtFooter />
     </div>

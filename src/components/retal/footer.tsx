@@ -14,7 +14,7 @@ export function RtFooter() {
           <div><h4>الخبر</h4><p>المكتب الإقليمي ومركز المبيعات، عنوان مؤقت</p><a className="rt-btn-line" href="#">احصل على الاتجاهات</a></div>
         </div>
         <div className="rt-legal">
-          <span className="rt-logo-mark rt-logo-mark--sm">رواسي</span>
+          <img className="rt-foot-logo" src="/images/rawasi-logo-color.png" alt="رواسي العقارية" width={666} height={516} />
           <span>جميع الحقوق محفوظة © رواسي العقارية 2026</span>
           <span><a href="#">سياسة الخصوصية</a> <b>•</b> <a href="#">تعليمات الاستخدام</a></span>
         </div>

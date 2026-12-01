@@ -169,7 +169,7 @@ export function GlobeSection({ cities: CITIES, projects: PROJECTS }: { cities: C
   const activeProv = sel ? (sel.kind === "prov" ? sel.id : cityOf(sel.id).province) : null;
 
   return (
-    <section className="gl" aria-label="مجتمعات رواسي على الخريطة">
+    <section id="world" className="gl" aria-label="مجتمعات رواسي على الخريطة">
       <div className="rt-wrap">
         <Reveal><p className="rt-eyebrow">عالم رواسي</p></Reveal>
         <Reveal delay={80}><h2 className="rt-h2">اكتشف مجتمعاتنا <em>في أنحاء المملكة</em></h2></Reveal>
