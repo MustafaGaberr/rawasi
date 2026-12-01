@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { HomeLink } from "./home-link";
 import { Instagram, Linkedin, Mail, MapPin, MessageCircle, Phone, Twitter, Youtube } from "lucide-react";
 
 // Real contact data from https://rawasi-sa.com/ar (contact page and footer).
@@ -23,7 +24,7 @@ export function RtFooter() {
           <div><h4>المقر الرئيسي، الرياض</h4><p>الرياض، المملكة العربية السعودية</p><a className="rt-btn-line rt-dir" href="https://www.google.com/maps?q=24.804868,46.624611" target="_blank" rel="noopener noreferrer"><MapPin size={15} /> احصل على الاتجاهات</a></div>
         </div>
         <div className="rt-legal">
-          <img className="rt-foot-logo" src="/images/rawasi-logo-white.png" alt="رواسي العقارية" width={666} height={516} />
+          <HomeLink className="rt-foot-logo-link" aria-label="رواسي العقارية - الصفحة الرئيسية"><img className="rt-foot-logo" src="/images/rawasi-logo-white.png" alt="رواسي العقارية" width={666} height={516} /></HomeLink>
           <span>جميع الحقوق محفوظة © رواسي العقارية 2026</span>
           <span><a href="#">سياسة الخصوصية</a> <b>•</b> <a href="#">تعليمات الاستخدام</a> <b>•</b> <Link href="/credits">التراخيص</Link></span>
         </div>

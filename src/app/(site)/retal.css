@@ -530,3 +530,4 @@ html{scroll-behavior:smooth}
 .rt-credits-page li p{margin:0;color:#555;font-size:14.5px;line-height:1.9}
 .rt-credits-page a{color:var(--ac);text-decoration:underline}
 @media (max-width:700px){.rt-credits-page li{grid-template-columns:1fr}}
+.rt-foot-logo-link{display:block;width:92px;flex:none}
