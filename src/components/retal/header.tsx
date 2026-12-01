@@ -54,6 +54,10 @@ export function RtHeader({ cities = [], projects = [] }: { cities?: City[]; proj
     const onScroll = () => {
       const y = window.scrollY, d = y - lastY.current; setSolid(y > 80);
       if (y < 160) setHidden(false); else if (d > 4) setHidden(true); else if (d < -2) setHidden(false);
+      // The world map is full-screen: hide the header while it overlaps the header zone. Scrolling up inside the map
+      // brings it back, except near the map's bottom edge where it would sit on top of the city tabs and attribution.
+      const g = document.querySelector(".gl");
+      if (g) { const r = g.getBoundingClientRect(); if (r.top < 74 && r.bottom > 0 && (d > 4 || r.bottom <= 170)) setHidden(true); }
       lastY.current = y;
     };
     onScroll();
