@@ -15,7 +15,7 @@ const links = [
 
 export function RtHeader() {
   const [solid, setSolid] = useState(false);
-  const [over, setOver] = useState(false);
+  const [over, setOver] = useState(true); // every page starts with a full-bleed photo hero, so render white first (no navy flash before hydration)
   useEffect(() => {
     const onScroll = () => setSolid(window.scrollY > 80);
     onScroll();
