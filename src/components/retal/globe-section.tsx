@@ -35,14 +35,29 @@ export function GlobeSection({ cities: CITIES, projects: PROJECTS }: { cities: C
   const [cityView, setCityView] = useState<string | null>(null);
   const [cityLoad, setCityLoad] = useState(false);
   const loadT = useRef<ReturnType<typeof setTimeout>>(undefined);
+  const [flying, setFlying] = useState(false);
+  const flyRef = useRef<(lat: number, lon: number, r: number | null, ms: number, back: boolean, cb?: () => void) => void>((_a, _b, _r, _ms, _back, cb) => { cb?.(); });
+  const cvRef = useRef<string | null>(null);
+  cvRef.current = cityView;
   const openCity = (slug: string) => {
     clearTimeout(loadT.current);
     setSel({ kind: "city", id: slug });
-    if (cityView) { setCityView(slug); return; }
-    setCityLoad(true);
-    loadT.current = setTimeout(() => { setCityView(slug); setCityLoad(false); }, 1100);
+    if (cvRef.current) { setCityView(slug); return; }
+    const c = CITIES.find((x) => x.slug === slug); if (!c) return;
+    setFlying(true);
+    // real camera fly-in on the globe, then loader while the map loads, then the map
+    flyRef.current(c.lat, c.lon, 1.07, matchMedia("(prefers-reduced-motion: reduce)").matches ? 10 : 1700, false, () => {
+      setCityLoad(true); setCityView(slug);
+      loadT.current = setTimeout(() => setCityLoad(false), 8000);
+    });
   };
-  const backToGlobe = () => { clearTimeout(loadT.current); setCityLoad(false); setCityView(null); setSel(null); };
+  const mapReady = () => { clearTimeout(loadT.current); loadT.current = setTimeout(() => setCityLoad(false), 500); };
+  const backToGlobe = () => {
+    clearTimeout(loadT.current); setCityLoad(false); setSel(null);
+    if (!cvRef.current) { return; }
+    setCityView(null);
+    flyRef.current(SAUDI.lat, SAUDI.lon, null, matchMedia("(prefers-reduced-motion: reduce)").matches ? 10 : 1200, true, () => setFlying(false));
+  };
   useEffect(() => { const k = (e: KeyboardEvent) => { if (e.key === "Escape") backToGlobe(); }; window.addEventListener("keydown", k); return () => window.removeEventListener("keydown", k); }, []);
 
   const provCount = useMemo(() => {
@@ -115,7 +130,8 @@ export function GlobeSection({ cities: CITIES, projects: PROJECTS }: { cities: C
         const need = Math.max(0.3 / 0.82, 0.36 / (0.86 * aspect)); // visible surface height needed (sphere units)
         return 1 + need / (2 * Math.tan(THREE.MathUtils.degToRad(18)));
       };
-      const place = (lat: number, lon: number, r: number) => { camera.position.copy(toVec(lat, lon, r)); camera.lookAt(0, 0, 0); camera.updateMatrixWorld(); };
+      const cur = { lat: SAUDI.lat, lon: SAUDI.lon, r: 3 };
+      const place = (lat: number, lon: number, r: number) => { cur.lat = lat; cur.lon = lon; cur.r = r; camera.position.copy(toVec(lat, lon, r)); camera.lookAt(0, 0, 0); camera.updateMatrixWorld(); };
       const START = { lat: 8, lon: SAUDI.lon - 250, r: 3.4 };
       place(START.lat, START.lon, START.r);
 
@@ -133,13 +149,17 @@ export function GlobeSection({ cities: CITIES, projects: PROJECTS }: { cities: C
         });
       };
 
-      let state: Mode = "loading";
+      let state: Mode | "fly" = "loading";
+      let fly: { a: typeof cur; b: typeof cur; t0: number; ms: number; back: boolean; cb?: () => void } | null = null;
+      flyRef.current = (lat, lon, r, ms, back, cb) => {
+        fly = { a: { ...cur }, b: { lat, lon, r: r ?? finalDist() }, t0: performance.now(), ms, back, cb }; state = "fly";
+      };
       let t0 = 0;
       const ease = (t: number) => 1 - Math.pow(1 - t, 3.2);
       const resize = () => {
         const w = el.clientWidth, h = el.clientHeight;
         renderer.setSize(w, h, false); camera.aspect = w / h; camera.updateProjectionMatrix();
-        if (state === "ready") { place(SAUDI.lat, SAUDI.lon, finalDist()); renderer.render(scene, camera); buildOv(); }
+        if (state === "ready" && !cvRef.current) { place(SAUDI.lat, SAUDI.lon, finalDist()); renderer.render(scene, camera); buildOv(); }
       };
       resize(); const ro = new ResizeObserver(resize); ro.observe(el);
 
@@ -165,6 +185,11 @@ export function GlobeSection({ cities: CITIES, projects: PROJECTS }: { cities: C
           place(START.lat + (SAUDI.lat - START.lat) * e, START.lon + (SAUDI.lon - START.lon) * e, START.r + (finalDist() - START.r) * e);
           renderer.render(scene, camera);
           if (k >= 1) { state = "ready"; setMode("ready"); place(SAUDI.lat, SAUDI.lon, finalDist()); renderer.render(scene, camera); buildOv(); }
+        } else if (state === "fly" && fly) {
+          const k = Math.min(1, (performance.now() - fly.t0) / fly.ms), e = k < 0.5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2;
+          place(fly.a.lat + (fly.b.lat - fly.a.lat) * e, fly.a.lon + (fly.b.lon - fly.a.lon) * e, fly.a.r + (fly.b.r - fly.a.r) * e);
+          renderer.render(scene, camera);
+          if (k >= 1) { const f = fly; fly = null; if (f.back) { state = "ready"; buildOv(); } else state = "ready"; f.cb?.(); }
         } else if (state === "loading") { renderer.render(scene, camera); }
         // "ready": the globe is settled and stops; no more rendering needed except on resize
       };
@@ -229,10 +254,10 @@ export function GlobeSection({ cities: CITIES, projects: PROJECTS }: { cities: C
               <div className="gl-ring"><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="44" className="gl-ring-bg" /><circle cx="50" cy="50" r="44" className="gl-ring-fg" style={{ strokeDashoffset: 276 - (276 * pct) / 100 }} /></svg><span>{pct}%</span></div>
               <p>جارٍ تحميل الكرة الأرضية</p>
             </div>
-            {cityView && <div className="gl-citywrap"><CityMap city={cityOf(cityView)} projects={PROJECTS.filter((p) => p.citySlug === cityView)} /></div>}
+            {cityView && <div className="gl-citywrap"><CityMap city={cityOf(cityView)} projects={PROJECTS.filter((p) => p.citySlug === cityView)} onReady={mapReady} /></div>}
             <div className={`gl-cityload ${cityLoad ? "is-on" : ""}`} aria-hidden={!cityLoad}><span className="gl-dots"><i /><i /><i /><i /></span></div>
             {ov && (
-              <svg className={`gl-ov ${ov.flat ? "is-flat" : ""} ${mode === "ready" && !cityView ? "is-on" : ""}`} viewBox={`0 0 ${ov.w} ${ov.h}`} preserveAspectRatio="xMidYMid meet" role="group" aria-label="مناطق المملكة العربية السعودية">
+              <svg className={`gl-ov ${ov.flat ? "is-flat" : ""} ${mode === "ready" && !cityView && !flying ? "is-on" : ""}`} viewBox={`0 0 ${ov.w} ${ov.h}`} preserveAspectRatio="xMidYMid meet" role="group" aria-label="مناطق المملكة العربية السعودية">
                 <g>
                   {ov.provs.map((p) => (
                     <path key={p.id} d={p.d} className={`gl-prov ${provCount[p.id] ? "has" : ""} ${hover === p.id ? "is-hover" : ""} ${activeProv === p.id ? "is-sel" : ""}`}

@@ -13,6 +13,13 @@ export function RtFooter() {
           <div><h4>الرياض</h4><p>المكتب الإقليمي ومركز المبيعات، عنوان مؤقت</p><a className="rt-btn-line" href="#">احصل على الاتجاهات</a></div>
           <div><h4>الخبر</h4><p>المكتب الإقليمي ومركز المبيعات، عنوان مؤقت</p><a className="rt-btn-line" href="#">احصل على الاتجاهات</a></div>
         </div>
+        <p className="rt-credits">
+          مصادر البيانات والصور: خرائط © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">مساهمو OpenStreetMap</a> عبر <a href="https://openfreemap.org" target="_blank" rel="noopener noreferrer">OpenFreeMap</a> و<a href="https://openmaptiles.org" target="_blank" rel="noopener noreferrer">OpenMapTiles</a>
+          {" · "}صور الأقمار الصناعية: <a href="https://cloudless.eox.at" target="_blank" rel="noopener noreferrer">EOxCloudless</a> (Contains modified Copernicus Sentinel data 2016 &amp; 2017) CC BY 4.0
+          {" · "}حدود المناطق: <a href="https://www.geoboundaries.org" target="_blank" rel="noopener noreferrer">geoBoundaries</a> CC BY 4.0
+          {" · "}خريطة الأرض: <a href="https://www.solarsystemscope.com/textures/" target="_blank" rel="noopener noreferrer">Solar System Scope</a> CC BY 4.0
+          {" · "}صور مؤقتة من <a href="https://unsplash.com" target="_blank" rel="noopener noreferrer">Unsplash</a>
+        </p>
         <div className="rt-legal">
           <img className="rt-foot-logo" src="/images/rawasi-logo-color.png" alt="رواسي العقارية" width={666} height={516} />
           <span>جميع الحقوق محفوظة © رواسي العقارية 2026</span>

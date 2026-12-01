@@ -1,86 +1,106 @@
 "use client";
-import { useMemo, useState } from "react";
-import { GraduationCap, Hospital, Landmark, Plane, ShoppingBag, Trees } from "lucide-react";
+import { useEffect, useRef, useState } from "react";
+import { Layers } from "lucide-react";
+import "maplibre-gl/dist/maplibre-gl.css";
 import { projectHref, type City, type Project } from "@/lib/projects";
 
-// Procedural, original city map (own code, no third-party map data). Mock layout seeded per city.
-const W = 1200, H = 700;
+/**
+ * Real interactive map (MapLibre GL, BSD-3).
+ * - Map style + data: OpenFreeMap "liberty" (OpenMapTiles schema, OpenStreetMap data, ODbL). Free, no key, commercial use allowed with attribution.
+ * - Satellite: EOxCloudless 2016 (Sentinel-2, CC BY 4.0, commercial use allowed with attribution). 10 m/px, so it is sharp at city scale only.
+ * Project pin positions are mock (offsets around the city centre) until real coordinates come from the backend.
+ */
+const STYLE = "https://tiles.openfreemap.org/styles/liberty";
+const EOX = "https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless_3857/default/g/{z}/{y}/{x}.jpg";
+
 function rng(seed: string) {
-  let h = 1779033703 ^ seed.length;
-  for (let i = 0; i < seed.length; i++) { h = Math.imul(h ^ seed.charCodeAt(i), 3432918353); h = (h << 13) | (h >>> 19); }
-  let a = h >>> 0;
+  let a = 0; for (let i = 0; i < seed.length; i++) a = (Math.imul(a, 31) + seed.charCodeAt(i)) | 0;
   return () => { a |= 0; a = (a + 0x6d2b79f5) | 0; let t = Math.imul(a ^ (a >>> 15), 1 | a); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
 }
-const POI = [
-  { k: "edu", n: "جامعة", I: GraduationCap }, { k: "med", n: "مستشفى", I: Hospital }, { k: "mall", n: "مركز تسوق", I: ShoppingBag },
-  { k: "air", n: "المطار", I: Plane }, { k: "park", n: "حديقة", I: Trees }, { k: "mos", n: "مسجد", I: Landmark },
-];
+const AR_TEXT = ["coalesce", ["get", "name:ar"], ["get", "name:latin"], ["get", "name"]];
 
-export function CityMap({ city, projects }: { city: City; projects: Project[] }) {
-  const [open, setOpen] = useState<string | null>(null);
-  const g = useMemo(() => {
-    const r = rng(city.slug);
-    const roads = Array.from({ length: 7 }, () => {
-      const y1 = 60 + r() * 580, y2 = 60 + r() * 580, c = 150 + r() * 400;
-      return r() > 0.5 ? `M-20 ${y1} Q${W / 2} ${c} ${W + 20} ${y2}` : `M${y1 * 1.6} -20 Q${c * 2} ${H / 2} ${y2 * 1.6} ${H + 20}`;
-    });
-    const blocks = Array.from({ length: 150 }, () => {
-      const a = r() * Math.PI * 2, d = Math.sqrt(r()), x = W / 2 + Math.cos(a) * d * 430, y = H / 2 + Math.sin(a) * d * 260;
-      return { x, y, w: 14 + r() * 34, h: 10 + r() * 24, o: 0.35 + r() * 0.4 };
-    });
-    const greens = Array.from({ length: 9 }, () => ({ x: 80 + r() * 1040, y: 60 + r() * 580, rx: 24 + r() * 60, ry: 14 + r() * 38 }));
-    const wadi = `M${r() * 300} -10 C ${300 + r() * 200} 200, ${500 + r() * 300} 450, ${700 + r() * 400} ${H + 10}`;
-    const pois = Array.from({ length: 9 }, (_, i) => {
-      const p = POI[i % POI.length]; const a = r() * Math.PI * 2, d = 0.35 + r() * 0.65;
-      return { ...p, id: i, name: `${p.n} ${["الأمل", "الواحة", "النخبة", "الشرق", "الندى"][Math.floor(r() * 5)]}`, x: W / 2 + Math.cos(a) * d * 470, y: H / 2 + Math.sin(a) * d * 270 };
-    });
-    const pins = projects.map((p, i) => {
-      const a = (i / Math.max(1, projects.length)) * Math.PI * 2 + r() * 0.8, d = 0.25 + r() * 0.5;
-      return { p, x: W / 2 + Math.cos(a) * d * 380, y: H / 2 + Math.sin(a) * d * 220 };
-    });
-    return { roads, blocks, greens, wadi, pois, pins };
-  }, [city.slug, projects]);
-  const sel = g.pins.find((q) => q.p.slug === open);
+export function CityMap({ city, projects, onReady }: { city: City; projects: Project[]; onReady?: () => void }) {
+  const box = useRef<HTMLDivElement>(null);
+  const mapRef = useRef<import("maplibre-gl").Map | null>(null);
+  const [sat, setSat] = useState(false);
+  const satRef = useRef(false);
+  const apply = useRef<() => void>(() => {});
+
+  useEffect(() => {
+    let disposed = false;
+    (async () => {
+      const ml = await import("maplibre-gl");
+      ml.setWorkerUrl("/maplibre/maplibre-gl-worker.mjs");
+      if (disposed || !box.current) return;
+      const map = new ml.Map({
+        container: box.current, style: STYLE, center: [city.lon, city.lat], zoom: 8.6, pitch: 0, bearing: 0,
+        attributionControl: false, maxZoom: 18, minZoom: 6, dragRotate: true,
+      });
+      mapRef.current = map;
+      map.addControl(new ml.AttributionControl({ compact: true, customAttribution: 'Satellite: <a href="https://cloudless.eox.at" target="_blank" rel="noopener">EOxCloudless</a> by EOX IT Services GmbH (Contains modified Copernicus Sentinel data 2016 &amp; 2017), CC BY 4.0' }), "bottom-left");
+      map.addControl(new ml.NavigationControl({ showCompass: true }), "bottom-right");
+
+      const orig = new Map<string, unknown>();
+      apply.current = () => {
+        const on = satRef.current;
+        if (!map.getLayer("eox-sat")) return;
+        map.setLayoutProperty("eox-sat", "visibility", on ? "visible" : "none");
+        for (const l of map.getStyle().layers) {
+          if (l.id === "eox-sat") continue;
+          if (l.type === "background" || l.type === "raster" || (l.type === "fill" && !/building/.test(l.id))) {
+            if (l.type === "background") map.setPaintProperty(l.id, "background-color", on ? "#0b1220" : "#f8f4f0");
+            else map.setLayoutProperty(l.id, "visibility", on ? "none" : "visible");
+          }
+          if (l.type === "symbol") {
+            if (!orig.has(l.id)) orig.set(l.id, [map.getPaintProperty(l.id, "text-color"), map.getPaintProperty(l.id, "text-halo-color")]);
+            const [c, h] = orig.get(l.id) as [unknown, unknown];
+            map.setPaintProperty(l.id, "text-color", on ? "#ffffff" : (c as string));
+            map.setPaintProperty(l.id, "text-halo-color", on ? "rgba(8,20,40,.85)" : (h as string));
+          }
+        }
+      };
+
+      map.on("load", () => {
+        if (disposed) return;
+        const first = map.getStyle().layers.find((l: { type: string }) => l.type !== "background")?.id;
+        map.addSource("eox", { type: "raster", tiles: [EOX], tileSize: 256, maxzoom: 13, attribution: "" });
+        map.addLayer({ id: "eox-sat", type: "raster", source: "eox", layout: { visibility: "none" }, paint: { "raster-fade-duration": 300 } }, first);
+        for (const l of map.getStyle().layers) if (l.type === "symbol" && map.getLayoutProperty(l.id, "text-field")) map.setLayoutProperty(l.id, "text-field", AR_TEXT as never);
+        for (const l of map.getStyle().layers) if (/shield/.test(l.id)) map.setLayoutProperty(l.id, "visibility", "none");
+        apply.current();
+
+        const r = rng(city.slug);
+        const bounds = new ml.LngLatBounds();
+        projects.forEach((p) => {
+          const lng = city.lon + (r() - 0.5) * 0.11, lat = city.lat + (r() - 0.5) * 0.08;
+          bounds.extend([lng, lat]);
+          const el = document.createElement("button"); el.className = "cm-mk"; el.setAttribute("aria-label", p.title);
+          const t = document.createElement("span"); t.textContent = p.title; el.appendChild(t);
+          const popup = new ml.Popup({ offset: 34, closeButton: false, className: "cm-popup", maxWidth: "280px" });
+          const pop = document.createElement("div"); pop.className = "cm-pop-in"; pop.dir = "rtl";
+          const img = document.createElement("img"); img.src = p.image; img.alt = "";
+          const tx = document.createElement("div"); const s1 = document.createElement("strong"); s1.textContent = p.title; const s2 = document.createElement("small"); s2.textContent = `${p.category} · ${city.name}`;
+          const a = document.createElement("a"); a.href = projectHref(p); a.textContent = "عرض المشروع"; tx.append(s1, s2, a); pop.append(img, tx);
+          popup.setDOMContent(pop);
+          new ml.Marker({ element: el, anchor: "bottom" }).setLngLat([lng, lat]).setPopup(popup).addTo(map);
+        });
+        // cinematic arrival: from regional view down to the city, tilted so buildings show in 3D
+        map.flyTo({ center: [city.lon, city.lat], zoom: 11.6, pitch: 45, bearing: -12, duration: 2600, essential: true });
+        void bounds;
+        onReady?.();
+      });
+    })();
+    return () => { disposed = true; mapRef.current?.remove(); mapRef.current = null; };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [city.slug]);
+
+  useEffect(() => { satRef.current = sat; apply.current(); }, [sat]);
 
   return (
     <div className="cm" key={city.slug}>
-      <svg viewBox={`0 0 ${W} ${H}`} preserveAspectRatio="xMidYMid slice" role="img" aria-label={`خريطة ${city.name}`} onClick={() => setOpen(null)}>
-        <rect width={W} height={H} fill="#e8dcc3" />
-        <g className="cm-art">
-          <path d={g.wadi} fill="none" stroke="#c9d8b0" strokeWidth="26" strokeLinecap="round" opacity=".55" />
-          {g.greens.map((e, i) => <ellipse key={i} cx={e.x} cy={e.y} rx={e.rx} ry={e.ry} fill="#b9cf98" opacity=".75" />)}
-          {g.blocks.map((b, i) => <rect key={i} x={b.x} y={b.y} width={b.w} height={b.h} rx="2" fill="#cdbb98" opacity={b.o} />)}
-          {g.roads.map((d, i) => <g key={i}><path d={d} fill="none" stroke="#cdbb98" strokeWidth="11" /><path d={d} fill="none" stroke="#fbf6ea" strokeWidth="7" /></g>)}
-        </g>
-        {g.pois.map((q) => (
-          <g key={q.id} transform={`translate(${q.x},${q.y})`}><g className="cm-poi" style={{ animationDelay: `${300 + q.id * 60}ms` }}>
-            <circle r="15" className="cm-poi-c" />
-            <q.I x={-9} y={-9} width={18} height={18} color="#8a6a3d" strokeWidth={2} />
-            <text y="30" textAnchor="middle">{q.name}</text>
-          </g></g>
-        ))}
-        {g.pins.map(({ p, x, y }, i) => (
-          <g key={p.slug} transform={`translate(${x},${y})`}><g className={`cm-pin ${open === p.slug ? "is-sel" : ""}`} style={{ animationDelay: `${500 + i * 120}ms` }}
-            tabIndex={0} role="button" aria-label={p.title} onClick={(e) => { e.stopPropagation(); setOpen(p.slug); }} onKeyDown={(e) => { if (e.key === "Enter") setOpen(p.slug); }}>
-            <g className="cm-pin-in">
-              <path d="M-7 22 L0 32 L7 22Z" fill="#fff" />
-              <rect x={-52} y={-24} width={104} height={48} rx={7} fill="#fff" className="cm-pin-box" />
-              <text textAnchor="middle" y={1} dominantBaseline="middle" className="cm-pin-t">{p.title.length > 13 ? p.title.slice(0, 12) + "…" : p.title}</text>
-              <circle cy={34} r={3.5} fill="#0f2c59" />
-            </g>
-          </g></g>
-        ))}
-        {sel && (
-          <g transform={`translate(${sel.x},${sel.y - 70})`}><g className="cm-pop">
-            <rect x={-118} y={-30} width={236} height={60} rx={10} fill="#fff" />
-            <path d="M-8 30 L0 40 L8 30Z" fill="#fff" />
-            <text x={-104} y={-4} className="cm-pop-t">{sel.p.title}</text>
-            <text x={-104} y={16} className="cm-pop-s">{sel.p.category}</text>
-            <a href={projectHref(sel.p)}><circle cx={92} cy={0} r={17} fill="#0f2c59" /><path d="M96 -7 L88 0 L96 7" fill="none" stroke="#fff" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" /></a>
-          </g></g>
-        )}
-      </svg>
+      <div className="cm-map" ref={box} />
       <p className="cm-title"><span>{city.name}</span></p>
+      <button className={`cm-toggle ${sat ? "is-on" : ""}`} onClick={() => setSat((s) => !s)} aria-pressed={sat}><Layers size={15} /> {sat ? "خريطة" : "قمر صناعي"}</button>
     </div>
   );
 }
