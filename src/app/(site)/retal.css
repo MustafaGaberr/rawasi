@@ -532,3 +532,6 @@ html{scroll-behavior:smooth}
 @media (max-width:700px){.rt-credits-page li{grid-template-columns:1fr}}
 .rt-foot-logo-link{display:block;width:92px;flex:none}
 .rt-foot-ic a[href^="mailto"],.rt-foot-ic a[href^="tel"]{white-space:nowrap}
+
+.rt-skip{position:fixed;top:-60px;inset-inline-start:12px;z-index:1000;background:#0f2c59;color:#fff;padding:10px 18px;border-radius:6px;font-weight:600;transition:top .2s}.rt-skip:focus{top:12px;outline:2px solid #009688;outline-offset:2px}
+.rt a:focus-visible,.rt button:focus-visible{outline:2px solid #009688;outline-offset:3px}

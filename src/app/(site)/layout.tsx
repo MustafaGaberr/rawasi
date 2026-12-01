@@ -14,6 +14,7 @@ export default async function RetalLayout({ children }: { children: React.ReactN
   const [cities, projects] = await Promise.all([getCities(), getProjects()]);
   return (
     <div className={`rt`} dir="rtl" lang="ar">
+      <a className="rt-skip" href="#main">انتقل إلى المحتوى</a>
       <RtHeader cities={cities} projects={projects} />
       <main id="main">{children}</main>
       <RtFooter />
