@@ -10,7 +10,7 @@ const items: { name: string; body: React.ReactNode }[] = [
   { name: "حدود المناطق", body: <>{L("https://www.geoboundaries.org", "geoBoundaries")}، ترخيص CC BY 4.0.</> },
   { name: "خريطة الأرض", body: <>خامة الأرض من {L("https://www.solarsystemscope.com/textures/", "Solar System Scope")}، ترخيص CC BY 4.0.</> },
   { name: "الصور المؤقتة", body: <>الصور المؤقتة من {L("https://unsplash.com", "Unsplash")}، وستُستبدل بصور المشاريع المعتمدة.</> },
-  { name: "الخطوط", body: <>IBM Plex Sans Arabic وAref Ruqaa، كلاهما بترخيص {L("https://openfontlicense.org", "SIL Open Font License 1.1")}.</> },
+  { name: "الخطوط", body: <>IBM Plex Sans Arabic بترخيص {L("https://openfontlicense.org", "SIL Open Font License 1.1")}.</> },
   { name: "مكتبات مفتوحة المصدر", body: <>{L("https://maplibre.org", "MapLibre GL JS")} وThree.js وLucide Icons وNext.js.</> },
 ];
 
