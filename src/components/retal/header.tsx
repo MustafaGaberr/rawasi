@@ -1,6 +1,7 @@
 "use client";
 import { useCallback, useEffect, useRef, useState } from "react";
 import Link from "next/link";
+import { HomeLink } from "./home-link";
 import { Phone, Search, MessageCircle, ChevronDown, Menu, X } from "lucide-react";
 import { projectHref, type City, type Project } from "@/lib/projects";
 
@@ -75,10 +76,10 @@ export function RtHeader({ cities = [], projects = [] }: { cities?: City[]; proj
   return (
     <header className={`rt-header ${hidden && !menu && !open ? "is-hidden" : ""} ${solid ? "is-solid" : ""} ${over ? "is-over" : ""} ${open ? "has-open" : ""} ${menu ? "menu-open" : ""}`}>
       <div className="rt-header-in">
-        <Link className="rt-logo" href="/" aria-label="رواسي العقارية" onClick={closeMenu}>
+        <HomeLink className="rt-logo" aria-label="رواسي العقارية" onClick={closeMenu}>
           <img className="rt-logo-w" src="/images/rawasi-logo-white.png" alt="" width={666} height={516} />
           <img className="rt-logo-c" src="/images/rawasi-logo-color.png" alt="رواسي العقارية" width={666} height={516} />
-        </Link>
+        </HomeLink>
         <nav className="rt-nav" aria-label="القائمة الرئيسية" ref={navRef}
           onKeyDown={(e) => { if (e.key === "Escape") close(); }}>
           {nav.map((l) => l.groups ? (
