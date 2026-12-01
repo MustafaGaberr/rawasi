@@ -20,6 +20,8 @@ const SUSTAIN: Group[] = [{ items: [
 
 export function RtHeader({ cities = [], projects = [] }: { cities?: City[]; projects?: Project[] }) {
   const [solid, setSolid] = useState(false);
+  const [hidden, setHidden] = useState(false);
+  const lastY = useRef(0);
   const [over, setOver] = useState(true); // every page starts with a full-bleed photo hero, so render white first
   const [open, setOpen] = useState<string | null>(null);
   const [menu, setMenu] = useState(false);
@@ -49,7 +51,11 @@ export function RtHeader({ cities = [], projects = [] }: { cities?: City[]; proj
   useEffect(() => { document.body.style.overflow = menu ? "hidden" : ""; return () => { document.body.style.overflow = ""; }; }, [menu]);
 
   useEffect(() => {
-    const onScroll = () => setSolid(window.scrollY > 80);
+    const onScroll = () => {
+      const y = window.scrollY, d = y - lastY.current; setSolid(y > 80);
+      if (y < 160) setHidden(false); else if (d > 4) setHidden(true); else if (d < -2) setHidden(false);
+      lastY.current = y;
+    };
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
     const imgs = document.querySelectorAll<HTMLElement>("[data-rt-over='image']");
@@ -63,7 +69,7 @@ export function RtHeader({ cities = [], projects = [] }: { cities?: City[]; proj
   }, [close]);
 
   return (
-    <header className={`rt-header ${solid ? "is-solid" : ""} ${over ? "is-over" : ""} ${open ? "has-open" : ""} ${menu ? "menu-open" : ""}`}>
+    <header className={`rt-header ${hidden && !menu && !open ? "is-hidden" : ""} ${solid ? "is-solid" : ""} ${over ? "is-over" : ""} ${open ? "has-open" : ""} ${menu ? "menu-open" : ""}`}>
       <div className="rt-header-in">
         <Link className="rt-logo" href="/" aria-label="رواسي العقارية" onClick={closeMenu}>
           <img className="rt-logo-w" src="/images/rawasi-logo-white.png" alt="" width={666} height={516} />

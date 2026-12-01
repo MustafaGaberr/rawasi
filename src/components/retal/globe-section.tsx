@@ -5,6 +5,7 @@ import { ArrowRight, MapPin, X } from "lucide-react";
 import { SA_PROV, SA_VIEW, saProject, saUnproject } from "@/lib/sa-geo";
 import { projectHref, type City, type Project } from "@/lib/projects";
 import { Reveal } from "./reveal";
+import { CityMap } from "./city-map";
 
 type Mode = "loading" | "spin" | "ready";
 type Ov = { w: number; h: number; flat: boolean; provs: { id: string; name: string; d: string; x: number; y: number }[]; cities: { slug: string; x: number; y: number }[] };
@@ -31,6 +32,18 @@ export function GlobeSection({ cities: CITIES, projects: PROJECTS }: { cities: C
   const [ov, setOv] = useState<Ov | null>(null);
   const [sel, setSel] = useState<Sel>(null);
   const [hover, setHover] = useState<string | null>(null);
+  const [cityView, setCityView] = useState<string | null>(null);
+  const [cityLoad, setCityLoad] = useState(false);
+  const loadT = useRef<ReturnType<typeof setTimeout>>(undefined);
+  const openCity = (slug: string) => {
+    clearTimeout(loadT.current);
+    setSel({ kind: "city", id: slug });
+    if (cityView) { setCityView(slug); return; }
+    setCityLoad(true);
+    loadT.current = setTimeout(() => { setCityView(slug); setCityLoad(false); }, 1100);
+  };
+  const backToGlobe = () => { clearTimeout(loadT.current); setCityLoad(false); setCityView(null); setSel(null); };
+  useEffect(() => { const k = (e: KeyboardEvent) => { if (e.key === "Escape") backToGlobe(); }; window.addEventListener("keydown", k); return () => window.removeEventListener("keydown", k); }, []);
 
   const provCount = useMemo(() => {
     const m: Record<string, number> = {};
@@ -56,7 +69,6 @@ export function GlobeSection({ cities: CITIES, projects: PROJECTS }: { cities: C
     (async () => {
       const el = mount.current, box = stage.current; if (!el || !box) return;
       const THREE = await import("three");
-      const { SA_RINGS } = await import("@/lib/sa-geo");
       if (disposed) return;
       const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
 
@@ -78,22 +90,23 @@ export function GlobeSection({ cities: CITIES, projects: PROJECTS }: { cities: C
       const mgr = new THREE.LoadingManager();
       mgr.onProgress = (_u, l, t) => setPct(Math.round((l / t) * 100));
       const tl = new THREE.TextureLoader(mgr);
-      const tex = (f: string, srgb = true) => { const t = tl.load(`/globe/${f}`); if (srgb) t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; return t; };
-      const day = tex("earth_atmos_2048.jpg"), nrm = tex("earth_normal_2048.jpg", false), spec = tex("earth_specular_2048.jpg", false), cloudT = tex("earth_clouds_1024.png");
+      const maxAniso = renderer.capabilities.getMaxAnisotropy();
+      const prep = (t: import("three").Texture, srgb = true) => {
+        if (srgb) t.colorSpace = THREE.SRGBColorSpace;
+        t.anisotropy = maxAniso; t.generateMipmaps = true;
+        t.minFilter = THREE.LinearMipmapLinearFilter; t.magFilter = THREE.LinearFilter; return t;
+      };
+      const day = prep(tl.load("/globe/earth_1k.jpg"));
+      const spec = prep(tl.load("/globe/earth_specular_2048.jpg"), false);
 
       const earth = new THREE.Group(); scene.add(earth);
-      earth.add(new THREE.Mesh(new THREE.SphereGeometry(R, 128, 96), new THREE.MeshPhongMaterial({
-        map: day, normalMap: nrm, normalScale: new THREE.Vector2(0.6, 0.6), specularMap: spec, specular: new THREE.Color(0x335577), shininess: 14,
-      })));
-      const clouds = new THREE.Mesh(new THREE.SphereGeometry(R * 1.008, 96, 64), new THREE.MeshLambertMaterial({ map: cloudT, transparent: true, opacity: 0.3, depthWrite: false }));
-      earth.add(clouds);
+      const earthMat = new THREE.MeshPhongMaterial({ map: day, specularMap: spec, specular: new THREE.Color(0x223344), shininess: 10 });
+      earth.add(new THREE.Mesh(new THREE.SphereGeometry(R, 192, 128), earthMat));
       scene.add(new THREE.Mesh(new THREE.SphereGeometry(R * 1.14, 96, 64), new THREE.ShaderMaterial({
         transparent: true, side: THREE.BackSide, depthWrite: false,
         vertexShader: "varying vec3 n;void main(){n=normalize(normalMatrix*normal);gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}",
         fragmentShader: "varying vec3 n;void main(){float i=pow(0.62-dot(n,vec3(0,0,1.)),3.);gl_FragColor=vec4(.42,.68,.95,clamp(i*0.9,0.,.55));}",
       })));
-      const lineMat = new THREE.LineBasicMaterial({ color: 0xffffff, transparent: true, opacity: 0.0 });
-      SA_RINGS.forEach((ring) => earth.add(new THREE.LineLoop(new THREE.BufferGeometry().setFromPoints(ring.map(([lo, la]) => toVec(la, lo, R * 1.003))), lineMat)));
       scene.add(new THREE.AmbientLight(0xdde8f5, 1.6));
       const sun = new THREE.DirectionalLight(0xffffff, 2.1); sun.position.set(-3, 1.6, 4); scene.add(sun);
 
@@ -133,7 +146,16 @@ export function GlobeSection({ cities: CITIES, projects: PROJECTS }: { cities: C
       let visible = true;
       const io = new IntersectionObserver(([e]) => { visible = e.isIntersecting; }, { threshold: 0 }); io.observe(el);
       let loaded = false;
-      mgr.onLoad = () => { loaded = true; setPct(100); setTimeout(() => { if (disposed) return; state = "spin"; setMode("spin"); t0 = performance.now(); }, 500); };
+      mgr.onLoad = () => { loaded = true; setPct(100); upgrade(); setTimeout(() => { if (disposed) return; state = "spin"; setMode("spin"); t0 = performance.now(); }, 500); };
+
+      // progressive: sharp texture streams in after the light one; swap is invisible
+      const nav = navigator as Navigator & { deviceMemory?: number };
+      const big = renderer.capabilities.maxTextureSize >= 8192 && !matchMedia("(pointer: coarse)").matches && (nav.deviceMemory ?? 8) >= 4;
+      const upgrade = () => new THREE.TextureLoader().load(big ? "/globe/earth_8k.jpg" : "/globe/earth_4k.jpg", (hi) => {
+        if (disposed) { hi.dispose(); return; }
+        prep(hi); const old = earthMat.map; earthMat.map = hi; earthMat.needsUpdate = true; old?.dispose();
+        if (state === "ready") renderer.render(scene, camera);
+      });
 
       const loop = () => {
         raf = requestAnimationFrame(loop);
@@ -141,7 +163,6 @@ export function GlobeSection({ cities: CITIES, projects: PROJECTS }: { cities: C
         if (state === "spin") {
           const D = reduce ? 10 : SPIN_MS, k = Math.min(1, (performance.now() - t0) / D), e = ease(k);
           place(START.lat + (SAUDI.lat - START.lat) * e, START.lon + (SAUDI.lon - START.lon) * e, START.r + (finalDist() - START.r) * e);
-          clouds.rotation.y += 0.0008;
           renderer.render(scene, camera);
           if (k >= 1) { state = "ready"; setMode("ready"); place(SAUDI.lat, SAUDI.lon, finalDist()); renderer.render(scene, camera); buildOv(); }
         } else if (state === "loading") { renderer.render(scene, camera); }
@@ -152,7 +173,7 @@ export function GlobeSection({ cities: CITIES, projects: PROJECTS }: { cities: C
       cleanup = () => {
         cancelAnimationFrame(raf); ro.disconnect(); io.disconnect();
         scene.traverse((o) => { const m = o as import("three").Mesh; m.geometry?.dispose?.(); (m.material as import("three").Material | undefined)?.dispose?.(); });
-        [day, nrm, spec, cloudT].forEach((t) => t.dispose());
+        [earthMat.map, spec].forEach((t) => t?.dispose());
         renderer.dispose(); renderer.domElement.remove();
       };
     })().catch(() => { setOv(flatOverlay()); setMode("ready"); });
@@ -208,18 +229,26 @@ export function GlobeSection({ cities: CITIES, projects: PROJECTS }: { cities: C
               <div className="gl-ring"><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="44" className="gl-ring-bg" /><circle cx="50" cy="50" r="44" className="gl-ring-fg" style={{ strokeDashoffset: 276 - (276 * pct) / 100 }} /></svg><span>{pct}%</span></div>
               <p>جارٍ تحميل الكرة الأرضية</p>
             </div>
+            {cityView && <div className="gl-citywrap"><CityMap city={cityOf(cityView)} projects={PROJECTS.filter((p) => p.citySlug === cityView)} /></div>}
+            <div className={`gl-cityload ${cityLoad ? "is-on" : ""}`} aria-hidden={!cityLoad}><span className="gl-dots"><i /><i /><i /><i /></span></div>
             {ov && (
-              <svg className={`gl-ov ${ov.flat ? "is-flat" : ""} ${mode === "ready" ? "is-on" : ""}`} viewBox={`0 0 ${ov.w} ${ov.h}`} preserveAspectRatio="xMidYMid meet" role="group" aria-label="مناطق المملكة العربية السعودية">
+              <svg className={`gl-ov ${ov.flat ? "is-flat" : ""} ${mode === "ready" && !cityView ? "is-on" : ""}`} viewBox={`0 0 ${ov.w} ${ov.h}`} preserveAspectRatio="xMidYMid meet" role="group" aria-label="مناطق المملكة العربية السعودية">
                 <g>
                   {ov.provs.map((p) => (
                     <path key={p.id} d={p.d} className={`gl-prov ${provCount[p.id] ? "has" : ""} ${hover === p.id ? "is-hover" : ""} ${activeProv === p.id ? "is-sel" : ""}`}
-                      onMouseEnter={() => setHover(p.id)} onMouseLeave={() => setHover(null)} onClick={() => pick({ kind: "prov", id: p.id })} />
+                      onMouseEnter={() => setHover(p.id)} onMouseLeave={() => setHover(null)} onClick={() => { const c = CITIES.find((c) => c.province === p.id && PROJECTS.some((q) => q.citySlug === c.slug)); if (c) openCity(c.slug); else pick({ kind: "prov", id: p.id }); }} />
                   ))}
                 </g>
                 <g className="gl-labels">
                   {ov.provs.map((p) => (
                     <g key={p.id} transform={`translate(${p.x},${p.y})`} className={`gl-plabel ${provCount[p.id] ? "has" : ""}`}>
-                      <text textAnchor="middle" y={provCount[p.id] ? 20 : 4}>{provCount[p.id] ? `${p.name} · ${provCount[p.id]}` : p.name}</text>
+                      <g className="gl-pill">
+                        {(() => { const n = provCount[p.id] || 0; const w = Math.max(70, p.name.length * 8 + 22) + (n ? 26 : 0); return (<>
+                          <rect x={-w / 2} y={-14} width={w} height={28} rx={8} />
+                          <text textAnchor="middle" dominantBaseline="middle" x={n ? 12 : 0} y={1}>{p.name}</text>
+                          {n > 0 && <><circle cx={-w / 2 + 16} cy={0} r={9} className="gl-badge" /><text x={-w / 2 + 16} y={1} textAnchor="middle" dominantBaseline="middle" className="gl-badge-n">{n}</text></>}
+                        </>); })()}
+                      </g>
                     </g>
                   ))}
                 </g>
@@ -228,7 +257,7 @@ export function GlobeSection({ cities: CITIES, projects: PROJECTS }: { cities: C
                     const city = cityOf(c.slug); const n = PROJECTS.filter((p) => p.citySlug === c.slug).length; const on = sel?.kind === "city" && sel.id === c.slug;
                     return (
                       <g key={c.slug} className={`gl-pin ${on ? "is-sel" : ""}`} transform={`translate(${c.x},${c.y})`} tabIndex={0} role="button" aria-label={`${city.name}: ${n} مشاريع`}
-                        onClick={() => pick({ kind: "city", id: c.slug })} onKeyDown={(e) => { if (e.key === "Enter" || e.key === " ") pick({ kind: "city", id: c.slug }); }}>
+                        onClick={() => openCity(c.slug)} onKeyDown={(e) => { if (e.key === "Enter" || e.key === " ") openCity(c.slug); }}>
                         <circle r="22" className="gl-pulse" />
                         <circle r="13" className="gl-pin-c" />
                         <text y="1" textAnchor="middle" dominantBaseline="middle" className="gl-pin-n">{n}</text>
@@ -239,7 +268,14 @@ export function GlobeSection({ cities: CITIES, projects: PROJECTS }: { cities: C
                 </g>
               </svg>
             )}
-            <p className={`gl-hint ${mode === "ready" ? "is-on" : ""}`}>اضغط على منطقة أو مدينة لعرض مشاريعها، ثم افتح صفحة المشروع.</p>
+            <div className={`gl-tabs ${mode === "ready" ? "is-on" : ""}`} role="tablist" aria-label="المدن">
+              <button role="tab" aria-selected={!sel} className={!sel ? "is-on" : ""} onClick={backToGlobe}>الكل</button>
+              {CITIES.map((c) => (
+                <button key={c.slug} role="tab" aria-selected={sel?.kind === "city" && sel.id === c.slug} className={sel?.kind === "city" && sel.id === c.slug ? "is-on" : ""} onClick={() => openCity(c.slug)}>{c.name}</button>
+              ))}
+            </div>
+            <button className={`gl-mini ${cityView ? "is-on" : ""}`} onClick={backToGlobe} aria-label="عرض كل المملكة"><span>السعودية</span></button>
+            <p className="gl-credit">خريطة الأرض: <a href="https://www.solarsystemscope.com/textures/" target="_blank" rel="noopener noreferrer">Solar System Scope</a> (CC BY 4.0)</p>
           </div>
         </div>
       </div>
