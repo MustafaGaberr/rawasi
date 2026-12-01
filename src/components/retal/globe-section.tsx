@@ -259,7 +259,7 @@ export function GlobeSection({ cities: CITIES, projects: PROJECTS }: { cities: C
                   ))}
                 </g>
                 <g className="gl-labels">
-                  {ov.provs.map((p) => (
+                  {ov.provs.filter((p) => !ov.cities.some((c) => cityOf(c.slug).province === p.id)).map((p) => (
                     <g key={p.id} transform={`translate(${p.x},${p.y})`} className={`gl-plabel ${provCount[p.id] ? "has" : ""}`}>
                       <g className="gl-pill">
                         {(() => { const n = provCount[p.id] || 0; const w = Math.max(70, p.name.length * 8 + 22) + (n ? 26 : 0); return (<>
