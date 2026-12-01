@@ -465,7 +465,7 @@ html{scroll-behavior:smooth}
 @media(max-width:640px){.gl{scroll-margin-top:-96px}}
 
 /* font stacks: headings and body both IBM Plex Sans Arabic (bold weights for headings, light/regular for body) */
-.rt{--rt-body:var(--rt-font),system-ui,sans-serif;--rt-head:var(--rt-font),system-ui,sans-serif;font-family:var(--rt-body)}
+.rt{--rt-font:var(--font-arabic),"IBM Plex Sans Arabic";--rt-body:var(--rt-font),system-ui,sans-serif;--rt-head:var(--rt-font),system-ui,sans-serif;font-family:var(--rt-body)}
 .rt h1,.rt h2,.rt h3,.rt h4,.rt .rt-h2,.rt .pj-hero h1{font-family:var(--rt-head)}
 .rt .rt-hero-headline{font-family:var(--rt-display),var(--rt-font),serif}
 .rt h1,.rt h2,.rt h3,.rt h4{font-weight:600}
