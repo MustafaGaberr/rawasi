@@ -296,4 +296,28 @@ html{scroll-behavior:smooth}
 .rt-dd-title{margin:0;padding:8px 20px 4px;font-size:12px;color:var(--ac2);font-weight:600}
 .rt-dd-panel a{display:block;padding:9px 20px;font-size:14px;color:var(--ink);border:0;opacity:1;transition:background .2s,color .2s,padding .2s}
 .rt-dd-panel a:hover,.rt-dd-panel a:focus-visible{background:#eef5f9;color:var(--ac);padding-inline-start:26px;outline:none}
-@media(max-width:1180px){.rt-dd{display:none}}
+
+
+/* mobile menu */
+.rt-burger{display:none;background:none;border:0;color:inherit;padding:6px;line-height:0}
+.rt-mm{position:fixed;inset:0;z-index:-1;padding:90px 20px 30px;background:#fff;color:var(--ink);overflow:auto;opacity:0;visibility:hidden;transform:translateY(-12px);transition:opacity .28s var(--ease),transform .28s var(--ease),visibility .28s}
+.rt-mm.is-open{opacity:1;visibility:visible;transform:none}
+.rt-mm nav{display:flex;flex-direction:column;max-width:560px;margin:0 auto}
+.rt-mm-link,.rt-mm-acc>button{display:flex;align-items:center;justify-content:space-between;width:100%;padding:16px 4px;font-size:17px;font-weight:500;color:var(--ink);background:none;border:0;border-bottom:1px solid #e8eef4;text-align:start}
+.rt-mm-acc>button svg{transition:transform .25s var(--ease)}
+.rt-mm-acc.is-open>button svg{transform:rotate(180deg)}
+.rt-mm-sub{display:grid;grid-template-rows:0fr;transition:grid-template-rows .3s var(--ease);background:#f6f9fc}
+.rt-mm-sub>div{overflow:hidden}
+.rt-mm-acc.is-open .rt-mm-sub{grid-template-rows:1fr}
+.rt-mm-sub a{display:block;padding:11px 18px;font-size:15px;color:var(--ink)}
+.rt-mm-sub .rt-dd-title{padding:12px 18px 2px}
+.rt-header.menu-open{background:#fff;color:var(--ink);height:74px;box-shadow:0 1px 0 rgba(0,0,0,.07)}
+.rt-header.menu-open .rt-logo-w{opacity:0!important}.rt-header.menu-open .rt-logo-c{opacity:1!important}
+@media(max-width:1180px){
+  .rt-dd{display:none}
+  .rt-burger{display:block}
+  .rt-tools{gap:12px}
+  .rt-tools a:not(.rt-lang){display:none}
+  .rt-logo{width:72px;height:56px}
+}
+@media(min-width:1181px){.rt-mm{display:none}}

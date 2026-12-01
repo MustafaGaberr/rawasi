@@ -1,7 +1,7 @@
 "use client";
 import { useCallback, useEffect, useRef, useState } from "react";
 import Link from "next/link";
-import { Phone, Search, MessageCircle, ChevronDown } from "lucide-react";
+import { Phone, Search, MessageCircle, ChevronDown, Menu, X } from "lucide-react";
 import { projectHref, type City, type Project } from "@/lib/projects";
 
 type Item = { href: string; t: string };
@@ -22,6 +22,8 @@ export function RtHeader({ cities = [], projects = [] }: { cities?: City[]; proj
   const [solid, setSolid] = useState(false);
   const [over, setOver] = useState(true); // every page starts with a full-bleed photo hero, so render white first
   const [open, setOpen] = useState<string | null>(null);
+  const [menu, setMenu] = useState(false);
+  const [acc, setAcc] = useState<string | null>(null);
   const timer = useRef<ReturnType<typeof setTimeout> | null>(null);
   const navRef = useRef<HTMLElement>(null);
 
@@ -43,6 +45,8 @@ export function RtHeader({ cities = [], projects = [] }: { cities?: City[]; proj
   const hold = (t: string) => { if (timer.current) clearTimeout(timer.current); setOpen(t); };
   const release = () => { if (timer.current) clearTimeout(timer.current); timer.current = setTimeout(() => setOpen(null), 160); };
   const close = useCallback(() => setOpen(null), []);
+  const closeMenu = () => { setMenu(false); setAcc(null); };
+  useEffect(() => { document.body.style.overflow = menu ? "hidden" : ""; return () => { document.body.style.overflow = ""; }; }, [menu]);
 
   useEffect(() => {
     const onScroll = () => setSolid(window.scrollY > 80);
@@ -53,15 +57,15 @@ export function RtHeader({ cities = [], projects = [] }: { cities?: City[]; proj
     window.addEventListener("scroll", onS, { passive: true }); onS();
     const onDoc = (e: MouseEvent) => { if (navRef.current && !navRef.current.contains(e.target as Node)) close(); };
     document.addEventListener("pointerdown", onDoc);
-    const onKey = (e: KeyboardEvent) => { if (e.key === "Escape") close(); };
+    const onKey = (e: KeyboardEvent) => { if (e.key === "Escape") { close(); setMenu(false); } };
     document.addEventListener("keydown", onKey);
     return () => { window.removeEventListener("scroll", onScroll); window.removeEventListener("scroll", onS); document.removeEventListener("pointerdown", onDoc); document.removeEventListener("keydown", onKey); };
   }, [close]);
 
   return (
-    <header className={`rt-header ${solid ? "is-solid" : ""} ${over ? "is-over" : ""} ${open ? "has-open" : ""}`}>
+    <header className={`rt-header ${solid ? "is-solid" : ""} ${over ? "is-over" : ""} ${open ? "has-open" : ""} ${menu ? "menu-open" : ""}`}>
       <div className="rt-header-in">
-        <Link className="rt-logo" href="/" aria-label="رواسي العقارية">
+        <Link className="rt-logo" href="/" aria-label="رواسي العقارية" onClick={closeMenu}>
           <img className="rt-logo-w" src="/images/rawasi-logo-white.png" alt="" width={666} height={516} />
           <img className="rt-logo-c" src="/images/rawasi-logo-color.png" alt="رواسي العقارية" width={666} height={516} />
         </Link>
@@ -95,7 +99,29 @@ export function RtHeader({ cities = [], projects = [] }: { cities?: City[]; proj
           <a href="#contact" aria-label="واتساب"><MessageCircle size={17} /></a>
           <a href="#search" aria-label="بحث"><Search size={17} /></a>
           <a href="#en" className="rt-lang">EN</a>
+          <button className="rt-burger" aria-label={menu ? "إغلاق القائمة" : "فتح القائمة"} aria-expanded={menu} aria-controls="rt-mobile-menu" onClick={() => setMenu((v) => !v)}>
+            {menu ? <X size={24} /> : <Menu size={24} />}
+          </button>
         </div>
+      </div>
+      <div id="rt-mobile-menu" className={`rt-mm ${menu ? "is-open" : ""}`} aria-hidden={!menu}>
+        <nav aria-label="القائمة">
+          {nav.map((l) => l.groups ? (
+            <div key={l.t} className={`rt-mm-acc ${acc === l.t ? "is-open" : ""}`}>
+              <button aria-expanded={acc === l.t} onClick={() => setAcc(acc === l.t ? null : l.t)} tabIndex={menu ? 0 : -1}>{l.t}<ChevronDown size={18} /></button>
+              <div className="rt-mm-sub">
+                {l.groups.map((g, i) => (
+                  <div key={i}>
+                    {g.title && <p className="rt-dd-title">{g.title}</p>}
+                    {g.items.map((it) => <Link key={it.href + it.t} href={it.href} onClick={closeMenu} tabIndex={menu && acc === l.t ? 0 : -1}>{it.t}</Link>)}
+                  </div>
+                ))}
+              </div>
+            </div>
+          ) : (
+            <Link key={l.t} href={l.href} className="rt-mm-link" onClick={closeMenu} tabIndex={menu ? 0 : -1}>{l.t}</Link>
+          ))}
+        </nav>
       </div>
     </header>
   );
