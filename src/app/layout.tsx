@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import localFont from "next/font/local";
 import "./globals.css";
 const plex = localFont({
@@ -36,7 +36,15 @@ export const metadata: Metadata = {
   description:
     "تصور بصري أولي للمنصة الرقمية لشركة رواسي العقارية. استكشف الشركة والمشاريع وتجربة المخطط التفاعلي التوضيحية.",
   robots: { index: false, follow: false },
+  openGraph: {
+    type: "website",
+    locale: "ar_SA",
+    siteName: "رواسي العقارية",
+    title: "رواسي العقارية | ثبات الجذور واتساع الرؤية",
+    description: "المنصة الرقمية لشركة رواسي العقارية: الشركة والمشاريع والمخطط التفاعلي.",
+  },
 };
+export const viewport: Viewport = { themeColor: "#0f2c59", width: "device-width", initialScale: 1 };
 export default function RootLayout({
   children,
 }: Readonly<{ children: React.ReactNode }>) {
