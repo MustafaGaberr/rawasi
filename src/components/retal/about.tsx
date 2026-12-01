@@ -23,13 +23,17 @@ function Count({ to, suffix = "+", format }: { to: number; suffix?: string; form
 
 export function RtAbout() {
   return (
-    <>
       <section className="rt-about rt-wrap">
         <Reveal><p className="rt-eyebrow">عن رواسي</p></Reveal>
         <Reveal delay={80}><h2 className="rt-h2">الجيل <em>القادم</em><br />من شركات التطوير العمراني</h2></Reveal>
         <Reveal delay={160}><p className="rt-lead">نص تعريفي مؤقت. تعمل الشركة في تطوير المجتمعات السكنية والتجارية ومتعددة الاستخدامات، وتبني مشاريعها على الموقع المميز والجودة والالتزام بالتسليم. سيُستبدل هذا النص بمحتوى الشركة المعتمد.</p></Reveal>
         <Reveal delay={240}><a className="rt-btn" href="#">حمّل الملف التعريفي</a></Reveal>
       </section>
+  );
+}
+
+export function RtCounters() {
+  return (
       <section className="rt-counters rt-wrap">
         <div className="rt-counters-grid">
           <div><Count to={6} /><p>مليون متر مربع<br />إجمالي مساحة التطوير</p></div>
@@ -39,6 +43,5 @@ export function RtAbout() {
         </div>
         <Reveal className="rt-counters-img"><img src="/images/ph6.jpg" alt="صورة مؤقتة لمبنى معماري" loading="lazy" /></Reveal>
       </section>
-    </>
   );
 }

@@ -5,6 +5,8 @@ import { projectHref } from "@/lib/projects";
 import { PlotMap } from "@/components/retal/plot-map";
 import { Reveal } from "@/components/retal/reveal";
 
+export const dynamicParams = false;
+
 export async function generateStaticParams() {
   return (await getProjects()).map((p) => ({ city: p.citySlug, slug: p.slug }));
 }
@@ -20,7 +22,7 @@ export default async function ProjectPage({ params }: { params: Promise<{ city: 
     <>
       <section className="pj-hero" data-rt-over="image" style={{ backgroundImage: `url(${p.image})` }}>
         <div className="rt-wrap">
-          <p className="pj-crumb"><Link href="/retal">الرئيسية</Link> / {c.name} / {p.title}</p>
+          <p className="pj-crumb"><Link href="/">الرئيسية</Link> / {c.name} / {p.title}</p>
           <h1>{p.title}</h1>
         </div>
       </section>

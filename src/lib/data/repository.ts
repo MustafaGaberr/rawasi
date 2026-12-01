@@ -2,6 +2,7 @@
 // NestJS API (Postgres/MySQL behind it); pages and components only use these typed functions.
 import { CITIES, PROJECTS, type City, type Project } from "../projects";
 import { PLOTS, VIEWBOX } from "../ajdal/plots-data";
+import { ARTICLES, type Article } from "../articles";
 import type { PlotMapData, PlotRecord, PlotStatus } from "./types";
 
 export async function getCities(): Promise<City[]> { return CITIES; }
@@ -24,3 +25,6 @@ export async function getPlotMap(projectSlug: string): Promise<PlotMapData | nul
 
 /** Sales WhatsApp number (placeholder). */
 export async function getSalesWhatsapp(): Promise<string> { return "966500000000"; }
+
+/** Blog articles, newest first. */
+export async function getArticles(limit?: number): Promise<Article[]> { return limit ? ARTICLES.slice(0, limit) : ARTICLES; }

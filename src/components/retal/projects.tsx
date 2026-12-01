@@ -1,18 +1,24 @@
 "use client";
 import { useRef, useState } from "react";
+import Link from "next/link";
 import { Reveal } from "./reveal";
+import { projectHref, type City, type Project } from "@/lib/projects";
 
-const items = [
-  { n: "أجدال", c: "جدة", img: "/images/ph1.jpg" },
-  { n: "أبيان نورث", c: "الرياض", img: "/images/ph7.jpg" },
-  { n: "بالم هيلز", c: "جدة", img: "/images/ph3.jpg" },
-  { n: "المنطقة الصناعية", c: "الدمام", img: "/images/ph5.jpg" },
-  { n: "رواسي لوجستيكس", c: "الرياض", img: "/images/ph6.jpg" },
-  { n: "مشروع قادم", c: "الخبر", img: "/images/ph8.jpg" },
-  { n: "مشروع قادم", c: "الرياض", img: "/images/ph4.jpg" },
-];
+/** Retal's "newcomm" block: heading and intro text only. */
+export function RtNewComm() {
+  return (
+    <section className="rt-newcomm">
+      <div className="rt-wrap">
+        <Reveal><p className="rt-eyebrow">المجتمعات الجديدة</p></Reveal>
+        <Reveal delay={80}><h2 className="rt-h2">مشاريع تتميز بالنوعية<br />والعصرية والجودة</h2></Reveal>
+        <Reveal delay={160}><p className="rt-lead">نص مؤقت يصف المشاريع. تسهم مشاريعنا في إحداث تأثير تلمسه في المكان عبر مزيجها الفريد وتحقق عوائد استثمارية جيدة.</p></Reveal>
+      </div>
+    </section>
+  );
+}
 
-export function RtProjects() {
+/** Retal's "projects-section": horizontal rail of project cards. */
+export function RtProjects({ projects, cities }: { projects: Project[]; cities: City[] }) {
   const ref = useRef<HTMLDivElement>(null);
   const [p, setP] = useState(0);
   const onScroll = () => {
@@ -20,18 +26,14 @@ export function RtProjects() {
     const max = el.scrollWidth - el.clientWidth;
     setP(max > 0 ? Math.min(1, Math.abs(el.scrollLeft) / max) : 0);
   };
+  const cityName = (slug: string) => cities.find((c) => c.slug === slug)?.name ?? "";
   return (
     <section className="rt-projects">
-      <div className="rt-wrap">
-        <Reveal><p className="rt-eyebrow">المجتمعات الجديدة</p></Reveal>
-        <Reveal delay={80}><h2 className="rt-h2">مشاريع تتميز بالنوعية<br />والعصرية والجودة</h2></Reveal>
-        <Reveal delay={160}><p className="rt-lead">نص مؤقت يصف المشاريع. تسهم مشاريعنا في إحداث تأثير تلمسه في المكان عبر مزيجها الفريد وتحقق عوائد استثمارية جيدة.</p></Reveal>
-      </div>
       <div className="rt-rail" ref={ref} onScroll={onScroll}>
-        {items.map((it, k) => (
-          <Reveal key={k} delay={k * 70} className="rt-card">
-            <a href="#"><div className="rt-card-img"><img src={it.img} alt="" loading="lazy" /></div>
-              <h3>{it.n}</h3><span>{it.c}</span></a>
+        {projects.map((it, k) => (
+          <Reveal key={it.slug} delay={k * 70} className="rt-card">
+            <Link href={projectHref(it)}><div className="rt-card-img"><img src={it.image} alt="" loading="lazy" /></div>
+              <h3>{it.title}</h3><span>{cityName(it.citySlug)}</span></Link>
           </Reveal>
         ))}
       </div>
