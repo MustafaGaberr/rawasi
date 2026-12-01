@@ -23,7 +23,7 @@ export function RtFooter() {
         <div className="rt-legal">
           <HomeLink className="rt-foot-logo-link" aria-label="رواسي العقارية - الصفحة الرئيسية"><img className="rt-foot-logo" src="/images/rawasi-logo-white.png" alt="رواسي العقارية" width={666} height={516} /></HomeLink>
           <span>جميع الحقوق محفوظة © رواسي العقارية 2026</span>
-          <span><a href="#">سياسة الخصوصية</a> <b>•</b> <a href="#">تعليمات الاستخدام</a> <b>•</b> <Link href="/credits">التراخيص</Link></span>
+          <span><Link href="/privacy">سياسة الخصوصية</Link> <b>•</b> <Link href="/terms">تعليمات الاستخدام</Link> <b>•</b> <Link href="/credits">التراخيص</Link></span>
         </div>
       </div>
     </footer>
