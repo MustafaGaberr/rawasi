@@ -485,3 +485,16 @@ html{scroll-behavior:smooth}
 .rt-btn{display:inline-block;background:var(--ac);color:#fff!important;padding:10px 26px;font-size:14px;font-weight:600;line-height:1.8;border-radius:2px;transition:background .25s,transform .25s}
 .rt-btn:hover{background:var(--ac2);transform:translateY(-2px)}
 .rt-about .rt-eyebrow::before{content:"\2014\00a0"}
+
+/* hero slider details */
+.rt-hero-slides{transition:none!important;transform:none!important}
+.rt-hero-slide{left:0;will-change:transform}
+.rt-hero-logo{display:flex;align-items:center;gap:14px;color:#fff}
+.rt-hero-logo svg{flex:none;filter:drop-shadow(0 2px 10px rgba(0,0,0,.25))}
+.rt-hero-logo strong{display:block;font-family:var(--rt-display),var(--rt-font),serif;font-weight:400;font-size:34px;line-height:1.2;text-shadow:0 2px 14px rgba(0,0,0,.35)}
+.rt-hero-logo small{display:block;margin-top:2px;font-size:12px;letter-spacing:.04em;opacity:.85;font-weight:300}
+.rt-hero-info{gap:34px}
+.rt-hero-facts{border-top:1px solid rgba(255,255,255,.55)}
+.rt-hero-facts dt{font-size:13.5px;font-weight:600;letter-spacing:.01em}
+.rt-hero-facts dd{font-size:13px;font-weight:300;opacity:.95;margin-top:12px}
+.rt-hero-rail::after{background:rgba(255,255,255,.7);right:-26px;top:-34px;bottom:-30px}
