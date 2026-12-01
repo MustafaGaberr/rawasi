@@ -469,3 +469,10 @@ html{scroll-behavior:smooth}
 .rt h1,.rt h2,.rt h3,.rt h4,.rt .rt-h2,.rt .pj-hero h1{font-family:var(--rt-head)}
 .rt .rt-hero-headline{font-family:var(--rt-display),var(--rt-font),serif}
 .rt h1,.rt h2,.rt h3,.rt h4{font-weight:600}
+
+/* GPU transform rail (projects): translate3d track, eased tween + inertia in one rAF loop */
+.rt-projects .rt-rail{overflow:hidden;padding:12px 0 8px;touch-action:pan-y;scroll-snap-type:none;user-select:none;-webkit-user-select:none}
+.rt-projects .rt-track{display:flex;gap:20px;padding-inline:24px;width:max-content;will-change:transform;backface-visibility:hidden}
+.rt-projects .rt-rail.is-drag .rt-card{pointer-events:none}
+.rt-projects .rt-progress i{transition:none;will-change:transform}
+.rt-card-img{will-change:clip-path;transition:clip-path .38s cubic-bezier(.22,.8,.3,1)}
