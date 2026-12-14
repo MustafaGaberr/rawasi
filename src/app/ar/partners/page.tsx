@@ -4,6 +4,7 @@ import { PageIntro, SectionHeading, ActionLink } from "@/components/ui";
 import { PARTNERS } from "@/lib/data/rawasi";
 
 export const metadata: Metadata = {
+  alternates: { canonical: "/ar/partners" },
   title: "شركاؤنا",
   description:
     "شراكات رواسي العقارية في صناعة العقارات: جهات تمويلية ومطورون ومستشارون يعملون معنا على مشاريع الشركة في المملكة.",

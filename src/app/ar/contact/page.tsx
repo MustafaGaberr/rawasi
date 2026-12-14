@@ -5,6 +5,7 @@ import { Contact } from "@/components/contact";
 import { SITE } from "@/lib/data/rawasi";
 
 export const metadata: Metadata = {
+  alternates: { canonical: "/ar/contact" },
   title: "اتصل بنا",
   description:
     "تواصل مع رواسي العقارية: هاتف 00966 11 238 60 90، البريد info@rawasi-sa.com، وواتساب خدمة العملاء. المقر الرئيسي في الرياض، المملكة العربية السعودية.",

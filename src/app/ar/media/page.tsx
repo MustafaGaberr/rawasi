@@ -8,6 +8,7 @@ import { ARTICLES } from "@/lib/articles";
 import { formatDate } from "@/lib/content";
 
 export const metadata: Metadata = {
+  alternates: { canonical: "/ar/media" },
   title: "المركز الإعلامي",
   description:
     "أخبار رواسي العقارية واتفاقياتها ومشاريعها ومزاداتها، كما نُشرت على الموقع الرسمي.",

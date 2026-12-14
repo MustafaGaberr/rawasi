@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import {
@@ -19,6 +20,12 @@ import { Contact } from "@/components/contact";
 import { PlanPreview } from "@/components/masterplan";
 import { projects, media } from "@/lib/content";
 import { INTRO, SERVICES, SITE, STATS, VISION } from "@/lib/data/rawasi";
+
+export const metadata: Metadata = {
+  alternates: { canonical: "/ar" },
+  description:
+    "رواسي العقارية: مشاريع في جدة والرياض والقصيم، وخدمات التطوير والاستثمار وإدارة الممتلكات منذ 2007.",
+};
 
 export default function Home() {
   return (

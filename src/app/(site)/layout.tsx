@@ -7,7 +7,6 @@ import { RtFooter } from "@/components/retal/footer";
 
 export const metadata: Metadata = {
   title: { default: "رواسي العقارية", template: "%s | رواسي العقارية" },
-  robots: { index: false, follow: false },
 };
 
 export default async function RetalLayout({ children }: { children: React.ReactNode }) {

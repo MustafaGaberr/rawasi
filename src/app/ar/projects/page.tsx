@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { PageIntro } from "@/components/ui";
 import { ProjectBrowser } from "@/components/project-browser";
-export const metadata: Metadata = { title: "مشاريعنا" };
+export const metadata: Metadata = { title: "مشاريعنا", alternates: { canonical: "/ar/projects" }, description: "مشاريع رواسي العقارية في جدة والرياض والقصيم: أجدال جدة، صناعية الشمال، وبالم هيلز." };
 export default async function Projects({
   searchParams,
 }: {

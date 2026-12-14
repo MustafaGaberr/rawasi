@@ -9,6 +9,7 @@ import { Contact } from "@/components/contact";
 import { GOALS, INTRO, MISSION, SITE, STATS, STORY, VISION } from "@/lib/data/rawasi";
 
 export const metadata: Metadata = {
+  alternates: { canonical: "/ar/about" },
   title: "عن رواسي",
   description:
     "رواسي العقارية: شركة سعودية ذات مسؤولية محدودة مقرها الرياض، تأسست عام 2007، تعمل في التطوير والاستثمار والخدمات العقارية.",
