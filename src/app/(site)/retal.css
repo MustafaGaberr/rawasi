@@ -239,7 +239,7 @@ html{scroll-behavior:smooth}
 .aj-chip--reserved i,.aj-dot--reserved{background:#f0a823}
 .aj-chip--sold i,.aj-dot--sold{background:#b6c3d4}
 .aj-stage{display:grid;grid-template-columns:1fr 300px;gap:20px;align-items:stretch}
-.aj-canvas{position:relative;background:#fff;border:1px solid #d6e0ea;height:min(70vh,640px);min-height:420px;overflow:hidden;cursor:grab;touch-action:none;user-select:none}
+.aj-canvas{position:relative;background:#fff;border:1px solid #d6e0ea;height:min(70vh,640px);min-height:420px;overflow:hidden;cursor:grab;touch-action:pan-y;user-select:none}
 .aj-canvas:active{cursor:grabbing}
 .aj-canvas svg{width:100%;height:100%;display:block}
 .aj-plot{stroke:#fff;stroke-width:.9;transition:fill .2s,opacity .25s;cursor:pointer}
@@ -287,7 +287,7 @@ html{scroll-behavior:smooth}
 
 
 /* mobile menu */
-.rt-burger{display:none;background:none;border:0;color:inherit;padding:6px;line-height:0}
+.rt-burger{display:none;background:none;border:0;color:inherit;padding:6px;line-height:0;min-width:44px;min-height:44px;align-items:center;justify-content:center}
 .rt-mm{position:fixed;inset:0;z-index:-1;padding:90px 20px 30px;background:#fff;color:var(--ink);overflow:auto;opacity:0;visibility:hidden;transform:translateY(-12px);transition:opacity .28s var(--ease),transform .28s var(--ease),visibility .28s}
 .rt-mm.is-open{opacity:1;visibility:visible;transform:none}
 .rt-mm nav{display:flex;flex-direction:column;max-width:560px;margin:0 auto}
@@ -303,7 +303,7 @@ html{scroll-behavior:smooth}
 .rt-header.menu-open .rt-logo-w{opacity:1!important}.rt-header.menu-open .rt-logo-c{opacity:0!important}
 @media(max-width:1180px){
   .rt-dd{display:none}
-  .rt-burger{display:block}
+  .rt-burger{display:flex}
   .rt-tools{gap:12px}
   .rt-tools a:not(.rt-lang){display:none}
   .rt-logo{width:72px;height:56px}
@@ -323,7 +323,7 @@ html{scroll-behavior:smooth}
 .gl-mini{position:absolute;z-index:5;bottom:14px;inset-inline-end:16px;width:118px;height:76px;border:2px solid #fff;border-radius:10px;background:#0d2a4a url(/globe/earth_1k.jpg) 62% 38%/340% auto;box-shadow:0 4px 14px rgba(8,24,48,.35);cursor:pointer;display:flex;align-items:flex-end;justify-content:center;padding:0;opacity:0;transition:opacity .6s .3s,transform .2s}
 .gl-mini.is-on{opacity:1}.gl-mini:hover{transform:scale(1.04)}
 .gl-mini span{width:100%;text-align:center;font-size:11px;font-weight:600;color:#fff;padding:3px 0;background:linear-gradient(transparent,rgba(0,0,0,.6));border-radius:0 0 8px 8px}
-.gl-credit{position:absolute;z-index:5;top:8px;inset-inline-start:12px;margin:0;font-size:10px;color:#fff;opacity:.75;text-shadow:0 1px 3px rgba(0,0,0,.6)}.gl-credit a{text-decoration:underline}
+.gl-credit{position:absolute;z-index:5;top:8px;inset-inline-start:12px;margin:0;font-size:11px;color:#fff;opacity:.75;text-shadow:0 1px 3px rgba(0,0,0,.6)}.gl-credit a{text-decoration:underline}
 @media(max-width:900px){.gl-tabs{inset-inline-end:16px;bottom:100px}.gl-mini{width:96px;height:62px}}
 .gl-citywrap{position:absolute;inset:0;z-index:7;animation:cm-in 1s var(--ease) both}
 @keyframes cm-in{from{opacity:0}to{opacity:1}}
