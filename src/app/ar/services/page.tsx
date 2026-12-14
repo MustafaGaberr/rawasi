@@ -4,6 +4,7 @@ import { Contact } from "@/components/contact";
 import { SERVICES } from "@/lib/data/rawasi";
 
 export const metadata: Metadata = {
+  alternates: { canonical: "/ar/services" },
   title: "خدماتنا",
   description:
     "خدمات رواسي العقارية: الاستثمار العقاري، التطوير العقاري، التسويق العقاري، إدارة الممتلكات، إدارة صناديق التمويل، الدراسات، إدارة المرافق، إدارة المشاريع والوساطة العقارية.",
