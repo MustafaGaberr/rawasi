@@ -3,7 +3,7 @@ import Image from "next/image";
 import { notFound } from "next/navigation";
 import { MapPin, ArrowDown, ArrowUpLeft } from "lucide-react";
 import Link from "next/link";
-import { projects } from "@/lib/content";
+import { PROJECTS, CITIES } from "@/lib/projects";
 import {
   Breadcrumb,
   SectionHeading,
@@ -11,32 +11,47 @@ import {
   ActionLink,
 } from "@/components/ui";
 import { Masterplan } from "@/components/masterplan";
+
 export function generateStaticParams() {
-  return projects.map((p) => ({ slug: p.slug }));
+  return PROJECTS.map((p) => ({ slug: p.slug }));
 }
+
 export async function generateMetadata({
   params,
 }: {
   params: Promise<{ slug: string }>;
 }): Promise<Metadata> {
   const { slug } = await params;
-  return { title: projects.find((p) => p.slug === slug)?.title ?? "المشروع" };
+  const project = PROJECTS.find((p) => p.slug === slug);
+  if (!project) return { title: "المشروع" };
+  return {
+    title: project.title,
+    description: project.desc,
+    openGraph: {
+      type: "article",
+      title: project.title,
+      description: project.desc,
+      images: [project.image],
+    },
+  };
 }
+
 export default async function ProjectDetail({
   params,
 }: {
   params: Promise<{ slug: string }>;
 }) {
   const { slug } = await params;
-  const p = projects.find((p) => p.slug === slug);
+  const p = PROJECTS.find((x) => x.slug === slug);
   if (!p) notFound();
-  const ajdal = slug === "ajdal";
+  const city = CITIES.find((c) => c.slug === p.citySlug);
+  const hasPlots = Boolean(p.hasPlots);
   return (
     <>
       <section className="project-hero">
         <Image
           src={p.image}
-          alt={`صورة معمارية توضيحية لفئة ${p.category} وليست صورة رسمية للمشروع`}
+          alt={`مشروع ${p.title} - ${p.type}`}
           fill
           priority
           sizes="100vw"
@@ -49,20 +64,13 @@ export default async function ProjectDetail({
           />
           <span className="project-location">
             <MapPin size={16} aria-hidden="true" />
-            {p.city} / {p.type}
+            {city?.name} / {p.type}
           </span>
           <h1>{p.title}</h1>
-          <p>
-            {ajdal
-              ? "مساحات تتسع للرؤية. ومكان يحتضن الإمكانات."
-              : p.description}
-          </p>
-          <ActionLink href={ajdal ? "#masterplan" : "#overview"}>
-            {ajdal ? "استكشف المخطط التصوري" : "تعرّف على المشروع"}
+          <p>{p.desc}</p>
+          <ActionLink href={hasPlots ? "#masterplan" : "#overview"}>
+            {hasPlots ? "استكشف المخطط التفاعلي" : "تعرّف على المشروع"}
           </ActionLink>
-          <span className="project-image-note">
-            تصور لواجهة المشروع · الصورة توضيحية
-          </span>
         </div>
         <a
           className="project-scroll"
@@ -76,7 +84,7 @@ export default async function ProjectDetail({
         <div className="container">
           <a href="#overview">عن المشروع</a>
           <a href="#gallery">معرض الصور</a>
-          {ajdal && <a href="#masterplan">المخطط التفاعلي</a>}
+          {hasPlots && <a href="#masterplan">المخطط التفاعلي</a>}
           <a href="#project-contact">تواصل معنا</a>
         </div>
       </nav>
@@ -86,87 +94,69 @@ export default async function ProjectDetail({
       >
         <div>
           <SectionHeading
-            title={ajdal ? "هنا، تبدأ حكاية المكان." : "مكان يحمل إمكاناته."}
-            description={p.description}
+            title="تفاصيل المشروع"
+            description={p.sections[0]?.heading ?? p.desc}
           />
-          <p>
-            عرض أولي للتعريف بالمشروع ومجال استخدامه. تُستكمل معلومات الموقع
-            التفصيلية والمرافق والملفات بعد اعتمادها من رواسي.
-          </p>
+          {p.sections[0]?.body.map((t, i) => (
+            <p key={i}>{t}</p>
+          ))}
         </div>
         <dl className="project-facts">
           <div>
             <dt>المشروع</dt>
             <dd>{p.title}</dd>
           </div>
-          <div>
-            <dt>المدينة</dt>
-            <dd>{p.city}</dd>
-          </div>
+          {p.facts.map((f) => (
+            <div key={f.label}>
+              <dt>{f.label}</dt>
+              <dd>{f.value}</dd>
+            </div>
+          ))}
           <div>
             <dt>مجال التطوير</dt>
             <dd>{p.category}</dd>
           </div>
-          <div>
-            <dt>بيانات العرض التجاري</dt>
-            <dd>بانتظار الاعتماد</dd>
-          </div>
         </dl>
       </section>
-      {ajdal && (
-        <section className="unit-categories">
-          <div className="container unit-layout">
-            <SectionHeading
-              title="مساحات لوجهات مختلفة."
-              description="يعرض المحتوى المقدم فئتين رئيسيتين من استخدامات الأراضي في مخطط أجدال."
-            />
-            <div className="unit-types">
-              <div>
-                <span>سكني</span>
-                <h3>مساحة لحياة تتشكل.</h3>
-                <p>
-                  أراضٍ سكنية ضمن نطاق المشروع. التفاصيل والمساحات الرسمية
-                  بانتظار ملفات المشروع المعتمدة.
-                </p>
+      {p.sections.length > 1 && (
+        <section className="container section-space">
+          <div className="project-sections">
+            {p.sections.slice(1).map((s) => (
+              <div className="project-section" key={s.heading}>
+                <h2>{s.heading}</h2>
+                {s.body.map((t, i) => (
+                  <p key={i}>{t}</p>
+                ))}
               </div>
-              <div>
-                <span>تجاري</span>
-                <h3>أفق للأعمال والاستثمار.</h3>
-                <p>
-                  أراضٍ تجارية ضمن المشروع. لا يتضمن هذا العرض وحدات متاحة للبيع
-                  أو بيانات تسعير.
-                </p>
-              </div>
-            </div>
+            ))}
           </div>
         </section>
       )}
       <section className="container section-space" id="gallery">
         <SectionHeading
           title="من زوايا المكان."
-          description="معاينة لتصميم معرض المشروع. جميع الصور أدناه توضيحية لحين توفير الصور الرسمية المعتمدة."
+          description="صور المشروع كما نُشرت على الموقع الرسمي لرواسي العقارية."
         />
         <div className="project-gallery">
-          <EditorialImage
-            src={p.image}
-            alt="صورة معمارية توضيحية لمعرض المشروع"
-          />
-          <EditorialImage
-            src="/images/interior.jpg"
-            alt="تفصيل داخلي توضيحي وليس من المشروع"
-          />
+          {p.gallery.map((src, i) => (
+            <EditorialImage
+              key={src}
+              src={src}
+              alt={`صورة ${i + 1} من مشروع ${p.title}`}
+              caption={false}
+            />
+          ))}
         </div>
       </section>
-      {ajdal && <Masterplan />}
+      {hasPlots && <Masterplan />}
       <section id="project-contact" className="project-contact">
         <div className="container">
           <h2>لنتحدث عن {p.title}.</h2>
           <p>ابدأ من الفكرة التي تتطلع إليها، وشاركنا اهتمامك بالمشروع.</p>
-          <Link href="/ar#contact" className="button">
-            انتقل إلى نموذج التواصل
+          <Link href="/ar/contact" className="button">
+            تواصل مع فريق رواسي
             <ArrowUpLeft size={18} aria-hidden="true" />
           </Link>
-          <small>نموذج التواصل للمعاينة المحلية فقط.</small>
         </div>
       </section>
       <div className="container back-to-projects">

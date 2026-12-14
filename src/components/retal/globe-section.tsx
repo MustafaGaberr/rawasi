@@ -308,7 +308,6 @@ export function GlobeSection({ cities: CITIES, projects: PROJECTS }: { cities: C
               {groups.map(({ c, items }) => (
                 <div key={c.slug} className="gl-group">
                   <p className="gl-gk"><MapPin size={13} /> {c.name} <b>{items.length}</b></p>
-                  {c.placeholder && <p className="gl-note">المدينة مؤقتة لحين اعتماد الموقع.</p>}
                   <ul>
                     {items.map((p) => (
                       <li key={p.slug}>

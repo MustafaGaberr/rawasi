@@ -1,6 +1,8 @@
 import Link from "next/link";
 import Image from "next/image";
 import { navigation } from "@/lib/content";
+import { SITE } from "@/lib/data/rawasi";
+
 export function Footer() {
   return (
     <footer className="site-footer">
@@ -31,26 +33,40 @@ export function Footer() {
           </nav>
         </div>
         <div>
-          <h2>نحو وجهتك القادمة</h2>
-          <nav aria-label="روابط المشاريع">
-            <Link href="/ar/projects/ajdal">مخطط أجدال</Link>
-            <Link href="/ar/projects?category=سكني">المشاريع السكنية</Link>
-            <Link href="/ar#contact">تواصل معنا</Link>
+          <h2>تواصل معنا</h2>
+          <nav aria-label="قنوات التواصل">
+            <a href={SITE.phoneHref} dir="ltr">
+              {SITE.phone}
+            </a>
+            <a href={`mailto:${SITE.email}`} dir="ltr">
+              {SITE.email}
+            </a>
+            <a href={SITE.whatsappHref} target="_blank" rel="noreferrer">
+              واتساب خدمة العملاء
+            </a>
+            <span>{SITE.address}</span>
           </nav>
         </div>
         <div className="footer-note">
-          <h2>رواسي الرقمية</h2>
-          <p>
-            تصور بصري أولي للمنصة.
-            <br />
-            العربية أولًا، وبنية مهيأة للتوسع اللغوي.
-          </p>
-          <span>المرحلة الأولى · معاينة محلية</span>
+          <h2>تابع رواسي</h2>
+          <nav aria-label="حسابات التواصل الاجتماعي">
+            {SITE.socials.map((s) => (
+              <a key={s.href} href={s.href} target="_blank" rel="noreferrer">
+                {s.label}
+              </a>
+            ))}
+          </nav>
+          <span>
+            <Link href="/credits">التراخيص</Link>
+          </span>
         </div>
       </div>
       <div className="container footer-bottom">
         <span>رواسي العقارية © {new Date().getFullYear()}</span>
-        <span>الصور والمخططات التوضيحية لا تمثل معلومات بيع معتمدة.</span>
+        <span>
+          <Link href="/privacy">سياسة الخصوصية</Link> ·{" "}
+          <Link href="/terms">الشروط والأحكام</Link>
+        </span>
       </div>
     </footer>
   );

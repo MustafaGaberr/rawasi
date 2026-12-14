@@ -3,6 +3,9 @@ import { useState } from "react";
 import { SlidersHorizontal, RotateCcw } from "lucide-react";
 import { projects } from "@/lib/content";
 import { ProjectCard } from "./ui";
+
+const unique = (xs: string[]) => Array.from(new Set(xs));
+
 export function ProjectBrowser({
   initialCategory = "",
 }: {
@@ -11,6 +14,9 @@ export function ProjectBrowser({
   const [city, setCity] = useState("");
   const [category, setCategory] = useState(initialCategory);
   const [type, setType] = useState("");
+  const cities = unique(projects.map((p) => p.city));
+  const categories = unique(projects.map((p) => p.category));
+  const types = unique(projects.map((p) => p.type));
   const filtered = projects.filter(
     (p) =>
       (!city || p.city === city) &&
@@ -37,9 +43,9 @@ export function ProjectBrowser({
             onChange={(e) => setCity(e.target.value)}
           >
             <option value="">كل المدن</option>
-            <option>جدة</option>
-            <option>الرياض</option>
-            <option>بانتظار الاعتماد</option>
+            {cities.map((c) => (
+              <option key={c}>{c}</option>
+            ))}
           </select>
         </label>
         <label>
@@ -50,7 +56,7 @@ export function ProjectBrowser({
             onChange={(e) => setCategory(e.target.value)}
           >
             <option value="">كل القطاعات</option>
-            {["سكني", "متعدد الاستخدامات", "صناعي", "لوجستي"].map((c) => (
+            {categories.map((c) => (
               <option key={c}>{c}</option>
             ))}
           </select>
@@ -63,7 +69,7 @@ export function ProjectBrowser({
             onChange={(e) => setType(e.target.value)}
           >
             <option value="">كل الأنواع</option>
-            {["مخططات أراضٍ", "مجتمعات سكنية", "تطوير استثماري"].map((c) => (
+            {types.map((c) => (
               <option key={c}>{c}</option>
             ))}
           </select>
@@ -75,7 +81,7 @@ export function ProjectBrowser({
       </div>
       <div className="results-line">
         <span role="status">{filtered.length} مشاريع ضمن العرض</span>
-        <span>أسماء وتصنيفات واردة في المحتوى المقدم</span>
+        <span>مشاريع رواسي العقارية</span>
       </div>
       {filtered.length ? (
         <div className="portfolio-grid">
@@ -92,10 +98,6 @@ export function ProjectBrowser({
           </button>
         </div>
       )}
-      <p className="source-note">
-        العرض لا يشير إلى توافر وحدات أو حالة تنفيذ. تفاصيل المشاريع وصورها
-        النهائية تخضع لاعتماد العميل.
-      </p>
     </div>
   );
 }
