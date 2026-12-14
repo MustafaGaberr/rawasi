@@ -67,5 +67,5 @@ export const PROJECTS: Project[] = [
 
 export const cityOf = (slug: string) => CITIES.find((c) => c.slug === slug)!;
 export const projectsIn = (citySlug: string) => PROJECTS.filter((p) => p.citySlug === citySlug);
-export const projectHref = (p: Project) => `/${p.citySlug}/${p.slug}`;
+export const projectHref = (p: Project) => `/ar/projects/${p.slug}`;
 export const projectDetailHref = (p: Project) => `/ar/projects/${p.slug}`;

@@ -10,7 +10,8 @@ import {
   EditorialImage,
   ActionLink,
 } from "@/components/ui";
-import { Masterplan } from "@/components/masterplan";
+import { PlotMap } from "@/components/retal/plot-map";
+import { getPlotMap, getSalesWhatsapp } from "@/lib/data/repository";
 
 export function generateStaticParams() {
   return PROJECTS.map((p) => ({ slug: p.slug }));
@@ -47,6 +48,10 @@ export default async function ProjectDetail({
   if (!p) notFound();
   const city = CITIES.find((c) => c.slug === p.citySlug);
   const hasPlots = Boolean(p.hasPlots);
+  const [plotMap, whatsapp] = await Promise.all([
+    hasPlots ? getPlotMap(p.slug) : Promise.resolve(null),
+    getSalesWhatsapp(),
+  ]);
   return (
     <>
       <section className="project-hero">
@@ -149,7 +154,16 @@ export default async function ProjectDetail({
           ))}
         </div>
       </section>
-      {hasPlots && <Masterplan />}
+      {plotMap && (
+        <div className="rt">
+          <PlotMap
+            plots={plotMap.plots}
+            viewBox={plotMap.viewBox}
+            whatsapp={whatsapp}
+            projectName={p.title}
+          />
+        </div>
+      )}
       <section id="project-contact" className="project-contact">
         <div className="container">
           <h2>لنتحدث عن {p.title}.</h2>

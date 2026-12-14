@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import Image from "next/image";
 import Link from "next/link";
 import {
   ArrowDown,
@@ -18,6 +17,9 @@ import {
 } from "@/components/ui";
 import { Contact } from "@/components/contact";
 import { PlanPreview } from "@/components/masterplan";
+import { RtHero } from "@/components/retal/hero";
+import { GlobeSection } from "@/components/retal/globe-section";
+import { CITIES, PROJECTS } from "@/lib/projects";
 import { projects, media } from "@/lib/content";
 import { INTRO, SERVICES, SITE, STATS, VISION } from "@/lib/data/rawasi";
 
@@ -30,44 +32,9 @@ export const metadata: Metadata = {
 export default function Home() {
   return (
     <>
-      <section className="home-hero">
-        <div className="hero-picture">
-          <Image
-            src="/images/rawasi/projects/p2-1.jpg"
-            alt="مشروع أجدال جدة لرواسي العقارية"
-            fill
-            priority
-            sizes="100vw"
-          />
-        </div>
-        <div className="hero-tint" />
-        <div className="container hero-content">
-          <div className="hero-copy">
-            <h1>
-              ثبات الجذور.
-              <br />
-              واتساع الرؤية.
-            </h1>
-            <p>
-              نطوّر المكان لنمنح الحياة أفقًا أرحب.
-              <br />
-              وجهات سكنية واستثمارية، برؤية رواسي العقارية.
-            </p>
-            <ActionLink href="/ar/projects">اكتشف مشاريعنا</ActionLink>
-          </div>
-          <div className="hero-caption">
-            <span>رواسي العقارية</span>
-            <span>تأسست {SITE.founded} · الرياض</span>
-          </div>
-        </div>
-        <div className="hero-bottom container">
-          <a href="#introduction" className="scroll-link">
-            <ArrowDown size={18} aria-hidden="true" />
-            اكتشف رواسي
-          </a>
-          <span>مشروع أجدال جدة</span>
-        </div>
-      </section>
+      <div className="rt ar-hero">
+        <RtHero />
+      </div>
       <section className="intro-section container" id="introduction">
         <div className="intro-copy">
           <h2>
@@ -107,6 +74,9 @@ export default function Home() {
           </div>
         </div>
       </section>
+      <div className="rt ar-globe">
+        <GlobeSection cities={CITIES} projects={PROJECTS} />
+      </div>
       <section className="sectors-section section-space container">
         <div className="sector-picture">
           <EditorialImage
