@@ -5,13 +5,10 @@ import type React from "react";
 
 type Slide = { img: string; name: string; loc?: string; type?: string; count?: string; headline?: string[] };
 const slides: Slide[] = [
-  { img: "/images/ph5.jpg", name: "رواسي", headline: ["نؤسس اليوم", "لأجيال الغد"] },
-  { img: "/images/ph1.jpg", name: "أجدال", loc: "المملكة العربية السعودية – جدة", type: "أراضي سكنية", count: "709" },
-  { img: "/images/ph7.jpg", name: "أبيان نورث", loc: "المملكة العربية السعودية – الرياض", type: "فلل", count: "10" },
-  { img: "/images/ph3.jpg", name: "بالم هيلز", loc: "المملكة العربية السعودية – جدة", type: "شقق", count: "6" },
-  { img: "/images/ph2.jpg", name: "المنطقة الصناعية", loc: "المملكة العربية السعودية – الدمام", type: "صناعي", count: "4" },
-  { img: "/images/ph4.jpg", name: "مشروع قادم ١", loc: "المملكة العربية السعودية – الخبر", type: "فلل", count: "12" },
-  { img: "/images/ph8.jpg", name: "مشروع قادم ٢", loc: "المملكة العربية السعودية – الرياض", type: "أراضي سكنية", count: "20" },
+  { img: "/images/rawasi/projects/p2-1.jpg", name: "رواسي", headline: ["ثبات الجذور", "واتساع الرؤية"] },
+  { img: "/images/rawasi/projects/p2-1.jpg", name: "أجدال جدة", loc: "المملكة العربية السعودية – جدة", type: "مخطط متعدد الاستخدامات", count: "709" },
+  { img: "/images/rawasi/projects/p3-1.jpg", name: "صناعية الشمال", loc: "المملكة العربية السعودية – الرياض", type: "مدينة صناعية" },
+  { img: "/images/rawasi/projects/p4-1.jpg", name: "بالم هيلز", loc: "المملكة العربية السعودية – القصيم", type: "مخطط سكني" },
 ];
 
 /** Own white marks for the project logos (simple geometric shapes, 48x48). Replace with real logos later. */
