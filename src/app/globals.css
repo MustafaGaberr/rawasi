@@ -3151,4 +3151,11 @@ input {
   .contact-card {
     padding: 22px 18px;
   }
+}/* Plot map on phones: size the box to the plan's own ratio so the map fills the width. */
+@media (max-width: 640px) {
+  .aj-canvas {
+    height: auto !important;
+    min-height: 0 !important;
+    aspect-ratio: 2383.94 / 1683.78;
+  }
 }

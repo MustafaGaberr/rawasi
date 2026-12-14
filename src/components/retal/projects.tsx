@@ -13,7 +13,7 @@ export function RtNewComm() {
       <div className="rt-wrap">
         <Reveal><p className="rt-eyebrow">المجتمعات الجديدة</p></Reveal>
         <Reveal delay={80}><h2 className="rt-h2">مشاريع تتميز بالنوعية<br />والعصرية والجودة</h2></Reveal>
-        <Reveal delay={160}><p className="rt-lead">نص مؤقت يصف المشاريع. تسهم مشاريعنا في إحداث تأثير تلمسه في المكان عبر مزيجها الفريد وتحقق عوائد استثمارية جيدة.</p></Reveal>
+        <Reveal delay={160}><p className="rt-lead">ثلاثة مشاريع في جدة والرياض والقصيم، بين التطوير السكني والصناعي ومتعدد الاستخدامات، تجمعها رؤية واحدة لجودة المكان.</p></Reveal>
       </div>
     </section>
   );
