@@ -73,11 +73,52 @@ export function PlotMap({ plots, viewBox, whatsapp, projectName }: { plots: Plot
     return () => el.removeEventListener("wheel", onWheel);
   }, []);
 
-  const onPointerDown = (e: React.PointerEvent) => { drag.current = { x: e.clientX, y: e.clientY, vb, moved: false }; setAnimate(false); };
+  const pointers = useRef(new Map<number, { x: number; y: number }>());
+  const pinch = useRef<{ dist: number; w: number; cx: number; cy: number } | null>(null);
+
+  const onPointerDown = (e: React.PointerEvent) => {
+    pointers.current.set(e.pointerId, { x: e.clientX, y: e.clientY });
+    if (pointers.current.size === 2) {
+      const [a, b] = [...pointers.current.values()];
+      pinch.current = { dist: Math.hypot(a.x - b.x, a.y - b.y), w: vb.w, cx: (a.x + b.x) / 2, cy: (a.y + b.y) / 2 };
+      drag.current = null;
+      setAnimate(false);
+      return;
+    }
+    // Capture only the mouse: capturing a touch pointer stops the browser scrolling the page.
+    if (e.pointerType === "mouse") { try { (e.currentTarget as HTMLElement).setPointerCapture(e.pointerId); } catch {} }
+    drag.current = { x: e.clientX, y: e.clientY, vb, moved: false };
+    setAnimate(false);
+  };
   const onPointerMove = (e: React.PointerEvent) => {
-    const d = drag.current; const el = wrap.current;
+    if (pointers.current.has(e.pointerId)) pointers.current.set(e.pointerId, { x: e.clientX, y: e.clientY });
+    const el = wrap.current;
+    // Two-finger pinch: zoom around the centre of the gesture.
+    if (pinch.current && pointers.current.size === 2 && el) {
+      const [a, b] = [...pointers.current.values()];
+      const dist = Math.hypot(a.x - b.x, a.y - b.y);
+      if (dist > 0) {
+        const ratio = pinch.current.dist / dist;
+        const w = Math.min(viewBox.w, Math.max(160, pinch.current.w * ratio));
+        const h = w * (viewBox.h / viewBox.w);
+        const r = el.getBoundingClientRect();
+        const px = ((pinch.current.cx - r.left) / r.width) * pinch.current.w;
+        const py = ((pinch.current.cy - r.top) / r.height) * (pinch.current.w * (viewBox.h / viewBox.w));
+        const cxv = vb.x + px, cyv = vb.y + py;
+        setVb({
+          x: Math.max(0, Math.min(viewBox.w - w, cxv - (px / pinch.current.w) * w)),
+          y: Math.max(0, Math.min(viewBox.h - h, cyv - (py / (pinch.current.w * (viewBox.h / viewBox.w))) * h)),
+          w,
+          h,
+        });
+      }
+      return;
+    }
+    const d = drag.current;
     if (d && el) {
       const dx = e.clientX - d.x, dy = e.clientY - d.y;
+      // On touch, a mostly vertical swipe belongs to the page, not the map.
+      if (e.pointerType === "touch" && Math.abs(dy) > Math.abs(dx)) { drag.current = null; return; }
       if (Math.abs(dx) + Math.abs(dy) > 5) d.moved = true;
       if (d.moved) {
         const r = el.getBoundingClientRect(); const k = d.vb.w / r.width;
@@ -90,6 +131,9 @@ export function PlotMap({ plots, viewBox, whatsapp, projectName }: { plots: Plot
     if (t && el) { const r = el.getBoundingClientRect(); setHover({ n: Number(t.getAttribute("data-plot")), x: e.clientX - r.left, y: e.clientY - r.top }); } else setHover(null);
   };
   const onPointerUp = (e: React.PointerEvent) => {
+    pointers.current.delete(e.pointerId);
+    if (pointers.current.size < 2) pinch.current = null;
+    if (pinch.current) return;
     const d = drag.current; drag.current = null;
     if (d && !d.moved) { const t = (e.target as Element).closest?.("[data-plot]"); select(t ? Number(t.getAttribute("data-plot")) : null); }
   };
@@ -132,7 +176,7 @@ export function PlotMap({ plots, viewBox, whatsapp, projectName }: { plots: Plot
         </div>
 
         <div className="aj-stage">
-          <div className="aj-canvas" ref={wrap} onPointerDown={onPointerDown} onPointerMove={onPointerMove} onPointerUp={onPointerUp} onPointerLeave={() => { setHover(null); drag.current = null; }}>
+          <div className="aj-canvas" ref={wrap} onPointerDown={onPointerDown} onPointerMove={onPointerMove} onPointerUp={onPointerUp} onPointerCancel={onPointerUp} onPointerLeave={() => { if (pinch.current) return; setHover(null); drag.current = null; }}>
             <svg viewBox={`${vb.x} ${vb.y} ${vb.w} ${vb.h}`} className={animate ? "is-anim" : ""} role="group" aria-label={`مخطط ${projectName}`} preserveAspectRatio="xMidYMid meet">
               <g>
                 {ALL.map((p) => <PlotShape key={p.n} p={p} dim={!matches(p)} selected={sel === p.n} />)}

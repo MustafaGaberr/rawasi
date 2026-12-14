@@ -3098,3 +3098,57 @@ input {
     font-size: 30px;
   }
 }
+
+/* ===== Mobile & tablet pass: touch targets, safe areas, map gestures ===== */
+.aj-canvas {
+  touch-action: pan-y;
+  -webkit-user-select: none;
+  user-select: none;
+}
+@media (max-width: 850px) {
+  html {
+    scroll-padding-top: 84px;
+  }
+  .mobile-nav a {
+    display: flex;
+    align-items: center;
+    min-height: 48px;
+  }
+  .site-footer nav a,
+  .site-footer .footer-note a,
+  .contact-socials a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+  }
+  .site-header {
+    padding-top: env(safe-area-inset-top, 0px);
+  }
+  .site-footer {
+    padding-bottom: env(safe-area-inset-bottom, 0px);
+  }
+  .aj-zoom button {
+    width: 44px;
+    height: 44px;
+  }
+  .aj-chip {
+    min-height: 40px;
+  }
+  .map-mobile-hint,
+  .keyboard-hint {
+    font-size: 12px;
+  }
+  .project-subnav a {
+    min-height: 44px;
+    display: inline-flex;
+    align-items: center;
+  }
+}
+@media (max-width: 640px) {
+  .services-strip a {
+    min-height: 44px;
+  }
+  .contact-card {
+    padding: 22px 18px;
+  }
+}
