@@ -15,7 +15,9 @@ type Sel = { kind: "prov" | "city"; id: string } | null;
 const SAUDI = { lat: 24.2, lon: 44.6 };
 const SPIN_MS = 3800;
 // Start fetching three.js and the first (60 KB) texture the moment this module runs, not after hydration finishes.
-const early = typeof window !== "undefined" ? { three: import("three"), img: Object.assign(new Image(), { src: "/globe/earth_1k.jpg" }) } : null;
+// desktop starts on the 4k texture so the globe is sharp from the first frame; touch devices keep the 60 KB 1k and upgrade later.
+const HD = typeof window !== "undefined" && !matchMedia("(pointer: coarse)").matches;
+const early = typeof window !== "undefined" ? { three: import("three"), img: Object.assign(new Image(), { src: HD ? "/globe/earth_4k.jpg" : "/globe/earth_1k.jpg" }) } : null;
 
 // province outlines as lon/lat polylines (parsed once from the SVG path data)
 const PROV_LL = SA_PROV.map((p) => ({
@@ -121,7 +123,7 @@ export function GlobeSection({ cities: CITIES, projects: PROJECTS }: { cities: C
       const day = prep(new THREE.Texture());
       mgr.itemStart("day");
       const pre = early?.img;
-      const fin = () => { if (pre && pre.naturalWidth) { day.image = pre; day.needsUpdate = true; mgr.itemEnd("day"); } else { tl.load("/globe/earth_1k.jpg", (t) => { day.image = t.image; day.needsUpdate = true; mgr.itemEnd("day"); }, undefined, () => mgr.itemEnd("day")); } };
+      const fin = () => { if (pre && pre.naturalWidth) { day.image = pre; day.needsUpdate = true; mgr.itemEnd("day"); } else { tl.load(HD ? "/globe/earth_4k.jpg" : "/globe/earth_1k.jpg", (t) => { day.image = t.image; day.needsUpdate = true; mgr.itemEnd("day"); }, undefined, () => mgr.itemEnd("day")); } };
       if (pre?.complete) setTimeout(fin, 0); else if (pre) { pre.addEventListener("load", fin, { once: true }); pre.addEventListener("error", fin, { once: true }); } else setTimeout(fin, 0);
       let spec: import("three").Texture | null = null;
 
@@ -193,8 +195,8 @@ export function GlobeSection({ cities: CITIES, projects: PROJECTS }: { cities: C
         if (state === "ready") renderer.render(scene, camera);
         next?.();
       });
-      // 1k (60 KB) shows first, then 4k (0.7 MB) during the intro, then 8k (2.8 MB) on big screens only.
-      const upgrade = () => swap("/globe/earth_4k.jpg", big ? () => swap("/globe/earth_8k.jpg") : undefined);
+      // 4k (0.7 MB) is the base texture now, so the globe is sharp from the first frame; 8k (2.8 MB) still streams in on big screens.
+      const upgrade = () => { if (big) swap("/globe/earth_8k.jpg"); else if (!HD) swap("/globe/earth_4k.jpg"); };
 
       const loop = () => {
         raf = requestAnimationFrame(loop);
