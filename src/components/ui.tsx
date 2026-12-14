@@ -88,7 +88,7 @@ export function ProjectCard({
       >
         <Image
           src={project.image}
-          alt={`مشهد معماري توضيحي لفئة ${project.category}، ليس صورة للمشروع`}
+          alt={`مشروع ${project.title} - ${project.type}`}
           loading={project.slug === "ajdal" ? "eager" : "lazy"}
           fill
           sizes={
@@ -99,7 +99,6 @@ export function ProjectCard({
           style={{ objectPosition: project.imagePosition }}
         />
         <span className="image-category">{project.category}</span>
-        <span className="image-disclaimer">صورة توضيحية</span>
         <span className="round-arrow">
           <ArrowUpLeft aria-hidden="true" size={23} />
         </span>
@@ -122,18 +121,21 @@ export function MediaCard({ item }: { item: MediaRecord }) {
   return (
     <article className="media-card">
       <Link
-        href={`/ar/media/sample-article?story=${item.id}`}
+        href={item.href}
         className="media-image"
-        aria-label={`قراءة النموذج: ${item.title}`}
+        aria-label={`اقرأ: ${item.title}`}
       >
-        <Image
-          src={item.image}
-          alt="صورة معمارية توضيحية للمحتوى التجريبي"
-          fill
-          sizes="(max-width:768px) 100vw, 40vw"
-        />
-        {item.category === "فيديو" && (
-          <span className="video-label">معاينة تصميمية</span>
+        {item.image ? (
+          <Image
+            src={item.image}
+            alt={item.title}
+            fill
+            sizes="(max-width:768px) 100vw, 40vw"
+          />
+        ) : (
+          <span className="media-image-fallback" aria-hidden="true">
+            رواسي
+          </span>
         )}
       </Link>
       <div className="media-meta">
@@ -141,12 +143,9 @@ export function MediaCard({ item }: { item: MediaRecord }) {
         <span>{item.reading}</span>
       </div>
       <h3>
-        <Link href={`/ar/media/sample-article?story=${item.id}`}>
-          {item.title}
-        </Link>
+        <Link href={item.href}>{item.title}</Link>
       </h3>
       <p>{item.summary}</p>
-      <span className="demo-copy">محتوى تحريري تجريبي</span>
     </article>
   );
 }

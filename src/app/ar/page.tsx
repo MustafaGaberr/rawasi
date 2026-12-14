@@ -18,14 +18,16 @@ import {
 import { Contact } from "@/components/contact";
 import { PlanPreview } from "@/components/masterplan";
 import { projects, media } from "@/lib/content";
+import { INTRO, SERVICES, SITE, STATS, VISION } from "@/lib/data/rawasi";
+
 export default function Home() {
   return (
     <>
       <section className="home-hero">
         <div className="hero-picture">
           <Image
-            src="/images/hero.webp"
-            alt="مشهد معماري سعودي متخيل، أنشئ لتوضيح التوجه البصري وليس صورة لأحد مشاريع رواسي"
+            src="/images/rawasi/projects/p2-1.jpg"
+            alt="مشروع أجدال جدة لرواسي العقارية"
             fill
             priority
             sizes="100vw"
@@ -48,7 +50,7 @@ export default function Home() {
           </div>
           <div className="hero-caption">
             <span>رواسي العقارية</span>
-            <span>تطوير ينطلق من المكان والإنسان</span>
+            <span>تأسست {SITE.founded} · الرياض</span>
           </div>
         </div>
         <div className="hero-bottom container">
@@ -56,7 +58,7 @@ export default function Home() {
             <ArrowDown size={18} aria-hidden="true" />
             اكتشف رواسي
           </a>
-          <span>مشهد معماري تصوري</span>
+          <span>مشروع أجدال جدة</span>
         </div>
       </section>
       <section className="intro-section container" id="introduction">
@@ -67,11 +69,7 @@ export default function Home() {
             <br />
             لطموحاتك.
           </h2>
-          <p>
-            من المجتمعات السكنية إلى الوجهات الاستثمارية والأصول اللوجستية،
-            تنطلق رواسي من فهم المكان لتطوير بيئات تلتقي فيها جودة الحياة بكفاءة
-            التخطيط.
-          </p>
+          <p>{INTRO}</p>
           <Link className="text-link" href="/ar/about">
             تعرّف على رواسي
             <ArrowUpLeft size={18} aria-hidden="true" />
@@ -79,24 +77,20 @@ export default function Home() {
         </div>
         <div className="intro-aside">
           <span className="architectural-line" />
-          <p>
-            نرى في كل أرض
-            {" "}
-            <br />
-            بداية لحكاية أكبر.
-          </p>
-          <span className="aside-caption">السكن · الاستثمار · اللوجستيات</span>
+          <p>{VISION}</p>
+          <span className="aside-caption">السكن · الاستثمار · الصناعة</span>
         </div>
       </section>
       <section className="projects-section section-space">
         <div className="container">
           <SectionHeading
             title="وجهات تحمل رؤيتنا."
-            description="مشاريع متنوعة، يجمعها اهتمام واحد: صناعة مكان يلائم تطلعات من يعيش فيه ويستثمر به."
+            description="ثلاثة مشاريع في جدة والرياض والقصيم، يجمعها اهتمام واحد: صناعة مكان يلائم تطلعات من يعيش فيه ويستثمر به."
           />
           <div className="featured-projects">
-            <ProjectCard project={projects[0]} large />
-            <ProjectCard project={projects[1]} />
+            {projects.map((p, i) => (
+              <ProjectCard project={p} large={i === 0} key={p.slug} />
+            ))}
           </div>
           <div className="section-tail">
             <ActionLink href="/ar/projects" secondary>
@@ -109,8 +103,9 @@ export default function Home() {
       <section className="sectors-section section-space container">
         <div className="sector-picture">
           <EditorialImage
-            src="/images/interior.jpg"
-            alt="مساحة معيشية معمارية توضيحية"
+            src="/images/rawasi/projects/p3-1.jpg"
+            alt="مشروع صناعية الشمال لرواسي العقارية"
+            caption={false}
           />
         </div>
         <div className="sector-content">
@@ -122,21 +117,21 @@ export default function Home() {
             {[
               {
                 title: "تطوير سكني",
-                desc: "مجتمعات ومساحات تعطي تفاصيل الحياة اليومية مكانتها.",
+                desc: "مخططات ومجتمعات تعطي تفاصيل الحياة اليومية مكانتها.",
                 icon: Building2,
                 category: "سكني",
               },
               {
-                title: "تطوير واستثمار",
+                title: "تطوير متعدد الاستخدامات",
                 desc: "تخطيط للأرض ينظر إلى الإمكانات التي يحملها المكان.",
                 icon: Layers3,
                 category: "متعدد الاستخدامات",
               },
               {
-                title: "تطوير صناعي ولوجستي",
+                title: "تطوير صناعي",
                 desc: "مساحات للأعمال تدعم الحركة وكفاءة التشغيل.",
                 icon: Warehouse,
-                category: "لوجستي",
+                category: "صناعي",
               },
             ].map((s) => (
               <Link
@@ -152,6 +147,27 @@ export default function Home() {
                 <MoveUpLeft size={20} aria-hidden="true" />
               </Link>
             ))}
+          </div>
+        </div>
+      </section>
+      <section className="services-home section-space">
+        <div className="container">
+          <SectionHeading
+            title="خدماتنا المتميزة"
+            description="من دراسة الفرصة إلى إدارة المرفق، عشر خدمات تغطي رحلة الأصل العقاري."
+          />
+          <div className="services-strip">
+            {SERVICES.slice(0, 6).map((s) => (
+              <Link href={`/ar/services#${s.slug}`} key={s.slug}>
+                {s.title}
+                <ArrowUpLeft size={16} aria-hidden="true" />
+              </Link>
+            ))}
+          </div>
+          <div className="section-tail">
+            <ActionLink href="/ar/services" secondary>
+              كل الخدمات
+            </ActionLink>
           </div>
         </div>
       </section>
@@ -185,15 +201,25 @@ export default function Home() {
       <section className="container section-space">
         <SectionHeading
           title="استكشف التفاصيل. كوّن رؤيتك."
-          description="معاينة لتجربة مخططات تفاعلية تجعل استكشاف المشروع أكثر وضوحًا."
+          description="مخطط تفاعلي يوضح قطع الأراضي وحالتها في مشروع أجدال جدة."
         />
         <PlanPreview />
+      </section>
+      <section className="container section-space">
+        <div className="stats-row">
+          {STATS.map((s) => (
+            <div className="stat" key={s.label}>
+              <strong>{s.value}</strong>
+              <span>{s.label}</span>
+            </div>
+          ))}
+        </div>
       </section>
       <section className="media-home section-space">
         <div className="container">
           <SectionHeading
             title="من رواسي، وعن المكان."
-            description="مساحة للحكايات والرؤى وتفاصيل التطوير. المحتوى المعروض هنا نماذج تحريرية للتصميم."
+            description="آخر أخبار الشركة ومشاريعها من المركز الإعلامي."
           />
           <div className="home-media-grid">
             {media.slice(0, 3).map((m) => (

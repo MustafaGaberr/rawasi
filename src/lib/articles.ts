@@ -1,10 +1,95 @@
-// Placeholder blog articles. Replace with the CMS/backend later (see getArticles in lib/data/repository).
-export type Article = { slug: string; title: string; excerpt: string; date: string; category: string; image: string };
+// Real articles from the live Rawasi site (rawasi-sa.com/ar/articles), newest first.
+// Bodies are the published copy; images are the site's own.
+export type Article = {
+  slug: string; title: string; excerpt: string; date: string; category: string;
+  image: string; body: string[]; sourceUrl: string;
+};
 export const ARTICLES: Article[] = [
-  { slug: "article-1", title: "عنوان مقال مؤقت عن اتجاهات سوق الأراضي في جدة", excerpt: "نص مؤقت يلخص المقال ويعطي القارئ فكرة عن محتواه.", date: "2026-11-20", category: "السوق", image: "/images/ph10.jpg" },
-  { slug: "article-2", title: "عنوان مقال مؤقت عن كيف تختار قطعة الأرض المناسبة", excerpt: "نص مؤقت يلخص المقال ويعطي القارئ فكرة عن محتواه.", date: "2026-11-12", category: "إرشادات", image: "/images/ph11.jpg" },
-  { slug: "article-3", title: "عنوان مقال مؤقت عن التطوير العمراني المستدام", excerpt: "نص مؤقت يلخص المقال ويعطي القارئ فكرة عن محتواه.", date: "2026-11-03", category: "الاستدامة", image: "/images/ph12.jpg" },
-  { slug: "article-4", title: "عنوان مقال مؤقت عن الاستثمار العقاري الآمن", excerpt: "نص مؤقت يلخص المقال ويعطي القارئ فكرة عن محتواه.", date: "2026-10-27", category: "استثمار", image: "/images/ph2.jpg" },
-  { slug: "article-5", title: "عنوان مقال مؤقت عن المناطق الصناعية واللوجستية", excerpt: "نص مؤقت يلخص المقال ويعطي القارئ فكرة عن محتواه.", date: "2026-10-15", category: "السوق", image: "/images/ph5.jpg" },
-  { slug: "article-6", title: "عنوان مقال مؤقت عن تجربة العيش في مجتمع متكامل", excerpt: "نص مؤقت يلخص المقال ويعطي القارئ فكرة عن محتواه.", date: "2026-10-02", category: "نمط الحياة", image: "/images/ph4.jpg" },
+  {
+    slug: "article-8", title: "مزاد اجدال جدة",
+    excerpt: "بمبيعات تفوق الـ 200.000.000 مليون ريال ⁧‫#ملهمة_العقارية‬⁩ ⁦‪@Molhimah_RE‬⁩ تسدل الستار على مزاد ⁧‫#أجدال_جدة‬⁩ بعد تحقيق نجاح مبهر",
+    date: "2024-12-01", category: "أخبار",
+    image: "/images/rawasi/articles/a8.jpg", sourceUrl: "https://rawasi-sa.com/ar/article/8",
+    body: [
+      "بمبيعات تفوق الـ 200.000.000 مليون ريال ⁧‫#ملهمة_العقارية‬⁩ ⁦‪@Molhimah_RE‬⁩ تسدل الستار على مزاد ⁧‫#أجدال_جدة‬⁩ بعد تحقيق نجاح مبهر",
+      "الهاتف: 00966 11 238 60 90 البريد الإلكتروني: info@rawasi-sa.com الرياض, المملكة العربية السعودية",
+    ],
+  },
+  {
+    slug: "article-9", title: "اطلاق رقم لخدمة العملاء عبر الواتس اب",
+    excerpt: "لآن يمكنكم التواصل معنا عبر الواتس اب لخدمتكم",
+    date: "2024-12-01", category: "أخبار",
+    image: "/images/rawasi/articles/a9.jpg", sourceUrl: "https://rawasi-sa.com/ar/article/9",
+    body: [
+      "لآن يمكنكم التواصل معنا عبر الواتس اب لخدمتكم",
+      "الهاتف: 00966 11 238 60 90 البريد الإلكتروني: info@rawasi-sa.com الرياض, المملكة العربية السعودية",
+    ],
+  },
+  {
+    slug: "article-10", title: "رقم اضافي للتواصل معكم",
+    excerpt: "رقم اضافي للتواصل معنا لخدمتكم بشكل افضل",
+    date: "2024-12-01", category: "أخبار",
+    image: "/images/rawasi/articles/a10.jpg", sourceUrl: "https://rawasi-sa.com/ar/article/10",
+    body: [
+      "رقم اضافي للتواصل معنا لخدمتكم بشكل افضل",
+      "0592521609",
+      "الهاتف: 00966 11 238 60 90 البريد الإلكتروني: info@rawasi-sa.com الرياض, المملكة العربية السعودية",
+    ],
+  },
+  {
+    slug: "article-5", title: "اليوم الوطني السعودي 94",
+    excerpt: "دام عزك يا وطن",
+    date: "2024-09-22", category: "أخبار",
+    image: "", sourceUrl: "https://rawasi-sa.com/ar/article/5",
+    body: [
+      "دام عزك يا وطن",
+      "الهاتف: 00966 11 238 60 90 البريد الإلكتروني: info@rawasi-sa.com الرياض, المملكة العربية السعودية",
+    ],
+  },
+  {
+    slug: "article-4", title: "اطلاق مشروع أرتال رزيدنس بجدة",
+    excerpt: "رعاية معالي وزير الشؤون البلدية والقروية والإسكان الإستاذ ماجد الحقيل ..",
+    date: "2024-01-23", category: "أخبار",
+    image: "/images/rawasi/articles/a4.jpg", sourceUrl: "https://rawasi-sa.com/ar/article/4",
+    body: [
+      "رعاية معالي وزير الشؤون البلدية والقروية والإسكان الإستاذ ماجد الحقيل ..",
+      "شركة #رافع للتطوير العقاري ويمثلها المهندس رافع الغامدي يطلقون",
+      "[مشروع #أرتال_رزيدنس بجدة ] مع شركة #رواسي العقارية ويمثلها الدكتور تركي اليحي",
+      "بعدد 3300 وحده سكنية و 142 مبنى على مساحة 100 ألف متر مربع في جنوب جدة في مخطط أجدال",
+      "الهاتف: 00966 11 238 60 90 البريد الإلكتروني: info@rawasi-sa.com الرياض, المملكة العربية السعودية",
+    ],
+  },
+  {
+    slug: "article-1", title: "توقيع عقد بين رواسي وساماكو",
+    excerpt: "وقعت #شركة_رواسي العقارية ممثلة",
+    date: "2023-10-23", category: "أخبار",
+    image: "/images/rawasi/articles/a1.jpg", sourceUrl: "https://rawasi-sa.com/ar/article/1",
+    body: [
+      "وقعت #شركة_رواسي العقارية ممثلة",
+      "بالرئيس التنفيذي/م. أحمد الشهوان ،عقد تواجد مجموعة ساماكو للسيارات، الوكيل الحصري والمعتمد لأرقى أنواع السيارات في المملكة، ومثلهم في التوقيع على العقد الوكيل الشرعي للشركة الأستاذ/ فهد بادويلان، وبحضور المحامي للشركة الأستاذ/ ريان القحطاني. ، نبارك لشركة #ساماكو تواجدهم في #صناعية_الشمال",
+      "التعليق الأول ل محمود عبدالفتاح 🎊",
+      "الهاتف: 00966 11 238 60 90 البريد الإلكتروني: info@rawasi-sa.com الرياض, المملكة العربية السعودية",
+    ],
+  },
+  {
+    slug: "article-2", title: "توقيع مذكرة تفاهم مع الوطنية للاسكان",
+    excerpt: "وقّعت #شركة_خزام_العقارية ، و #شركة_رواسي_العقارية مذكرة تفاهم مع #شركة_الوطنية_للاسكان للاستفادة من خدمات ⁧#البناء_المستدام⁩ وتحقيق الأهداف المشتركة في مجال #ا",
+    date: "2023-10-23", category: "أخبار",
+    image: "/images/rawasi/articles/a2.jpg", sourceUrl: "https://rawasi-sa.com/ar/article/2",
+    body: [
+      "وقّعت #شركة_خزام_العقارية ، و #شركة_رواسي_العقارية مذكرة تفاهم مع #شركة_الوطنية_للاسكان للاستفادة من خدمات ⁧#البناء_المستدام⁩ وتحقيق الأهداف المشتركة في مجال #الاستدامة ورفع #جودة_الحياة في مشاريع القطاع العقاري.",
+      "جميل جداا",
+      "الهاتف: 00966 11 238 60 90 البريد الإلكتروني: info@rawasi-sa.com الرياض, المملكة العربية السعودية",
+    ],
+  },
+  {
+    slug: "article-3", title: "اتفاقية تعاون مع شركة رافع",
+    excerpt: "خطوة جيدة في مجال المزادات العقارية في المملكة.",
+    date: "2023-10-23", category: "أخبار",
+    image: "/images/rawasi/articles/a3.jpg", sourceUrl: "https://rawasi-sa.com/ar/article/3",
+    body: [
+      "خطوة جيدة في مجال المزادات العقارية في المملكة.",
+      "الهاتف: 00966 11 238 60 90 البريد الإلكتروني: info@rawasi-sa.com الرياض, المملكة العربية السعودية",
+    ],
+  },
 ];

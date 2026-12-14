@@ -8,7 +8,7 @@ export default async function Projects({
   searchParams: Promise<{ category?: string }>;
 }) {
   const params = await searchParams;
-  const category = ["سكني", "متعدد الاستخدامات", "صناعي", "لوجستي"].includes(
+  const category = ["سكني", "متعدد الاستخدامات", "صناعي"].includes(
     params.category ?? "",
   )
     ? params.category!
