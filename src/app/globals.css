@@ -3159,3 +3159,19 @@ input {
     aspect-ratio: 2383.94 / 1683.78;
   }
 }
+/* Home CTA that leads to the real plot map */
+.map-cta {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 32px;
+  flex-wrap: wrap;
+}
+.map-cta .section-heading {
+  flex: 1 1 420px;
+}
+@media (max-width: 640px) {
+  .map-cta {
+    align-items: flex-start;
+  }
+}

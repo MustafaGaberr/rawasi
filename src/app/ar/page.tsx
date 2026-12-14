@@ -16,7 +16,6 @@ import {
   MediaCard,
 } from "@/components/ui";
 import { Contact } from "@/components/contact";
-import { PlanPreview } from "@/components/masterplan";
 import { RtHero } from "@/components/retal/hero";
 import { GlobeSection } from "@/components/retal/globe-section";
 import { CITIES, PROJECTS } from "@/lib/projects";
@@ -175,12 +174,12 @@ export default function Home() {
           </div>
         </div>
       </section>
-      <section className="container section-space">
+      <section className="container section-space map-cta">
         <SectionHeading
           title="استكشف التفاصيل. كوّن رؤيتك."
-          description="مخطط تفاعلي يوضح قطع الأراضي وحالتها في مشروع أجدال جدة."
+          description="709 قطعة على مخطط أجدال جدة: ابحث برقم القطعة، صفِّ بحسب الحالة، وشوف بيانات كل قطعة على الخريطة."
         />
-        <PlanPreview />
+        <ActionLink href="/ar/projects/ajdal#plot-map">افتح الخريطة التفاعلية</ActionLink>
       </section>
       <section className="container section-space">
         <div className="stats-row">
