@@ -1,7 +1,7 @@
 "use client";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
-import { ArrowRight, MapPin, Menu, X } from "lucide-react";
+import { ArrowRight, ChevronDown, MapPin, Menu, X } from "lucide-react";
 import { SA_PROV, SA_VIEW, saProject, saUnproject } from "@/lib/sa-geo";
 import { projectHref, type City, type Project } from "@/lib/projects";
 import { Reveal } from "./reveal";
@@ -31,6 +31,7 @@ const PROV_LL = SA_PROV.map((p) => ({
 
 export function GlobeSection({ cities: CITIES, projects: PROJECTS }: { cities: City[]; projects: Project[] }) {
   const [drawer, setDrawer] = useState(false);
+  const [regions, setRegions] = useState(false);
   const warm = useWarm();
   const stage = useRef<HTMLDivElement>(null);
   const mount = useRef<HTMLDivElement>(null);
@@ -140,7 +141,9 @@ export function GlobeSection({ cities: CITIES, projects: PROJECTS }: { cities: C
 
       const finalDist = () => {
         const aspect = box.clientWidth / box.clientHeight;
-        const need = Math.max(0.3 / 0.82, 0.36 / (0.86 * aspect)); // visible surface height needed (sphere units)
+        const coarse = matchMedia("(pointer: coarse)").matches;
+        // touch screens get a closer camera so the kingdom fills more of the small stage
+        const need = coarse ? Math.max(0.33 / 0.82, 0.38 / (0.86 * aspect)) : Math.max(0.3 / 0.82, 0.36 / (0.86 * aspect)); // visible surface height needed (sphere units)
         return 1 + need / (2 * Math.tan(THREE.MathUtils.degToRad(18)));
       };
       const cur = { lat: SAUDI.lat, lon: SAUDI.lon, r: 3 };
@@ -294,6 +297,20 @@ export function GlobeSection({ cities: CITIES, projects: PROJECTS }: { cities: C
               {CITIES.map((c) => (
                 <button key={c.slug} role="tab" aria-selected={sel?.kind === "city" && sel.id === c.slug} className={sel?.kind === "city" && sel.id === c.slug ? "is-on" : ""} onClick={() => openCity(c.slug)}>{c.name}</button>
               ))}
+            </div>
+            <button className={`gl-regions-btn ${mode === "ready" && !cityView ? "is-on" : ""}`} aria-expanded={regions} aria-controls="gl-regions" onClick={() => setRegions((v) => !v)}>
+              <MapPin size={15} /> المناطق <b>{CITIES.length}</b> {regions ? <X size={14} /> : <ChevronDown size={14} />}
+            </button>
+            <div id="gl-regions" className={`gl-regions ${regions ? "is-open" : ""}`} aria-hidden={!regions}>
+              <button className={!sel ? "is-on" : ""} onClick={() => { backToGlobe(); setRegions(false); }}>كل المملكة</button>
+              {CITIES.map((c) => {
+                const n = PROJECTS.filter((p) => p.citySlug === c.slug).length;
+                return (
+                  <button key={c.slug} className={sel?.kind === "city" && sel.id === c.slug ? "is-on" : ""} onClick={() => { openCity(c.slug); setRegions(false); }}>
+                    <span>{c.name}</span><b>{n}</b>
+                  </button>
+                );
+              })}
             </div>
             <button className={`gl-mini ${cityView ? "is-on" : ""}`} onClick={backToGlobe} aria-label="عرض كل المملكة"><span>السعودية</span></button>
             <p className="gl-credit">خريطة الأرض: <a href="https://www.solarsystemscope.com/textures/" target="_blank" rel="noopener noreferrer">Solar System Scope</a> (CC BY 4.0)</p>
