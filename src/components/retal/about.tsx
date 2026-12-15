@@ -36,12 +36,12 @@ export function RtCounters() {
   return (
       <section className="rt-counters rt-wrap">
         <div className="rt-counters-grid">
-          <div><Count to={232} suffix="" /><p>عملاء راضون</p></div>
-          <div><Count to={521} suffix="" /><p>مشاريع</p></div>
-          <div><Count to={1463} suffix="" /><p>ساعات الدعم</p></div>
-          <div><Count to={15} suffix="" /><p>عمال مجتهدين</p></div>
+          <div><Count to={3} suffix="" /><p>مشاريع مطورة</p></div>
+          <div><span className="rt-count"><bdi>1.5</bdi> مليون</span><p>متر مربع مساحات مطورة</p></div>
+          <div><Count to={3} suffix="" /><p>مدن: جدة والرياض والقصيم</p></div>
+          <div><Count to={2007} suffix="" /><p>سنة التأسيس</p></div>
         </div>
-        <Reveal className="rt-counters-img"><img src="/images/ph6.jpg" alt="صورة مؤقتة لمبنى معماري" loading="lazy" /></Reveal>
+        <Reveal className="rt-counters-img"><img src="/images/ph1.jpg" alt="فيلا سكنية من مشاريع رواسي" loading="lazy" /></Reveal>
       </section>
   );
 }

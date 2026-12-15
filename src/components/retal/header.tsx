@@ -2,7 +2,7 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { HomeLink } from "./home-link";
-import { Phone, Search, MessageCircle, ChevronDown, Menu, X } from "lucide-react";
+import { Phone, MessageCircle, ChevronDown, Menu, X } from "lucide-react";
 import { projectHref, type City, type Project } from "@/lib/projects";
 
 type Item = { href: string; t: string };
@@ -32,17 +32,16 @@ export function RtHeader({ cities = [], projects = [] }: { cities?: City[]; proj
 
   const communities: Group[] = [
     ...cities.map((c) => ({ title: c.name, items: projects.filter((p) => p.citySlug === c.slug).map((p) => ({ t: p.title, href: projectHref(p) })) })).filter((g) => g.items.length),
-    { items: [{ t: "كل المجتمعات على الخريطة", href: "/#world" }] },
+    { items: [{ t: "كل المجتمعات على الخريطة", href: "/ar/projects" }] },
   ];
   const nav: Nav[] = [
-    { t: "الرئيسية", href: "/", active: true },
-    { t: "مجتمعاتنا", href: "/#world", groups: communities },
-    { t: "عن رواسي", href: "/#about" },
-    { t: "اتصل بنا", href: "#contact" },
-    { t: "انضم لنا", href: "#careers" },
-    { t: "المستثمرون", href: "#investors", groups: INVESTORS },
-    { t: "الاستدامة", href: "#sustainability", groups: SUSTAIN },
-    { t: "بوابة الموردين", href: "#suppliers" },
+    { t: "الرئيسية", href: "/ar", active: true },
+    { t: "مجتمعاتنا", href: "/ar/projects", groups: communities },
+    { t: "خدماتنا", href: "/ar/services" },
+    { t: "شركاؤنا", href: "/ar/partners" },
+    { t: "المركز الإعلامي", href: "/ar/media" },
+    { t: "عن رواسي", href: "/ar/about" },
+    { t: "اتصل بنا", href: "/ar/contact" },
   ];
 
   const hold = (t: string) => { if (timer.current) clearTimeout(timer.current); setOpen(t); };
@@ -106,10 +105,8 @@ export function RtHeader({ cities = [], projects = [] }: { cities?: City[]; proj
           ))}
         </nav>
         <div className="rt-tools">
-          <a href="#contact" aria-label="اتصال"><Phone size={17} /></a>
-          <a href="#contact" aria-label="واتساب"><MessageCircle size={17} /></a>
-          <a href="#search" aria-label="بحث"><Search size={17} /></a>
-          <a href="#en" className="rt-lang">EN</a>
+          <a href="tel:+966112386090" aria-label="اتصال"><Phone size={17} /></a>
+          <a href="https://api.whatsapp.com/send?phone=966112386090" target="_blank" rel="noopener noreferrer" aria-label="واتساب"><MessageCircle size={17} /></a>
           <button className="rt-burger" aria-label={menu ? "إغلاق القائمة" : "فتح القائمة"} aria-expanded={menu} aria-controls="rt-mobile-menu" onClick={() => setMenu((v) => !v)}>
             {menu ? <X size={24} /> : <Menu size={24} />}
           </button>
