@@ -45,7 +45,7 @@ export function RtNews({ articles }: { articles: Article[] }) {
       <div
         className="rt-news-rail" ref={ref} onScroll={onScroll}
         onPointerDown={(e) => { if (e.pointerType !== "mouse") return; const el = ref.current!; drag.current = { on: true, x: e.clientX, s: 0, moved: false }; el.classList.add("is-drag"); }}
-        onPointerMove={(e) => { const d = drag.current; if (!d.on) return; const dx = e.clientX - d.x; d.x = e.clientX; d.s += dx; if (Math.abs(d.s) > 4) d.moved = true; ref.current!.scrollLeft += dx; }}
+        onPointerMove={(e) => { const d = drag.current; if (!d.on) return; const dx = e.clientX - d.x; d.x = e.clientX; d.s += dx; if (Math.abs(d.s) > 4) d.moved = true; ref.current!.scrollLeft -= dx; }}
         onPointerUp={() => { drag.current.on = false; ref.current?.classList.remove("is-drag"); }}
         onPointerLeave={() => { drag.current.on = false; ref.current?.classList.remove("is-drag"); }}
         onClickCapture={(e) => { if (drag.current.moved) { e.preventDefault(); e.stopPropagation(); drag.current.moved = false; } }}
