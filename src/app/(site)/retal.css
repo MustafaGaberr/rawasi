@@ -618,7 +618,7 @@ html{scroll-behavior:smooth}
 /* destinations: one card per city */
 .rt-dest{padding:96px 0 104px;background:var(--color-bg-surface)}
 .rt-dest-list{list-style:none;margin:44px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
-.rt-dest-list a{display:block;background:var(--cream);overflow:hidden}
+.rt-dest-list a{display:block;background:var(--color-bg-surface);border:1px solid var(--color-border);overflow:hidden}
 .rt-dest-img{display:block;aspect-ratio:4/3;background-size:cover;background-position:center;transition:transform .6s var(--ease)}
 .rt-dest-list a:hover .rt-dest-img{transform:scale(1.04)}
 .rt-dest-body{display:block;padding:22px 24px 26px}
@@ -638,16 +638,16 @@ html{scroll-behavior:smooth}
 
 /* inner-page cards in the prototype identity: cream surfaces, no hairline frames */
 .rt .services-grid{gap:24px;background:transparent;border:0}
-.rt .service-card{background:var(--cream);border:0;padding:40px 34px;transition:background .3s var(--ease),box-shadow .3s var(--ease),transform .3s var(--ease)}
-.rt .service-card:hover{background:var(--color-bg-surface);box-shadow:0 18px 40px rgba(15,44,89,.08);transform:translateY(-3px)}
+.rt .service-card{background:var(--color-bg-surface);border:1px solid var(--color-border);padding:40px 34px;transition:background .3s var(--ease),box-shadow .3s var(--ease),transform .3s var(--ease)}
+.rt .service-card:hover{border-color:var(--color-border-strong);box-shadow:0 18px 40px rgba(15,44,89,.08);transform:translateY(-3px)}
 .rt .service-index{color:var(--ac2)}
 .rt .service-card h2{color:var(--ac)}
-.rt .partner-card{position:relative;flex:1 1 200px;max-width:220px;background:var(--cream);border:0;aspect-ratio:16/10;min-height:0;overflow:hidden;transition:background .3s var(--ease),box-shadow .3s var(--ease)}
+.rt .partner-card{position:relative;flex:1 1 200px;max-width:220px;background:var(--color-bg-surface);border:1px solid var(--color-border);aspect-ratio:16/10;min-height:0;overflow:hidden;transition:background .3s var(--ease),box-shadow .3s var(--ease)}
 .rt .partner-card img{position:absolute;inset:22px;width:calc(100% - 44px);height:calc(100% - 44px);object-fit:contain}
 @media (max-width:640px){.rt .partner-card{flex:1 1 100%;max-width:320px}}
-.rt .partner-card:hover{background:var(--color-bg-surface);box-shadow:0 14px 32px rgba(15,44,89,.08)}
-.rt .contact-card{background:var(--cream);border:0;transition:background .3s var(--ease),box-shadow .3s var(--ease)}
-.rt .contact-card:hover{background:var(--color-bg-surface);box-shadow:0 14px 30px rgba(15,44,89,.08)}
+.rt .partner-card:hover{border-color:var(--color-border-strong);box-shadow:0 14px 32px rgba(15,44,89,.08)}
+.rt .contact-card{background:var(--color-bg-surface);border:1px solid var(--color-border);transition:background .3s var(--ease),box-shadow .3s var(--ease)}
+.rt .contact-card:hover{border-color:var(--color-border-strong);box-shadow:0 14px 30px rgba(15,44,89,.08)}
 
 /* inner pages: the intro sits close to the block under it, no white band between them */
 .rt .page-intro{padding-block:118px 22px}
