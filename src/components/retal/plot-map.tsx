@@ -7,6 +7,10 @@ import { Reveal } from "./reveal";
 
 type Status = PlotStatus;
 const STATUS_LABEL: Record<Status, string> = { available: "متاح", reserved: "محجوز", sold: "مباع", unknown: "غير محدد" };
+// Availability (available / reserved / sold) is hidden. The statuses in plots-data.ts come from a Sept 2026
+// snapshot of a separate prototype (ajdal-map-mvp), with no Rawasi approval or inventory file behind them.
+// Turn this on only when Rawasi supplies and approves the real statuses.
+const SHOW_STATUS = false;
 const TYPE_LABEL: Record<string, string> = { residential: "سكني", commercial: "تجاري" };
 
 type Plot = PlotRecord;
@@ -14,7 +18,7 @@ const AR_DIGITS = "٠١٢٣٤٥٦٧٨٩";
 const norm = (s: string) => s.replace(/[٠-٩]/g, (d) => String(AR_DIGITS.indexOf(d))).replace(/\D/g, "");
 
 const PlotShape = memo(function PlotShape({ p, dim, selected }: { p: Plot; dim: boolean; selected: boolean }) {
-  return <polygon data-plot={p.n} points={p.pts} className={`aj-plot aj-${p.status}${dim ? " is-dim" : ""}${selected ? " is-sel" : ""}`} />;
+  return <polygon data-plot={p.n} points={p.pts} className={`aj-plot ${SHOW_STATUS ? "aj-" + p.status : "aj-plain"}${dim ? " is-dim" : ""}${selected ? " is-sel" : ""}`} />;
 });
 
 export function PlotMap({ plots, viewBox, whatsapp, projectName }: { plots: PlotRecord[]; viewBox: ViewBox; whatsapp: string; projectName: string }) {
@@ -155,20 +159,20 @@ export function PlotMap({ plots, viewBox, whatsapp, projectName }: { plots: Plot
       <div className="rt-wrap">
         <Reveal><p className="rt-eyebrow">المخطط التفاعلي</p></Reveal>
         <Reveal delay={80}><h2 className="rt-h2">اختر قطعتك من <em>المخطط مباشرة</em></h2></Reveal>
-        <Reveal delay={140}><p className="rt-lead">{ALL.length} قطعة على المخطط الفعلي. ابحث برقم القطعة، صفِّ بحسب الحالة، وانقر على أي قطعة لتظهر بياناتها.</p></Reveal>
+        <Reveal delay={140}><p className="rt-lead">{ALL.length} قطعة على المخطط التوضيحي. ابحث برقم القطعة، صفِّ بحسب نوع الاستخدام، وانقر على أي قطعة لتظهر بياناتها.</p></Reveal>
 
         <div className="aj-bar">
           <label className="aj-search"><Search size={16} />
             <input inputMode="numeric" value={query} onChange={(e) => onSearch(e.target.value)} placeholder="ابحث برقم القطعة" aria-label="ابحث برقم القطعة" />
             {query && <button onClick={() => setQuery("")} aria-label="مسح"><X size={14} /></button>}
           </label>
-          <div className="aj-chips" role="group" aria-label="تصفية بحسب الحالة">
+          {SHOW_STATUS && <div className="aj-chips" role="group" aria-label="تصفية بحسب الحالة">
             {(["all", "available", "reserved", "sold"] as const).map((s) => (
               <button key={s} className={`aj-chip ${status === s ? "is-on" : ""} ${s !== "all" ? "aj-chip--" + s : ""}`} onClick={() => setStatus(s)}>
                 {s !== "all" && <i />}{s === "all" ? "الكل" : STATUS_LABEL[s]} <b>{counts[s]}</b>
               </button>
             ))}
-          </div>
+          </div>}
           <div className="aj-chips" role="group" aria-label="نوع الاستخدام">
             {(["all", "residential", "commercial"] as const).map((t) => (
               <button key={t} className={`aj-chip ${type === t ? "is-on" : ""}`} onClick={() => setType(t)}>{t === "all" ? "كل الاستخدامات" : TYPE_LABEL[t]}</button>
@@ -194,7 +198,7 @@ export function PlotMap({ plots, viewBox, whatsapp, projectName }: { plots: Plot
               <div className="aj-tip" style={{ insetInlineStart: undefined, left: Math.min(hover.x + 14, (wrap.current?.clientWidth ?? 600) - 170), top: hover.y + 14 }}>
                 <strong>قطعة {hp.n}</strong>
                 <span>{hp.area} م² · {TYPE_LABEL[hp.type]}</span>
-                <span className={`aj-st aj-st--${hp.status}`}>{STATUS_LABEL[hp.status]}</span>
+                {SHOW_STATUS && <span className={`aj-st aj-st--${hp.status}`}>{STATUS_LABEL[hp.status]}</span>}
               </div>
             )}
           </div>
@@ -205,12 +209,12 @@ export function PlotMap({ plots, viewBox, whatsapp, projectName }: { plots: Plot
                 <button className="aj-panel-x" onClick={() => select(null)} aria-label="إغلاق"><X size={16} /></button>
                 <p className="aj-panel-k">بيانات القطعة</p>
                 <h3>قطعة رقم {cur.n}</h3>
-                <span className={`aj-st aj-st--${cur.status}`}>{STATUS_LABEL[cur.status]}</span>
+                {SHOW_STATUS && <span className={`aj-st aj-st--${cur.status}`}>{STATUS_LABEL[cur.status]}</span>}
                 <dl>
                   <div><dt>رقم البلوك</dt><dd>{cur.block}</dd></div>
                   <div><dt>الاستخدام</dt><dd>{TYPE_LABEL[cur.type]}</dd></div>
                   <div><dt>المساحة</dt><dd>{cur.area} م²</dd></div>
-                  <div><dt>آخر تحديث</dt><dd>سبتمبر 2026</dd></div>
+                  
                 </dl>
                 <a className="aj-wa" href={wa} target="_blank" rel="noopener"><MessageCircle size={16} />استفسر عن القطعة عبر واتساب</a>
                 <button className="aj-share" onClick={share}><Link2 size={15} />انسخ رابط القطعة</button>
@@ -223,14 +227,14 @@ export function PlotMap({ plots, viewBox, whatsapp, projectName }: { plots: Plot
                   <p className="aj-panel-k">محتاج مساعدة في اختيار قطعة؟</p>
                   <Link className="aj-cta-btn" href="/ar/contact">تواصل مع فريق المبيعات</Link>
                 </div>
-                <div className="aj-legend">
+                {SHOW_STATUS && <div className="aj-legend">
                   {(["available", "reserved", "sold"] as const).map((s) => <span key={s}><i className={`aj-dot aj-dot--${s}`} />{STATUS_LABEL[s]}</span>)}
-                </div>
+                </div>}
               </>
             )}
           </aside>
         </div>
-        <p className="aj-note">حالات القطع من بيانات سبتمبر 2026 وهي للعرض في هذا النموذج.</p>
+        <p className="aj-note">المخطط وبيانات القطع للعرض التوضيحي في هذا النموذج. حالات التوفر (متاح، محجوز، مباع) غير معروضة حتى تعتمدها رواسي.</p>
       </div>
     </section>
   );
