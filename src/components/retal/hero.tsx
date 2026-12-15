@@ -5,10 +5,10 @@ import type React from "react";
 
 type Slide = { img: string; name: string; loc?: string; type?: string; count?: string; headline?: string[] };
 const slides: Slide[] = [
-  { img: "/images/rawasi/projects/p2-1.jpg", name: "رواسي", headline: ["ثبات الجذور", "واتساع الرؤية"] },
-  { img: "/images/rawasi/projects/p2-1.jpg", name: "أجدال جدة", loc: "المملكة العربية السعودية – جدة", type: "مخطط متعدد الاستخدامات", count: "709" },
-  { img: "/images/rawasi/projects/p3-1.jpg", name: "صناعية الشمال", loc: "المملكة العربية السعودية – الرياض", type: "مدينة صناعية" },
-  { img: "/images/rawasi/projects/p4-1.jpg", name: "بالم هيلز", loc: "المملكة العربية السعودية – القصيم", type: "مخطط سكني" },
+  { img: "/images/hero.webp", name: "رواسي", headline: ["ثبات الجذور", "واتساع الرؤية"] },
+  { img: "/images/ph8.jpg", name: "أجدال جدة", loc: "المملكة العربية السعودية – جدة", type: "مخطط متعدد الاستخدامات", count: "709" },
+  { img: "/images/logistics.jpg", name: "صناعية الشمال", loc: "المملكة العربية السعودية – الرياض", type: "مدينة صناعية" },
+  { img: "/images/ph3.jpg", name: "بالم هيلز", loc: "المملكة العربية السعودية – القصيم", type: "مخطط سكني" },
 ];
 
 /** Own white marks for the project logos (simple geometric shapes, 48x48). Replace with real logos later. */
