@@ -143,7 +143,7 @@ export function GlobeSection({ cities: CITIES, projects: PROJECTS }: { cities: C
         const aspect = box.clientWidth / box.clientHeight;
         const coarse = matchMedia("(pointer: coarse)").matches;
         // touch screens get a closer camera so the kingdom fills more of the small stage
-        const need = coarse ? Math.max(0.36 / 0.82, 0.42 / (0.86 * aspect)) : Math.max(0.3 / 0.82, 0.36 / (0.86 * aspect)); // visible surface height needed (sphere units)
+        const need = coarse ? Math.max(0.33 / 0.82, 0.38 / (0.86 * aspect)) : Math.max(0.3 / 0.82, 0.36 / (0.86 * aspect)); // visible surface height needed (sphere units)
         return 1 + need / (2 * Math.tan(THREE.MathUtils.degToRad(18)));
       };
       const cur = { lat: SAUDI.lat, lon: SAUDI.lon, r: 3 };

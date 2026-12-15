@@ -101,6 +101,14 @@ export function CityMap({ city, projects, onReady }: { city: City; projects: Pro
 
   useEffect(() => { satRef.current = sat; apply.current(); }, [sat]);
 
+  // While the user is deliberately panning, one finger belongs to the map: stop the page from scrolling under it.
+  useEffect(() => {
+    const el = box.current; if (!el) return;
+    const stop = (e: TouchEvent) => { if (pan) e.preventDefault(); };
+    el.addEventListener("touchmove", stop, { passive: false });
+    return () => el.removeEventListener("touchmove", stop);
+  }, [pan]);
+
   useEffect(() => {
     const m = mapRef.current; if (!m) return;
     if (pan) { m.dragPan.enable(); m.touchZoomRotate.enable(); m.touchPitch.enable(); }
