@@ -2,6 +2,7 @@
 import { memo, useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { Search, Plus, Minus, Maximize2, MessageCircle, Link2, X } from "lucide-react";
 import type { PlotRecord, PlotStatus, ViewBox } from "@/lib/data/types";
+import Link from "next/link";
 import { Reveal } from "./reveal";
 
 type Status = PlotStatus;
@@ -218,6 +219,10 @@ export function PlotMap({ plots, viewBox, whatsapp, projectName }: { plots: Plot
               <>
                 <p className="aj-panel-k">كيف أستخدم المخطط؟</p>
                 <ul className="aj-help"><li>انقر على قطعة لعرض بياناتها</li><li>اسحب المخطط للتنقل، وزر + للتكبير</li><li>ابحث برقم القطعة للوصول إليها فوراً</li></ul>
+                <div className="aj-cta">
+                  <p className="aj-panel-k">محتاج مساعدة في اختيار قطعة؟</p>
+                  <Link className="aj-cta-btn" href="/ar/contact">تواصل مع فريق المبيعات</Link>
+                </div>
                 <div className="aj-legend">
                   {(["available", "reserved", "sold"] as const).map((s) => <span key={s}><i className={`aj-dot aj-dot--${s}`} />{STATUS_LABEL[s]}</span>)}
                 </div>
