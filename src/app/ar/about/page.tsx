@@ -94,7 +94,7 @@ export default function About() {
       <section className="container section-space">
         <SectionHeading
           title="تعرّف على أعمالنا"
-          description="ثلاثة مشاريع في جدة والرياض والقصيم، بين التطوير السكني والصناعي ومتعدد الاستخدامات."
+          description="أربعة مشاريع في جدة والرياض والقصيم، بين التطوير السكني والصناعي ومتعدد الاستخدامات."
         />
         <ActionLink href="/ar/projects">استكشف المشاريع</ActionLink>
       </section>

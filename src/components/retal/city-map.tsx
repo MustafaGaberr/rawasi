@@ -74,10 +74,9 @@ export function CityMap({ city, projects, onReady }: { city: City; projects: Pro
         for (const l of map.getStyle().layers) if (/shield/.test(l.id)) map.setLayoutProperty(l.id, "visibility", "none");
         apply.current();
 
-        const r = rng(city.slug);
         const bounds = new ml.LngLatBounds();
         projects.forEach((p) => {
-          const lng = city.lon + (r() - 0.5) * 0.11, lat = city.lat + (r() - 0.5) * 0.08;
+          const lng = p.lng, lat = p.lat;
           bounds.extend([lng, lat]);
           const el = document.createElement("button"); el.className = "cm-mk"; el.setAttribute("aria-label", p.title);
           const t = document.createElement("span"); t.textContent = p.title; el.appendChild(t);
@@ -96,7 +95,8 @@ export function CityMap({ city, projects, onReady }: { city: City; projects: Pro
           const h = box.current?.clientHeight ?? 0;
           map.fitBounds(bounds, { padding: { top: 104, bottom: Math.round(h * 0.5), left: 56, right: 56 }, maxZoom: 12.6, pitch: 0, bearing: 0, duration: 2200, essential: true });
         } else {
-          map.flyTo({ center: [city.lon, city.lat], zoom: 11.6, pitch: 45, bearing: -12, duration: 2600, essential: true });
+          // Real project coordinates can be far apart inside one city (Jeddah has two), so frame the pins themselves.
+          map.fitBounds(bounds, { padding: { top: 140, bottom: 140, left: 180, right: 180 }, maxZoom: 12.2, pitch: 45, bearing: -12, duration: 2600, essential: true });
         }
         onReady?.();
       });

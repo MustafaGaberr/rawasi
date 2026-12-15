@@ -4,13 +4,22 @@ export const SITE = {
   name: "رواسي العقارية",
   legalName: "شركة رواسي العقارية",
   founded: 2007,
-  phone: "11 238 60 90",
+  // Displayed as 011 238 6090 (Mustafa, 2026-12-15). Basheer mentioned a 920 unified number later:
+  // when Rawasi confirms it, change this line and phoneHref together.
+  phone: "011 238 6090",
   phoneHref: "tel:+966112386090",
-  whatsapp: "11 238 60 90",
+  whatsapp: "011 238 6090",
   whatsappHref: "https://api.whatsapp.com/send?phone=966112386090",
   email: "info@rawasi-sa.com",
   address: "الرياض، المملكة العربية السعودية",
   hq: { lat: 24.804868, lng: 46.624611 },
+  // Contact details are the client's published text. When Rawasi sends the correct address and the
+  // unified 920 number, change the two lines above (email/phone) and this array only.
+  offices: [
+    { city: "الرياض", note: "المقر الرئيسي", mapHref: "https://www.google.com/maps?q=24.804868,46.624611" },
+    { city: "جدة", note: "فرع", mapHref: "https://www.google.com/maps?q=21.485811,39.192505" },
+    { city: "الدمام", note: "فرع", mapHref: "https://www.google.com/maps?q=26.420683,50.088795" },
+  ],
   site: "https://rawasi-sa.com",
   socials: [
     { label: "إنستقرام", href: "https://instagram.com/rawasi_ksa" },

@@ -77,6 +77,25 @@ export default async function ProjectDetail({
           <ActionLink href={hasPlots ? "#masterplan" : "#overview"}>
             {hasPlots ? "استكشف المخطط التفاعلي" : "تعرّف على المشروع"}
           </ActionLink>
+          {p.mapUrl && (
+            <a
+              className="button"
+              href={p.mapUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              خريطة القطعة التفاعلية
+            </a>
+          )}          {p.website && (
+            <a
+              className="button secondary"
+              href={p.website}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              زيارة موقع المشروع
+            </a>
+          )}
         </div>
         <a
           className="project-scroll"
@@ -92,6 +111,11 @@ export default async function ProjectDetail({
           <a href="#gallery">معرض الصور</a>
           {hasPlots && <a href="#masterplan">المخطط التفاعلي</a>}
           <a href="#project-contact">تواصل معنا</a>
+          {p.mapUrl && (
+            <a href={p.mapUrl} target="_blank" rel="noopener noreferrer">
+              خريطة القطع
+            </a>
+          )}
         </div>
       </nav>
       <section
@@ -175,6 +199,9 @@ export default async function ProjectDetail({
         </div>
       </section>
       <div className="container back-to-projects">
+        <ActionLink href="/ar#world" secondary>
+          العودة إلى الخريطة
+        </ActionLink>
         <ActionLink href="/ar/projects" secondary>
           العودة إلى المشاريع
         </ActionLink>
