@@ -1,14 +1,76 @@
+/* ============================================================
+   Rawasi design tokens — the only place colour values live.
+   Usage rules: design/system.md
+   ============================================================ */
 :root {
-  --navy: #0f2c59;
-  --blue: #0284c7;
-  --teal: #009688;
-  --teal-dark: #00796b;
-  --bg: #f8fafc;
-  --surface: #e2e8f0;
-  --text: #334155;
-  --white: #fff;
-  --border: #cbd5e1;
-  --muted: #53677c;
+  /* ---- primitives: one hue per ramp, steps named by lightness ---- */
+  --navy-50:#eff4fa;  --navy-100:#e0e9f6; --navy-200:#cad9ee;
+  --navy-300:#aabfe0; --navy-400:#819dc7; --navy-500:#5775a5;
+  --navy-600:#305081; --navy-700:#0f2c59; --navy-800:#061e42; --navy-900:#02102c;
+
+  --teal-50:#ebf6f4;  --teal-100:#d8ede9; --teal-200:#b9ddd6;
+  --teal-300:#90c8bd; --teal-400:#5eac9e; --teal-500:#319283;
+  --teal-600:#00796b; --teal-700:#006155; --teal-800:#00493f; --teal-900:#00312a;
+
+  --neutral-0:#ffffff;  --neutral-50:#f9f7f3;  --neutral-100:#f3f0eb;
+  --neutral-200:#e7e4df; --neutral-300:#d6d2cb; --neutral-400:#b5b0a9;
+  --neutral-500:#857f77; --neutral-600:#6d6860; --neutral-700:#57524a;
+  --neutral-800:#39352f; --neutral-900:#221f1a;
+
+  --amber-50:#fbf2e5; --amber-100:#f8e5cb; --amber-300:#fac77c;
+  --amber-400:#f0a823; --amber-600:#bc7e00; --amber-700:#996600; --amber-800:#774f00;
+
+  /* ---- semantic: the only tier components reference ---- */
+  --color-bg-page:        var(--neutral-50);
+  --color-bg-surface:     var(--neutral-0);
+  --color-bg-subtle:      var(--neutral-100);
+  --color-bg-inverse:     var(--navy-700);
+  --color-bg-inverse-soft:var(--navy-800);
+  --color-bg-scrim:       rgba(6,30,66,.55);
+
+  --color-text-primary:   var(--navy-700);
+  --color-text-body:      var(--neutral-800);
+  --color-text-secondary: var(--neutral-700);
+  --color-text-muted:     var(--neutral-600);
+  --color-text-disabled:  var(--neutral-500);
+  --color-text-inverse:   var(--neutral-0);
+  --color-text-inverse-muted: var(--navy-100);
+
+  --color-border:         var(--neutral-200);
+  --color-border-strong:  var(--neutral-300);
+  --color-border-control: var(--neutral-500);
+  --color-border-on-dark: rgba(255,255,255,.24);
+  --color-separator:      var(--neutral-200);
+
+  --color-accent:         var(--teal-600);
+  --color-accent-hover:   var(--teal-700);
+  --color-accent-subtle:  var(--teal-50);
+  --color-accent-border:  var(--teal-200);
+  --color-accent-on-dark: var(--teal-300);
+  --color-on-accent:      var(--neutral-0);
+
+  --color-focus:          var(--navy-700);
+  --color-focus-on-dark:  var(--teal-300);
+
+  --color-action-bg:       var(--navy-700);
+  --color-action-bg-hover: var(--navy-800);
+  --color-action-text:     var(--neutral-0);
+
+  --color-status-available: var(--teal-600);
+  --color-status-reserved:  var(--amber-600);
+  --color-status-sold:      var(--neutral-500);
+
+  /* ---- legacy aliases: older rules keep working, same values ---- */
+  --navy: var(--navy-700);
+  --blue: var(--teal-600);
+  --teal: var(--teal-600);
+  --teal-dark: var(--teal-700);
+  --bg: var(--color-bg-page);
+  --surface: var(--color-bg-subtle);
+  --text: var(--color-text-body);
+  --white: var(--color-bg-surface);
+  --border: var(--color-border);
+  --muted: var(--color-text-muted);
   --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
   --duration: 180ms;
 }
@@ -110,7 +172,7 @@ button:focus-visible,
 input:focus-visible,
 select:focus-visible,
 [tabindex]:focus-visible {
-  outline: 3px solid var(--blue);
+  outline: 3px solid var(--color-focus);
   outline-offset: 5px;
 }
 main:focus {
@@ -138,7 +200,7 @@ main:focus {
   color: white;
 }
 .section-heading.light p {
-  color: #d4e0ec;
+  color: var(--color-text-inverse);
 }
 .button {
   display: inline-flex;
@@ -147,7 +209,7 @@ main:focus {
   gap: 28px;
   padding: 13px 24px;
   min-height: 52px;
-  background: var(--teal-dark);
+  background: var(--color-action-bg);
   color: var(--white);
   font-size: 15px;
   font-weight: 600;
@@ -155,7 +217,7 @@ main:focus {
   border-radius: 3px;
 }
 .button:hover {
-  background: var(--navy);
+  background: var(--color-action-bg-hover);
 }
 .button:active {
   transform: translateY(1px);
@@ -171,7 +233,7 @@ main:focus {
   border-color: var(--navy);
 }
 .button.on-dark {
-  background: var(--teal-dark);
+  background: var(--color-accent);
   color: white;
 }
 .light-button {
@@ -237,7 +299,7 @@ main:focus {
   top: 0;
   z-index: 50;
   background: white;
-  border-bottom: 1px solid #e8edf2;
+  border-bottom: 1px solid var(--color-border);
 }
 .header-inner {
   height: 104px;
@@ -385,7 +447,7 @@ main:focus {
 .hero-copy p {
   margin-top: 20px;
   margin-bottom: 28px;
-  color: #e3ebf3;
+  color: var(--color-text-inverse);
   font-size: 18px;
   line-height: 1.9;
 }
@@ -413,7 +475,7 @@ main:focus {
 }
 .hero-caption span:last-child {
   font-size: 12px;
-  color: #fff;
+  color: var(--color-text-inverse);
 }
 .hero-bottom {
   position: absolute;
@@ -667,13 +729,13 @@ main:focus {
 }
 .value-list p {
   font-size: 14px;
-  color: #d4e0ec;
+  color: var(--color-text-inverse);
   margin-top: 9px;
 }
 .plan-preview {
   display: grid;
   grid-template-columns: 1.6fr 1fr;
-  background: #edf2f4;
+  background: var(--color-bg-subtle);
   min-height: 440px;
 }
 .preview-plan {
@@ -697,7 +759,7 @@ main:focus {
   color: var(--muted);
 }
 .preview-summary {
-  background: #e3ebe9;
+  background: var(--color-bg-subtle);
   padding: 42px 38px;
   display: flex;
   align-items: flex-start;
@@ -792,7 +854,7 @@ main:focus {
   font-size: 43px;
 }
 .contact-section p {
-  color: #d4e0ec;
+  color: var(--color-text-inverse);
   margin-top: 20px;
   max-width: 470px;
 }
@@ -829,7 +891,7 @@ main:focus {
   caret-color: white;
 }
 .contact-form input::placeholder {
-  color: #c2d1e2;
+  color: var(--color-text-inverse-muted);
   opacity: 1;
 }
 .contact-form select {
@@ -849,7 +911,7 @@ main:focus {
   font-size: 13px;
   min-height: 40px;
   margin-top: 12px;
-  color: #e3faf1;
+  color: var(--color-accent-on-dark);
 }
 .site-footer {
   background: white;
@@ -964,7 +1026,7 @@ main:focus {
   margin-top: 30px;
 }
 .about-direction {
-  background: #eaf0f3;
+  background: var(--color-bg-subtle);
   padding-block: 90px;
 }
 .direction-layout {
@@ -1125,7 +1187,7 @@ input {
   padding-top: 35px;
 }
 .project-hero .breadcrumb {
-  color: #e0e8f1;
+  color: var(--color-text-inverse);
 }
 .project-hero .breadcrumb a:hover {
   color: white;
@@ -1137,7 +1199,7 @@ input {
   gap: 8px;
   font-size: 13px;
   margin-top: 58px;
-  color: #e0e8f1;
+  color: var(--color-text-inverse);
 }
 .project-hero h1 {
   color: white;
@@ -1154,7 +1216,7 @@ input {
 }
 .project-image-note {
   display: block;
-  color: #e0e8f1;
+  color: var(--color-text-inverse);
   font-size: 11px;
   margin-top: 22px;
 }
@@ -1235,7 +1297,7 @@ input {
   color: white;
 }
 .unit-categories .section-heading p {
-  color: #d4e0ec;
+  color: var(--color-text-inverse);
 }
 .unit-types {
   display: grid;
@@ -1248,7 +1310,7 @@ input {
 }
 .unit-types span {
   font-size: 12px;
-  color: #c5e9e0;
+  color: var(--color-accent-on-dark);
 }
 .unit-types h3 {
   font-size: 24px;
@@ -1257,7 +1319,7 @@ input {
 }
 .unit-types p {
   font-size: 14px;
-  color: #d4e0ec;
+  color: var(--color-text-inverse);
   margin-top: 17px;
 }
 .project-gallery {
@@ -1272,7 +1334,7 @@ input {
 .project-contact {
   margin-top: 90px;
   padding-block: 75px;
-  background: #e8eff2;
+  background: var(--color-bg-subtle);
 }
 .project-contact h2 {
   font-size: 39px;
@@ -1295,7 +1357,7 @@ input {
 }
 .demo-notice {
   padding: 17px 20px;
-  background: #e8eff2;
+  background: var(--color-bg-subtle);
   font-size: 13px;
   line-height: 2;
 }
@@ -1377,14 +1439,14 @@ input {
     stroke 150ms;
 }
 .plot[role="button"]:hover:not(.filtered) rect {
-  fill: #a8cbbf;
+  fill: var(--color-accent-subtle);
 }
 .plot.filtered {
   opacity: 0.16;
   pointer-events: none;
 }
 .plot.selected rect {
-  fill: #a7c9bc;
+  fill: var(--color-accent-subtle);
 }
 .plot:focus {
   outline: none;
@@ -1401,7 +1463,7 @@ input {
 }
 .detail-tag {
   font-size: 12px;
-  color: #d3e5ef;
+  color: var(--color-text-inverse-muted);
 }
 .plot-details h3 {
   font-size: 51px;
@@ -1412,7 +1474,7 @@ input {
 }
 .plot-details > p {
   font-size: 14px;
-  color: #d4e0ec;
+  color: var(--color-text-inverse);
 }
 .plot-details dl {
   margin-block: 20px;
@@ -1423,7 +1485,7 @@ input {
 }
 .plot-details dt {
   font-size: 11px;
-  color: #c9d9e8;
+  color: var(--color-text-inverse-muted);
 }
 .plot-details dd {
   font-size: 14px;
@@ -1441,7 +1503,7 @@ input {
   margin-top: 18px;
   font-size: 11px;
   line-height: 1.9;
-  color: #d4e0ec;
+  color: var(--color-text-inverse);
 }
 .plot-details .no-selection {
   font-size: 28px;
@@ -1483,15 +1545,15 @@ input {
   display: block;
 }
 .residential-dot {
-  background: #cfdfda;
-  border: 1px solid #657e74;
+  background: var(--neutral-300);
+  border: 1px solid var(--color-accent-border);
 }
 .commercial-dot {
-  background: #bfdae9;
-  border: 1px solid #627e8e;
+  background: var(--color-bg-subtle);
+  border: 1px solid var(--color-border);
 }
 .selected-dot {
-  background: #a7c9bc;
+  background: var(--color-accent-subtle);
   border: 2px solid var(--navy);
 }
 .keyboard-hint {
@@ -1540,7 +1602,7 @@ input {
 }
 .feature-story p {
   font-size: 15px;
-  color: #d4e0ec;
+  color: var(--color-text-inverse);
   margin-top: 20px;
 }
 .feature-story .text-link {
@@ -1549,12 +1611,12 @@ input {
   font-size: 14px;
 }
 .feature-story .demo-copy {
-  color: #c2e9df;
+  color: var(--color-accent-on-dark);
   font-size: 11px;
 }
 .editorial-label {
   font-size: 12px;
-  color: #d4e0ec;
+  color: var(--color-text-inverse);
 }
 .media-browser {
   padding-bottom: 100px;
@@ -1637,7 +1699,7 @@ input {
 }
 .article-body .article-disclaimer {
   font-size: 13px;
-  background: #e8eff2;
+  background: var(--color-bg-subtle);
   padding: 18px 22px;
   line-height: 2;
   margin-bottom: 35px;
