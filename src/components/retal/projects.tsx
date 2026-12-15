@@ -19,6 +19,13 @@ export function RtNewComm() {
   );
 }
 
+/** Promotional card photography per project (plan drawings and old-site aerials are not used as cards). */
+const CARD_IMG: Record<string, string> = {
+  ajdal: "/images/ph8.jpg",
+  "north-industrial": "/images/logistics.jpg",
+  "palm-hills": "/images/ph3.jpg",
+};
+
 /** Retal's "projects-section": horizontal rail of project cards. */
 export function RtProjects({ projects, cities }: { projects: Project[]; cities: City[] }) {
   const warm = useWarm();
@@ -41,7 +48,7 @@ export function RtProjects({ projects, cities }: { projects: Project[]; cities: 
       <div className="rt-track" ref={track}>
         {items.map(({ it, i: k, c }) => (
           <Reveal key={`${it.slug}-${k}`} delay={c === 1 ? (k - base.length) * 70 : 0} className="rt-card">
-            <Link href={projectHref(it)} draggable={false}><div className="rt-card-img"><img src={warm ? it.image : undefined} alt="" loading="lazy" draggable={false} /></div>
+            <Link href={projectHref(it)} draggable={false}><div className="rt-card-img"><img src={warm ? (CARD_IMG[it.slug] ?? it.image) : undefined} alt="" loading="lazy" draggable={false} /></div>
               <h3>{it.title}</h3><span>{cityName(it.citySlug)}</span></Link>
           </Reveal>
         ))}

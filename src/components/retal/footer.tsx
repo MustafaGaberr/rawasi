@@ -9,9 +9,9 @@ export function RtFooter() {
     <footer className="rt-footer">
       <div className="rt-wrap">
         <div className="rt-foot-cols">
-          <div><h4>مجتمعات رواسي</h4><a href="#">أجدال</a><a href="#">أبيان نورث</a><a href="#">بالم هيلز</a><a href="#">المنطقة الصناعية</a><a href="#">رواسي لوجستيكس</a><a className="rt-btn-line" href="#">عرض الكل</a></div>
-          <div><h4>عن رواسي</h4><a href={`${SITE}/about`}>من نحن</a><a href={`${SITE}/services`}>الخدمات</a><a href={`${SITE}/partners`}>شركاؤنا</a></div>
-          <div><h4>اتصل بنا</h4><a href={`${SITE}/contact`}>للاستفسارات والملاحظات</a><a href={`${SITE}/articles`}>المركز الإعلامي</a>
+          <div><h4>مجتمعات رواسي</h4><Link href="/ar/projects/ajdal">أجدال جدة</Link><Link href="/ar/projects/north-industrial">صناعية الشمال</Link><Link href="/ar/projects/palm-hills">بالم هيلز</Link><Link className="rt-btn-line" href="/ar/projects">عرض الكل</Link></div>
+          <div><h4>عن رواسي</h4><Link href="/ar/about">من نحن</Link><Link href="/ar/services">الخدمات</Link><Link href="/ar/partners">شركاؤنا</Link></div>
+          <div><h4>اتصل بنا</h4><Link href="/ar/contact">للاستفسارات والملاحظات</Link><Link href="/ar/media">المركز الإعلامي</Link>
             <div className="rt-foot-ic"><a href="tel:+966112386090"><Phone size={16} /> <bdi>00966 11 238 60 90</bdi></a><a href="mailto:info@rawasi-sa.com"><Mail size={16} /> info@rawasi-sa.com</a><a href="https://api.whatsapp.com/send?phone=966112386090" target="_blank" rel="noopener noreferrer"><MessageCircle size={16} /> واتساب</a><a href="https://www.google.com/maps?q=24.804868,46.624611" target="_blank" rel="noopener noreferrer"><MapPin size={16} /> الرياض، المملكة العربية السعودية</a></div></div>
           <div><h4>تابعنا</h4><div className="rt-social">
             <a href="https://twitter.com/rawasi_ksa" target="_blank" rel="noopener noreferrer"><Twitter size={18} /> إكس</a>
