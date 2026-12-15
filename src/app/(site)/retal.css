@@ -689,3 +689,4 @@ html{scroll-behavior:smooth}
   .rt-hero-info{bottom:calc(48px + env(safe-area-inset-bottom,0px) + clamp(56px,10.5svh,96px) + clamp(8px,1.6svh,14px))}
   .rt-hero-headline{top:31%;font-size:clamp(34px,min(12.5vw,7svh),72px)}
 }
+.rt-hero-facts.is-two{grid-template-columns:1.4fr 1fr}

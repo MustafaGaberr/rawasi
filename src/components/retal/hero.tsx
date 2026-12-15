@@ -6,7 +6,7 @@ import type React from "react";
 type Slide = { img: string; name: string; loc?: string; type?: string; count?: string; headline?: string[] };
 const slides: Slide[] = [
   { img: "/images/hero.webp", name: "رواسي", headline: ["ثبات الجذور", "واتساع الرؤية"] },
-  { img: "/images/ph8.jpg", name: "أجدال جدة", loc: "المملكة العربية السعودية – جدة", type: "مخطط متعدد الاستخدامات", count: "709" },
+  { img: "/images/ph8.jpg", name: "أجدال جدة", loc: "المملكة العربية السعودية – جدة", type: "مخطط متعدد الاستخدامات", },
   { img: "/images/logistics.jpg", name: "صناعية الشمال", loc: "المملكة العربية السعودية – الرياض", type: "مدينة صناعية" },
   { img: "/images/ph3.jpg", name: "بالم هيلز", loc: "المملكة العربية السعودية – القصيم", type: "مخطط سكني" },
 ];
@@ -104,10 +104,10 @@ export function RtHero() {
                   <svg viewBox="0 0 48 48" width="52" height="52" fill="#fff" aria-hidden="true">{MARKS[sl.name]}</svg>
                   <div><strong>{sl.name}</strong><small>{sub(sl.type)}</small></div>
                 </div>
-                <dl className="rt-hero-facts">
+                <dl className={`rt-hero-facts${sl.count ? "" : " is-two"}`}>
                   <div><dt>الموقع</dt><dd>{sl.loc}</dd></div>
                   <div><dt>نوع العقار</dt><dd>{sl.type}</dd></div>
-                  <div><dt>عدد الوحدات</dt><dd>{sl.count}</dd></div>
+                  {sl.count ? <div><dt>عدد الوحدات</dt><dd>{sl.count}</dd></div> : null}
                 </dl>
               </div>
             )}
