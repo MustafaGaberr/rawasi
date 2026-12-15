@@ -1,9 +1,6 @@
 "use client";
-import { useRef } from "react";
 import Link from "next/link";
 import { Reveal } from "./reveal";
-import { useWarm } from "./use-warm";
-import { useTransformRail } from "./use-transform-rail";
 import { projectHref, type City, type Project } from "@/lib/projects";
 
 /** Retal's "newcomm" block: heading and intro text only. */
@@ -26,35 +23,28 @@ const CARD_IMG: Record<string, string> = {
   "palm-hills": "/images/ph3.jpg",
 };
 
-/** Retal's "projects-section": horizontal rail of project cards. */
+/** Projects: three real projects in one clean row (no looped copies, so the order always reads as is). */
 export function RtProjects({ projects, cities }: { projects: Project[]; cities: City[] }) {
-  const warm = useWarm();
-  const view = useRef<HTMLDivElement>(null);
-  const track = useRef<HTMLDivElement>(null);
-  const bar = useRef<HTMLElement>(null);
-  // Mock data is short; repeat it so the rail always overflows and can auto-advance.
-  const base = projects.length ? Array.from({ length: Math.max(projects.length, 10) }, (_, i) => projects[i % projects.length]) : [];
-  const items = [0, 1, 2].flatMap((c) => base.map((it, i) => ({ it, i: c * base.length + i, c })));
-  const rail = useTransformRail(view, track, bar, ".rt-card", base.length, { interval: 3000 });
   const cityName = (slug: string) => cities.find((c) => c.slug === slug)?.name ?? "";
   return (
     <section className="rt-projects">
-      <div
-        className="rt-rail" ref={view}
-        onMouseEnter={() => rail.current.pause(true)}
-        onMouseLeave={() => rail.current.pause(false)}
-        onClickCapture={(e) => { if (rail.current.moved) { e.preventDefault(); e.stopPropagation(); rail.current.moved = false; } }}
-      >
-      <div className="rt-track" ref={track}>
-        {items.map(({ it, i: k, c }) => (
-          <Reveal key={`${it.slug}-${k}`} delay={c === 1 ? (k - base.length) * 70 : 0} className="rt-card">
-            <Link href={projectHref(it)} draggable={false}><div className="rt-card-img"><img src={warm ? (CARD_IMG[it.slug] ?? it.image) : undefined} alt="" loading="lazy" draggable={false} /></div>
-              <h3>{it.title}</h3><span>{cityName(it.citySlug)}</span></Link>
-          </Reveal>
-        ))}
+      <div className="rt-wrap">
+        <ul className="rt-pgrid">
+          {projects.map((p, i) => (
+            <li className="rt-card" key={p.slug}>
+              <Reveal delay={i * 90}>
+                <Link href={projectHref(p)} draggable={false}>
+                  <div className="rt-card-img">
+                    <img src={CARD_IMG[p.slug] ?? p.image} alt={p.title} loading="lazy" draggable={false} />
+                  </div>
+                  <h3>{p.title}</h3>
+                  <span>{cityName(p.citySlug)}</span>
+                </Link>
+              </Reveal>
+            </li>
+          ))}
+        </ul>
       </div>
-      </div>
-      <div className="rt-wrap"><div className="rt-progress"><i ref={bar} style={{ width: "22%", insetInlineStart: 0 }} /></div></div>
     </section>
   );
 }

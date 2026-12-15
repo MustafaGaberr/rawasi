@@ -10,6 +10,13 @@ import { GlobeSection } from "@/components/retal/globe-section";
 import { getArticles, getCities, getProjects } from "@/lib/data/repository";
 import { SERVICES } from "@/lib/data/rawasi";
 
+// Promotional photography per destination city.
+const DEST_IMG: Record<string, string> = {
+  jeddah: "/images/hero.webp",
+  riyadh: "/images/architecture.jpg",
+  "al-qassim": "/images/ph11.jpg",
+};
+
 export const metadata: Metadata = {
   alternates: { canonical: "/ar" },
   description:
@@ -52,6 +59,29 @@ export default async function Home() {
       </section>
       <GlobeSection cities={cities} projects={projects} />
       <RtNews articles={articles.slice(0, 6)} />
+      <section className="rt-dest">
+        <div className="rt-wrap">
+          <p className="rt-eyebrow">وجهاتنا</p>
+          <h2 className="rt-h2">ثلاث مدن، وثلاثة أنواع من التطوير</h2>
+          <ul className="rt-dest-list">
+            {cities.map((c) => {
+              const mine = projects.filter((p) => p.citySlug === c.slug);
+              return (
+                <li key={c.slug}>
+                  <Link href={mine.length === 1 ? `/ar/projects/${mine[0].slug}` : "/ar/projects"}>
+                    <span className="rt-dest-img" style={{ backgroundImage: `url(${DEST_IMG[c.slug]})` }} />
+                    <span className="rt-dest-body">
+                      <strong>{c.name}</strong>
+                      <small>{mine.map((p) => p.title).join(" · ")}</small>
+                      <em>{mine.length} {mine.length === 1 ? "مشروع" : "مشاريع"}</em>
+                    </span>
+                  </Link>
+                </li>
+              );
+            })}
+          </ul>
+        </div>
+      </section>
       <section className="rt-cta" id="contact">
         <div className="rt-wrap">
           <p className="rt-eyebrow">تواصل معنا</p>
