@@ -782,3 +782,33 @@ html{scroll-behavior:smooth}
   .rt-why-list p{font-size:13px;line-height:1.5}
   .rt-why-ic{width:30px;height:30px;border:0;background:rgba(0,121,107,.08)}
 }
+
+/* ---- services: numbered cards instead of a plain link list ---- */
+.rt-svc-head{display:grid;grid-template-columns:1.1fr .9fr;gap:48px;align-items:end}
+.rt-svc-head .rt-h2{margin-top:12px}
+.rt-svc-head .rt-lead{margin-top:0;max-width:520px;padding-bottom:6px}
+.rt-svc-grid{list-style:none;margin:46px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.rt-svc-grid li{display:flex}
+.rt-svc-grid a{display:grid;grid-template-columns:auto 1fr auto;grid-template-areas:"n t a" "n d a";align-content:start;gap:6px 14px;width:100%;height:100%;padding:26px 24px 24px;background:var(--color-bg-surface);
+  border:1px solid rgba(15,44,89,.13);transition:border-color var(--duration) var(--ease),transform var(--duration) var(--ease),box-shadow var(--duration) var(--ease)}
+.rt-svc-n{grid-area:n;font-size:11.5px;font-weight:600;letter-spacing:.12em;color:var(--ac2);padding-top:5px}
+.rt-svc-t{grid-area:t;font-size:17px;font-weight:600;line-height:1.5;color:var(--ac)}
+.rt-svc-d{grid-area:d;font-size:13.5px;line-height:1.9;color:var(--color-text-muted)}
+.rt-svc-a{grid-area:a;display:grid;place-items:center;width:34px;height:34px;border:1px solid rgba(15,44,89,.16);border-radius:50%;color:var(--ac);opacity:.5;
+  transition:opacity var(--duration) var(--ease),background var(--duration) var(--ease),color var(--duration) var(--ease),border-color var(--duration) var(--ease)}
+@media (hover:hover){
+  .rt-svc-grid a:hover{border-color:var(--ac2);transform:translateY(-2px);box-shadow:0 14px 34px rgba(15,44,89,.08)}
+  .rt-svc-grid a:hover .rt-svc-a{opacity:1;background:var(--ac2);border-color:var(--ac2);color:var(--color-bg-surface)}
+}
+.rt-svc-all{margin-top:34px}
+@media (min-width:901px) and (max-width:1180px){.rt-svc-grid{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:900px){
+  .rt-svc-head{grid-template-columns:1fr;gap:14px;align-items:start}
+  .rt-svc-head .rt-lead{max-width:none;padding-bottom:0}
+  .rt-svc-grid{margin-top:30px;grid-template-columns:1fr;gap:10px}
+  .rt-svc-grid a{padding:18px 18px;gap:4px 12px}
+  .rt-svc-t{font-size:15.5px}
+  .rt-svc-d{font-size:13px;line-height:1.85}
+  .rt-svc-a{width:30px;height:30px;opacity:.7}
+  .rt-svc-all{margin-top:26px;width:100%}
+}

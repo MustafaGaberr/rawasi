@@ -19,6 +19,14 @@ export const metadata: Metadata = {
 
 // Home sequence, top to bottom: the company in numbers, the map, why Rawasi, new communities,
 // services, articles, closing contact band.
+/** One short line from the service copy: first clause, trimmed, never a broken word. */
+function excerpt(text: string) {
+  const first = text.split(/[.،]/)[0].trim();
+  if (first.length <= 92) return first;
+  const cut = first.slice(0, 92);
+  return `${cut.slice(0, cut.lastIndexOf(" "))}…`;
+}
+
 export default async function Home() {
   const [cities, projects, articles] = await Promise.all([getCities(), getProjects(), getArticles()]);
   return (
@@ -32,22 +40,28 @@ export default async function Home() {
       </RtNewComm>
       <section className="rt-services">
         <div className="rt-wrap">
-          <p className="rt-eyebrow">خدماتنا</p>
-          <h2 className="rt-h2">عشر خدمات تغطي رحلة الأصل العقاري</h2>
-          <p className="rt-lead">
-            من دراسة الفرصة إلى إدارة المرفق، بفريق يعمل وفق معايير واضحة في كل مرحلة.
-          </p>
-          <ul className="rt-svc-list">
-            {SERVICES.slice(0, 6).map((s) => (
+          <div className="rt-svc-head">
+            <div>
+              <p className="rt-eyebrow">خدماتنا</p>
+              <h2 className="rt-h2">عشر خدمات تغطي رحلة الأصل العقاري</h2>
+            </div>
+            <p className="rt-lead">
+              من دراسة الفرصة إلى إدارة المرفق، بفريق يعمل وفق معايير واضحة في كل مرحلة.
+            </p>
+          </div>
+          <ul className="rt-svc-grid">
+            {SERVICES.slice(0, 6).map((s, i) => (
               <li key={s.slug}>
                 <Link href={`/ar/services#${s.slug}`}>
-                  {s.title}
-                  <ArrowUpLeft size={18} aria-hidden="true" />
+                  <span className="rt-svc-n">{String(i + 1).padStart(2, "0")}</span>
+                  <strong className="rt-svc-t">{s.title}</strong>
+                  <span className="rt-svc-d">{excerpt(s.body[0])}</span>
+                  <span className="rt-svc-a"><ArrowUpLeft size={16} aria-hidden="true" /></span>
                 </Link>
               </li>
             ))}
           </ul>
-          <Link className="rt-cta-btn rt-cta-btn--dark" href="/ar/services">
+          <Link className="rt-cta-btn rt-cta-btn--dark rt-svc-all" href="/ar/services">
             كل الخدمات
           </Link>
         </div>
