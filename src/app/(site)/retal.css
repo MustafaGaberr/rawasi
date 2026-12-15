@@ -245,7 +245,7 @@ html{scroll-behavior:smooth}
 .aj-canvas:active{cursor:grabbing}
 .aj-canvas svg{width:100%;height:100%;display:block}
 .aj-plot{stroke:var(--color-border);stroke-width:.9;transition:fill var(--duration) var(--ease),opacity var(--duration) var(--ease);cursor:pointer}
-.aj-available{fill:var(--color-accent)}.aj-reserved{fill:var(--amber-400)}.aj-sold{fill:var(--navy-200)}.aj-unknown{fill:#d8dde4}
+.aj-available{fill:var(--color-accent)}.aj-reserved{fill:var(--amber-400)}.aj-sold{fill:var(--navy-200)}.aj-unknown{fill:#d8dde4}.aj-plain{fill:var(--navy-200)}
 @media (hover:hover){.aj-plot:hover{stroke:var(--ac);stroke-width:2;filter:brightness(1.08)}}
 .aj-plot.is-dim{opacity:.12;pointer-events:none}
 .aj-plot.is-sel{stroke:var(--ac);stroke-width:3}
