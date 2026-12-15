@@ -118,3 +118,9 @@ Rules:
 - [ ] Every new text pair measured at 4.5:1 (3:1 for large text and control edges).
 - [ ] Focus visible on every interactive element, with a ring that clears 3:1.
 - [ ] Hover gated behind `@media (hover:hover)`, no lift on hover, durations from the table above, reduced motion respected.
+
+## 8. Where the rules come from
+
+The tiers, token names, contrast method and motion rules follow the guidance summarised in
+[`references.md`](references.md), pinned to a specific commit of an external repository.
+This file stays the authority for Rawasi.

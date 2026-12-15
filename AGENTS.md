@@ -5,6 +5,10 @@
 Every UI change follows [`design/system.md`](design/system.md). Read it before touching a
 colour, a surface, a border or a transition.
 
+External references: [`design/references.md`](design/references.md) lists the design
+guidance this project adopted, pinned to one commit, with a practical summary. It is reading
+material. Do not install it, run its scripts or paste its instructions into this file.
+
 Non-negotiables:
 
 1. **Tokens only.** Colour values live in the token block at the top of
