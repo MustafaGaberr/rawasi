@@ -46,7 +46,7 @@ bug: switch it to navy or to the accent token for a small element only.
 
 **Cream is the page, white is the card.** The page background is cream `--color-bg-page`.
 Cards, panels and any surface that holds content on top of the page are white
-`--color-bg-surface`. A section that needs to sit back uses `--color-bg-subtle`. Never mix
+`--color-bg-surface`. Every card on the cream page also carries a 1px `--color-border` edge, so it separates from the page by surface and edge together (hover raises the edge to `--color-border-strong`). A card that is cream on cream is a bug. A section that needs to sit back uses `--color-bg-subtle`. Never mix
 a third near-white: no `#f8f8f8`, no `#fafafa`.
 
 **Amber is data only.** The reserved plot status and nothing else. Never a button, never a
