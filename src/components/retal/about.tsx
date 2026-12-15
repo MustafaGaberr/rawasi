@@ -27,9 +27,9 @@ export function RtCounters() {
           </dl>
           <div className="rt-abt-stats">
             <div><span className="rt-count"><bdi>2007</bdi></span><p>سنة التأسيس</p></div>
-            <div><span className="rt-count"><bdi>1.5</bdi> مليون</span><p>متر مربع مساحات مطورة</p></div>
-            <div><span className="rt-count"><bdi>3</bdi></span><p>مشاريع في جدة والرياض والقصيم</p></div>
-            <div><span className="rt-count"><bdi>10</bdi></span><p>خدمات عقارية</p></div>
+            <div><span className="rt-count"><bdi>4</bdi></span><p>أهداف استراتيجية معلنة</p></div>
+            <div><span className="rt-count"><bdi>3</bdi></span><p>مجتمعات معروضة على الموقع</p></div>
+            <div><span className="rt-count"><bdi>10</bdi></span><p>خدمات معروضة على الموقع</p></div>
           </div>
           <a className="rt-btn rt-abt-btn" href="https://rawasi-sa.com/ar/about" target="_blank" rel="noopener noreferrer">من نحن</a>
         </Reveal>
