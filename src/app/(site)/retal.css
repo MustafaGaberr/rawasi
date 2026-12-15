@@ -758,3 +758,27 @@ html{scroll-behavior:smooth}
   .cm-hint{top:108px;bottom:auto;inset-inline-start:16px;font-size:11.5px;padding:6px 10px;max-width:calc(100% - 32px)}
   .cm .maplibregl-ctrl-top-left{margin-top:58px}
 }
+
+/* ---- لماذا رواسي: editorial typographic layout ---- */
+.rt-why{padding:96px 0 88px}
+.rt-why-in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.6fr);gap:64px;align-items:center}
+.rt-why-head{min-width:0}
+.rt-why-h{margin:14px 0 0;font-weight:600;font-size:clamp(24px,2.85vw,40px);line-height:1.36;letter-spacing:-.01em;color:var(--ac)}
+.rt-why-h em{font-style:normal;color:var(--ac2)}
+.rt-why-lead{margin:24px 0 0;font-size:17px;line-height:1.85;color:var(--color-text-muted);border-inline-start:2px solid var(--ac2);padding-inline-start:16px;max-width:46ch}
+.rt-why-list{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:1fr;gap:0;border-top:1px solid var(--color-border)}
+.rt-why-list li{padding:0}
+.rt-why-list li>div{display:flex;align-items:center;gap:14px;padding:17px 2px;border-bottom:1px solid var(--color-border)}
+.rt-why-list p{margin:0;font-size:14.5px;color:var(--color-text-secondary);line-height:1.6;text-align:start}
+.rt-why-ic{width:36px;height:36px;border-radius:50%;background:transparent;color:var(--ac2);display:grid;place-items:center;flex:none;border:1px solid var(--color-border);transition:background var(--duration) var(--ease),color var(--duration) var(--ease),border-color var(--duration) var(--ease)}
+@media (hover:hover){.rt-why-list li:hover .rt-why-ic{background:var(--ac);border-color:var(--ac);color:var(--color-bg-surface)}}
+@media(max-width:900px){
+  .rt-why{padding:60px 0 52px}
+  .rt-why-in{grid-template-columns:1fr;gap:30px}
+  .rt-why-h{font-size:clamp(21px,6vw,26px);line-height:1.52;margin-top:10px}
+  .rt-why-lead{margin-top:16px;font-size:14.5px;line-height:1.8;padding-inline-start:13px;max-width:none}
+  .rt-why-list{grid-template-columns:1fr 1fr;border-top:0;gap:0 18px}
+  .rt-why-list li>div{padding:11px 0;border-bottom:0;align-items:center;gap:10px}
+  .rt-why-list p{font-size:13px;line-height:1.5}
+  .rt-why-ic{width:30px;height:30px;border:0;background:rgba(0,121,107,.08)}
+}
