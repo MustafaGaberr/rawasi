@@ -94,21 +94,20 @@ A status is always paired with a label in the legend, never carried by hue alone
 
 ## 6. Motion
 
-One duration set and one curve, declared once:
+Motion explains a change. It is never decoration, and it never repeats on its own.
 
-| Token | Value | Use |
-| --- | --- | --- |
-| `--duration` | `180ms` | hover, colour, small state changes |
-| `--ease` | `cubic-bezier(.2,.7,.2,1)` | every transition |
+| Tier | Duration | Curve | Use |
+| --- | --- | --- | --- |
+| Small state | `--duration` (180ms) | `--ease` | hover and focus colour, border, background, icon swap, small reveal |
+| Large surface | 280-600ms | `--ease` | mobile menu, dropdown panels, scroll reveals, hero slides |
+| Image hover | 500ms | `--ease` | scale 1.03-1.06 on a photo inside an overflow-hidden frame |
 
 Rules:
-- Transition named properties only (`background-color`, `color`, `transform`, `opacity`).
-  Never `all`.
-- Hover styling sits behind `@media (hover:hover)`.
-- Nothing loops, autoplays or moves without the user acting, except the hero slideshow,
-  which has visible controls.
-- Every transition sits under `@media (prefers-reduced-motion: reduce)` with the movement
-  removed and a plain opacity change kept.
+- Transition named properties only (`background`, `color`, `border-color`, `transform`, `opacity`). Never `all`.
+- No hover lift. Buttons and cards answer a hover with colour or border change, not with `translateY`. Scale is allowed only on a photo inside its frame.
+- Hover styling sits inside `@media (hover:hover)`, so a tap on a touch screen does not leave a stuck hover state.
+- No decorative loops. The project hero image does not zoom on load. The only repeating motion left is the globe pin pulse (stops under reduced motion) and the hero slideshow, which has visible controls and a pause on hover.
+- Reduced motion: `globals.css` turns every CSS transition and animation off, sets `scroll-behavior:auto` (restated at the end of `retal.css`, because that file also sets `smooth`), and the JS (slideshow, rails, counters, globe, reveals) reads `matchMedia("(prefers-reduced-motion: reduce)")` and skips autoplay and tweens.
 
 ## 7. Checklist before a UI change ships
 
@@ -118,4 +117,4 @@ Rules:
 - [ ] Page cream, cards white, no third near-white.
 - [ ] Every new text pair measured at 4.5:1 (3:1 for large text and control edges).
 - [ ] Focus visible on every interactive element, with a ring that clears 3:1.
-- [ ] Hover gated behind `@media (hover:hover)`; motion respects reduced motion.
+- [ ] Hover gated behind `@media (hover:hover)`, no lift on hover, durations from the table above, reduced motion respected.

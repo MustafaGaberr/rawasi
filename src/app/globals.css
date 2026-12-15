@@ -27,6 +27,7 @@
   --color-bg-inverse:     var(--navy-700);
   --color-bg-inverse-soft:var(--navy-800);
   --color-bg-scrim:       rgba(6,30,66,.55);
+  --color-bg-scrim-strong:rgba(6,30,66,.88);
 
   --color-text-primary:   var(--navy-700);
   --color-text-body:      var(--neutral-800);
@@ -216,9 +217,9 @@ main:focus {
   border: 1px solid transparent;
   border-radius: 3px;
 }
-.button:hover {
+@media (hover:hover){.button:hover {
   background: var(--color-action-bg-hover);
-}
+}}
 .button:active {
   transform: translateY(1px);
 }
@@ -227,11 +228,11 @@ main:focus {
   border-color: var(--border);
   color: var(--navy);
 }
-.button.secondary:hover {
+@media (hover:hover){.button.secondary:hover {
   background: var(--navy);
   color: white;
   border-color: var(--navy);
-}
+}}
 .button.on-dark {
   background: var(--color-accent);
   color: white;
@@ -240,10 +241,10 @@ main:focus {
   background: white;
   color: var(--navy);
 }
-.light-button:hover {
+@media (hover:hover){.light-button:hover {
   background: var(--surface);
   color: var(--navy);
-}
+}}
 .text-link {
   display: inline-flex;
   align-items: center;
@@ -252,12 +253,12 @@ main:focus {
   font-weight: 600;
   color: var(--navy);
 }
-.text-link:hover {
+@media (hover:hover){.text-link:hover {
   color: var(--teal-dark);
-}
-.text-link:hover svg {
+}}
+@media (hover:hover){.text-link:hover svg {
   transform: translate(-3px, -3px);
-}
+}}
 .text-link svg {
   transition: transform var(--duration) var(--ease);
 }
@@ -345,9 +346,9 @@ main:focus {
   left: 0;
   right: 0;
 }
-.desktop-nav a:hover {
+@media (hover:hover){.desktop-nav a:hover {
   color: var(--teal-dark);
-}
+}}
 .header-actions {
   display: flex;
   align-items: center;
@@ -371,10 +372,10 @@ main:focus {
   font-size: 14px;
   border-radius: 2px;
 }
-.header-contact:hover {
+@media (hover:hover){.header-contact:hover {
   background: var(--navy);
   color: white;
-}
+}}
 .menu-toggle {
   display: none;
 }
@@ -457,9 +458,9 @@ main:focus {
   min-width: 200px;
   justify-content: space-between;
 }
-.hero-copy .button:hover {
+@media (hover:hover){.hero-copy .button:hover {
   background: var(--surface);
-}
+}}
 .hero-caption {
   align-self: flex-end;
   display: flex;
@@ -573,9 +574,9 @@ main:focus {
   object-fit: cover;
   transition: transform 500ms var(--ease);
 }
-.project-image:hover img {
+@media (hover:hover){.project-image:hover img {
   transform: scale(1.035);
-}
+}}
 .project-card.large .project-image {
   aspect-ratio: 1.32;
 }
@@ -630,9 +631,9 @@ main:focus {
   font-size: 27px;
   margin-top: 7px;
 }
-.project-card h3 a:hover {
+@media (hover:hover){.project-card h3 a:hover {
   color: var(--teal-dark);
-}
+}}
 .project-card > p {
   margin-top: 9px;
   max-width: 570px;
@@ -697,9 +698,9 @@ main:focus {
   color: var(--muted);
   margin-top: 5px;
 }
-.sector-row:hover {
+@media (hover:hover){.sector-row:hover {
   color: var(--teal-dark);
-}
+}}
 .values-section {
   background: var(--navy);
   padding-block: 90px;
@@ -802,9 +803,9 @@ main:focus {
   object-fit: cover;
   transition: transform 500ms var(--ease);
 }
-.media-image:hover img {
+@media (hover:hover){.media-image:hover img {
   transform: scale(1.03);
-}
+}}
 .media-meta {
   display: flex;
   gap: 14px;
@@ -821,9 +822,9 @@ main:focus {
   margin-top: 10px;
   max-width: 390px;
 }
-.media-card h3 a:hover {
+@media (hover:hover){.media-card h3 a:hover {
   color: var(--teal-dark);
-}
+}}
 .media-card p {
   font-size: 14px;
   color: var(--muted);
@@ -946,9 +947,9 @@ main:focus {
   gap: 9px;
   font-size: 13px;
 }
-.footer-main a:hover {
+@media (hover:hover){.footer-main a:hover {
   color: var(--teal-dark);
-}
+}}
 .footer-note p {
   font-size: 13px;
   color: var(--muted);
@@ -982,9 +983,9 @@ main:focus {
   display: inline-flex;
   align-items: center;
 }
-.breadcrumb a:hover {
+@media (hover:hover){.breadcrumb a:hover {
   color: var(--teal-dark);
-}
+}}
 .page-intro {
   padding-block: 46px 60px;
 }
@@ -1128,10 +1129,10 @@ input {
   white-space: nowrap;
   padding: 8px;
 }
-.reset-button:hover {
+@media (hover:hover){.reset-button:hover {
   color: var(--navy);
   background: var(--surface);
-}
+}}
 .results-line {
   display: flex;
   justify-content: space-between;
@@ -1189,10 +1190,10 @@ input {
 .project-hero .breadcrumb {
   color: var(--color-text-inverse);
 }
-.project-hero .breadcrumb a:hover {
+@media (hover:hover){.project-hero .breadcrumb a:hover {
   color: white;
   text-decoration: underline;
-}
+}}
 .project-location {
   display: flex;
   align-items: center;
@@ -1247,9 +1248,9 @@ input {
   display: flex;
   align-items: center;
 }
-.project-subnav a:hover {
+@media (hover:hover){.project-subnav a:hover {
   color: var(--teal-dark);
-}
+}}
 .project-overview {
   display: grid;
   grid-template-columns: 1.3fr 1fr;
@@ -1438,9 +1439,9 @@ input {
     opacity 150ms,
     stroke 150ms;
 }
-.plot[role="button"]:hover:not(.filtered) rect {
+@media (hover:hover){.plot[role="button"]:hover:not(.filtered) rect {
   fill: var(--color-accent-subtle);
-}
+}}
 .plot.filtered {
   opacity: 0.16;
   pointer-events: none;
@@ -1641,9 +1642,9 @@ input {
   background: var(--navy);
   color: white;
 }
-.media-tabs button:hover {
+@media (hover:hover){.media-tabs button:hover {
   border-color: var(--navy);
-}
+}}
 .media-browser > .source-note {
   margin-top: 25px;
 }
@@ -2974,10 +2975,10 @@ input {
   color: var(--navy);
   transition: border-color var(--duration) var(--ease), color var(--duration) var(--ease);
 }
-.services-strip a:hover {
+@media (hover:hover){.services-strip a:hover {
   border-color: var(--teal-dark);
   color: var(--teal-dark);
-}
+}}
 .partners-grid {
   display: flex;
   flex-wrap: wrap;

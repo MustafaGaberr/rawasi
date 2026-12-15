@@ -54,7 +54,7 @@ export default async function ProjectDetail({
   ]);
   return (
     <>
-      <section className="project-hero">
+      <section className="project-hero" data-rt-over="image">
         <Image
           src={p.image}
           alt={`مشروع ${p.title} - ${p.type}`}
