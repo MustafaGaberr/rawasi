@@ -936,6 +936,10 @@ main:focus {
   font-size: 18px;
   color: var(--muted);
 }
+/* a block that starts right under the page intro sits close to it, not a full section apart */
+.page-intro + .section-space {
+  padding-top: 34px;
+}
 .about-cover .image-frame {
   aspect-ratio: 2.6;
 }
