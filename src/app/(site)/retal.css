@@ -231,6 +231,9 @@ html{scroll-behavior:smooth}
 .aj-search input{background:none;border:0;outline:0;color:var(--ac);font:inherit;font-size:14px;flex:1;min-width:0}
 .aj-search input::placeholder{color:var(--color-text-muted)}
 .aj-search button{background:none;border:0;color:var(--color-bg-subtle);display:grid}
+.aj-demo{display:flex;gap:9px;align-items:flex-start;margin:14px 0 0;padding:11px 14px;border:1px solid var(--amber-100);background:var(--amber-50);color:var(--amber-800);font-size:13px;line-height:1.7;border-radius:10px}
+.aj-demo svg{flex:none;margin-top:3px;color:var(--amber-600)}
+.aj-demo--panel{margin:10px 0 0;padding:8px 10px;font-size:12px}
 .aj-chips{display:flex;gap:8px;flex-wrap:wrap}
 .aj-chip{display:inline-flex;align-items:center;gap:7px;height:38px;padding:0 14px;background:var(--color-bg-surface);border:1px solid var(--color-bg-subtle);color:var(--color-bg-inverse);font-size:13px;transition:background var(--duration) var(--ease),border-color var(--duration) var(--ease),color var(--duration) var(--ease)}
 .aj-chip b{font-weight:500;opacity:.6;font-size:12px}

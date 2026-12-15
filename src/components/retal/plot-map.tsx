@@ -1,6 +1,6 @@
 "use client";
 import { memo, useCallback, useEffect, useMemo, useRef, useState } from "react";
-import { Search, Plus, Minus, Maximize2, MessageCircle, Link2, X } from "lucide-react";
+import { Search, Plus, Minus, Maximize2, Link2, X, Info } from "lucide-react";
 import type { PlotRecord, PlotStatus, ViewBox } from "@/lib/data/types";
 import Link from "next/link";
 import { Reveal } from "./reveal";
@@ -21,7 +21,8 @@ const PlotShape = memo(function PlotShape({ p, dim, selected }: { p: Plot; dim: 
   return <polygon data-plot={p.n} points={p.pts} className={`aj-plot ${SHOW_STATUS ? "aj-" + p.status : "aj-plain"}${dim ? " is-dim" : ""}${selected ? " is-sel" : ""}`} />;
 });
 
-export function PlotMap({ plots, viewBox, whatsapp, projectName }: { plots: PlotRecord[]; viewBox: ViewBox; whatsapp: string; projectName: string }) {
+// whatsapp stays in the props for later; the temporary placeholder number is not linked anywhere.
+export function PlotMap({ plots, viewBox, projectName }: { plots: PlotRecord[]; viewBox: ViewBox; whatsapp?: string; projectName: string }) {
   const ALL = plots;
   const BY_N = useMemo(() => new Map(ALL.map((p) => [p.n, p])), [ALL]);
   const FULL = useMemo(() => ({ x: 0, y: 0, w: viewBox.w, h: viewBox.h }), [viewBox]);
@@ -151,15 +152,16 @@ export function PlotMap({ plots, viewBox, whatsapp, projectName }: { plots: Plot
 
   const cur = sel ? BY_N.get(sel) : null;
   const hp = hover ? BY_N.get(hover.n) : null;
-  const wa = cur ? `https://wa.me/${whatsapp}?text=${encodeURIComponent(`مرحبا، أرغب بالاستفسار عن القطعة رقم ${cur.n} في ${projectName}`)}` : "#";
   const share = () => { navigator.clipboard?.writeText(window.location.href); };
 
   return (
     <section className="aj" id="plot-map">
       <div className="rt-wrap">
         <Reveal><p className="rt-eyebrow">المخطط التفاعلي</p></Reveal>
-        <Reveal delay={80}><h2 className="rt-h2">اختر قطعتك من <em>المخطط مباشرة</em></h2></Reveal>
+        <Reveal delay={80}><h2 className="rt-h2">استعرض مخطط <em>{projectName}</em> تفاعليًا</h2></Reveal>
         <Reveal delay={140}><p className="rt-lead">{ALL.length} قطعة على المخطط التوضيحي. ابحث برقم القطعة، صفِّ بحسب نوع الاستخدام، وانقر على أي قطعة لتظهر بياناتها.</p></Reveal>
+
+        <Reveal delay={180}><p className="aj-demo"><Info size={15} /><span>عرض تجريبي: المخطط والمساحات وأرقام البلوكات بيانات توضيحية غير معتمدة من رواسي، ولا تمثل توفّر قطع للبيع.</span></p></Reveal>
 
         <div className="aj-bar">
           <label className="aj-search"><Search size={16} />
@@ -216,7 +218,7 @@ export function PlotMap({ plots, viewBox, whatsapp, projectName }: { plots: Plot
                   <div><dt>المساحة</dt><dd>{cur.area} م²</dd></div>
                   
                 </dl>
-                <a className="aj-wa" href={wa} target="_blank" rel="noopener"><MessageCircle size={16} />استفسر عن القطعة عبر واتساب</a>
+                <p className="aj-demo aj-demo--panel"><Info size={14} /><span>المساحة ورقم البلوك بيانات توضيحية غير معتمدة من رواسي.</span></p>
                 <button className="aj-share" onClick={share}><Link2 size={15} />انسخ رابط القطعة</button>
               </>
             ) : (
@@ -224,7 +226,7 @@ export function PlotMap({ plots, viewBox, whatsapp, projectName }: { plots: Plot
                 <p className="aj-panel-k">كيف أستخدم المخطط؟</p>
                 <ul className="aj-help"><li>انقر على قطعة لعرض بياناتها</li><li>اسحب المخطط للتنقل، وزر + للتكبير</li><li>ابحث برقم القطعة للوصول إليها فوراً</li></ul>
                 <div className="aj-cta">
-                  <p className="aj-panel-k">محتاج مساعدة في اختيار قطعة؟</p>
+                  <p className="aj-panel-k">محتاج تعرف أكتر عن المشروع؟</p>
                   <Link className="aj-cta-btn" href="/ar/contact">تواصل مع فريق المبيعات</Link>
                 </div>
                 {SHOW_STATUS && <div className="aj-legend">
