@@ -52,7 +52,7 @@ export function RtNews({ articles }: { articles: Article[] }) {
       >
         {[0, 1, 2].flatMap((c) => articles.map((a) => (
           <article key={`${c}-${a.slug}`} aria-hidden={c !== 1} className="rt-news-card">
-            <a href="#" draggable={false}>
+            <a href={`/ar/media/${a.slug}`} draggable={false}>
               <div className="rt-news-img"><img src={warm ? a.image : undefined} alt="" loading="lazy" draggable={false} /></div>
               <div className="rt-news-txt"><p className="rt-news-meta">{a.category} · {fmt(a.date)}</p><h3>{a.title}</h3></div>
             </a>
@@ -60,7 +60,7 @@ export function RtNews({ articles }: { articles: Article[] }) {
         )))}
       </div>
       <div className="rt-wrap"><div className="rt-progress"><i style={{ width: "28%", insetInlineStart: `${p * 72}%` }} /></div>
-        <div className="rt-center"><a className="rt-btn" href="#">تصفح المدونة</a></div></div>
+        <div className="rt-center"><a className="rt-btn" href="/ar/media">تصفح المدونة</a></div></div>
     </section>
   );
 }
