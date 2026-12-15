@@ -565,17 +565,18 @@ html{scroll-behavior:smooth}
 @media (hover:hover){.rt-cta-btn:hover{background:var(--ac2);border-color:var(--ac2)}}
 .rt-cta-btn--dark{margin-top:40px}
 
-/* closing contact band: its own light section, not a dark block stuck on the footer */
-.rt-cta{padding:92px 0 96px;background:var(--cream);color:var(--ac);border-top:1px solid rgba(15,44,89,.1)}
-.rt-cta-in{display:grid;grid-template-columns:1.45fr .95fr;gap:56px;align-items:center}
-.rt-cta .rt-eyebrow{color:var(--ac2)}
-.rt-cta .rt-h2{color:var(--ac);margin:12px 0 0;max-width:620px}
-.rt-cta .rt-lead{color:var(--color-text-muted);margin:18px 0 0;max-width:560px}
-.rt-cta-side{display:grid;gap:12px;justify-items:start;padding-inline-start:48px;border-inline-start:1px solid rgba(15,44,89,.14)}
-.rt-cta-k{font-size:12.5px;color:var(--color-text-muted)}
-.rt-cta-phone{display:inline-flex;align-items:center;gap:10px;font-size:30px;font-weight:500;color:var(--ac);transition:color var(--duration) var(--ease)}
+/* closing contact band: one deliberate panel, so it reads as a step before the footer, not a gap above it */
+.rt-cta{padding:76px 0 80px;background:var(--cream);color:var(--ac)}
+.rt-cta-card{background:var(--color-bg-surface);border:1px solid rgba(15,44,89,.12);border-radius:20px;padding:44px 48px;box-shadow:0 18px 46px rgba(15,44,89,.055)}
+.rt-cta-in{display:grid;grid-template-columns:1.35fr .85fr;gap:48px;align-items:center}
+.rt-cta .rt-eyebrow{color:var(--ac2);margin:0}
+.rt-cta .rt-h2,.rt-cta .rt-h2--big{color:var(--ac);margin:14px 0 0;max-width:560px;font-size:clamp(25px,2.5vw,36px);line-height:1.5}
+.rt-cta .rt-lead{color:var(--color-text-muted);margin:16px 0 0;max-width:520px;font-size:14.5px;line-height:1.95}
+.rt-cta-side{display:grid;gap:8px;justify-items:start;padding-inline-start:44px;border-inline-start:1px solid rgba(15,44,89,.12)}
+.rt-cta-k{font-size:12px;color:var(--color-text-muted)}
+.rt-cta-phone{display:inline-flex;align-items:center;font-size:32px;font-weight:500;line-height:1.25;color:var(--ac);transition:color var(--duration) var(--ease)}
 @media (hover:hover){.rt-cta-phone:hover{color:var(--ac2)}}
-.rt-cta-side .rt-cta-btn{margin-top:8px;background:var(--ac);color:var(--color-bg-surface);border-color:var(--ac)}
+.rt-cta-side .rt-cta-btn{margin-top:16px;width:100%;background:var(--ac);color:var(--color-bg-surface);border-color:var(--ac)}
 @media (hover:hover){.rt-cta-side .rt-cta-btn:hover{background:var(--ac2);border-color:var(--ac2)}}
 
 /* contact modal */
@@ -599,11 +600,14 @@ html{scroll-behavior:smooth}
 @media (max-width:900px){
   .rt-svc-list{grid-template-columns:1fr 1fr;gap:0 28px}
   .rt-services{padding:72px 0 80px}
-  .rt-cta{padding:72px 0 76px}
-  .rt-cta-in{grid-template-columns:1fr;gap:30px}
-  .rt-cta-side{padding-inline-start:0;border-inline-start:0;border-top:1px solid rgba(15,44,89,.14);padding-top:26px;width:100%}
-  .rt-cta-phone{font-size:26px}
-  .rt-cta-side .rt-cta-btn{width:100%}
+  .rt-cta{padding:52px 0 56px}
+  .rt-cta-card{padding:28px 22px;border-radius:16px;box-shadow:0 12px 30px rgba(15,44,89,.05)}
+  .rt-cta-in{grid-template-columns:1fr;gap:22px}
+  .rt-cta .rt-h2,.rt-cta .rt-h2--big{font-size:24px;line-height:1.6;margin-top:10px}
+  .rt-cta .rt-lead{font-size:14px;line-height:1.9;margin-top:12px}
+  .rt-cta-side{padding-inline-start:0;border-inline-start:0;border-top:1px solid rgba(15,44,89,.1);padding-top:20px;width:100%}
+  .rt-cta-phone{font-size:27px}
+  .rt-cta-side .rt-cta-btn{margin-top:14px}
 }
 @media (max-width:560px){
   .rt-svc-list{grid-template-columns:1fr}

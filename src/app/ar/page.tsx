@@ -68,7 +68,9 @@ export default async function Home() {
       </section>
       <RtNews articles={articles.slice(0, 6)} />
       <section className="rt-cta" id="contact">
-        <div className="rt-wrap rt-cta-in">
+        <div className="rt-wrap">
+          <div className="rt-cta-card">
+            <div className="rt-cta-in">
           <div className="rt-cta-main">
             <p className="rt-eyebrow">تواصل معنا</p>
             <h2 className="rt-h2 rt-h2--big">كل وجهة مميزة، تبدأ بحوار.</h2>
@@ -80,6 +82,8 @@ export default async function Home() {
             <span className="rt-cta-k">اتصل بنا مباشرة</span>
             <a className="rt-cta-phone" href={SITE.phoneHref} dir="ltr"><bdi>{SITE.phone}</bdi></a>
             <ContactModalButton className="rt-cta-btn">تواصل معنا</ContactModalButton>
+          </div>
+            </div>
           </div>
         </div>
       </section>
