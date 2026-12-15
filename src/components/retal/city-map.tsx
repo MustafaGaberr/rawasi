@@ -89,9 +89,15 @@ export function CityMap({ city, projects, onReady }: { city: City; projects: Pro
           popup.setDOMContent(pop);
           new ml.Marker({ element: el, anchor: "bottom" }).setLngLat([lng, lat]).setPopup(popup).addTo(map);
         });
-        // cinematic arrival: from regional view down to the city, tilted so buildings show in 3D
-        map.flyTo({ center: [city.lon, city.lat], zoom: 11.6, pitch: 45, bearing: -12, duration: 2600, essential: true });
-        void bounds;
+        // Arrival framing. Desktop keeps the cinematic 3D tilt on the city centre.
+        // Touch screens get a flat view fitted to the pins, so no pin or its label is cut by the map edge.
+        if (matchMedia("(pointer: coarse)").matches) {
+          // The projects sheet covers the lower half of the map on phones, so keep the pins in the strip above it.
+          const h = box.current?.clientHeight ?? 0;
+          map.fitBounds(bounds, { padding: { top: 104, bottom: Math.round(h * 0.5), left: 56, right: 56 }, maxZoom: 12.6, pitch: 0, bearing: 0, duration: 2200, essential: true });
+        } else {
+          map.flyTo({ center: [city.lon, city.lat], zoom: 11.6, pitch: 45, bearing: -12, duration: 2600, essential: true });
+        }
         onReady?.();
       });
     })();
