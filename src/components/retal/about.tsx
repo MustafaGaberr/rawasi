@@ -35,13 +35,18 @@ export function RtAbout() {
 export function RtCounters() {
   return (
       <section className="rt-counters rt-wrap">
-        <div className="rt-counters-grid">
-          <div><Count to={3} suffix="" /><p>مشاريع مطورة</p></div>
-          <div><span className="rt-count"><bdi>1.5</bdi> مليون</span><p>متر مربع مساحات مطورة</p></div>
-          <div><Count to={3} suffix="" /><p>مدن: جدة والرياض والقصيم</p></div>
-          <div><Count to={2007} suffix="" /><p>سنة التأسيس</p></div>
+        <Reveal><p className="rt-eyebrow">عن رواسي</p></Reveal>
+        <Reveal delay={80}><h2 className="rt-h2">شركة سعودية في <em>التطوير والاستثمار العقاري</em></h2></Reveal>
+        <Reveal delay={140}><p className="rt-lead">من الرياض ومنذ 2007 نعمل في تطوير وتسويق وإدارة الأصول العقارية، بمشاريع سكنية وصناعية ومتعددة الاستخدامات في جدة والرياض والقصيم.</p></Reveal>
+        <div className="rt-counters-in">
+          <div className="rt-counters-grid">
+            <div><span className="rt-count"><bdi>1.5</bdi> مليون</span><p>متر مربع مساحات مطورة</p></div>
+            <div><Count to={3} suffix="" /><p>مشاريع في جدة والرياض والقصيم</p></div>
+            <div><Count to={10} suffix="" /><p>خدمات عقارية</p></div>
+            <div><Count to={2007} suffix="" /><p>سنة التأسيس</p></div>
+          </div>
+          <Reveal className="rt-counters-img"><img src="/images/ph1.jpg" alt="فيلا سكنية من مشاريع رواسي" loading="lazy" /></Reveal>
         </div>
-        <Reveal className="rt-counters-img"><img src="/images/ph1.jpg" alt="فيلا سكنية من مشاريع رواسي" loading="lazy" /></Reveal>
       </section>
   );
 }

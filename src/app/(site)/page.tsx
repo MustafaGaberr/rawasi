@@ -15,8 +15,9 @@ export default async function Home() {
       <RtAbout />
       <RtCounters />
       <GlobeSection cities={cities} projects={projects} />
-      <RtNewComm />
-      <RtProjects projects={projects} cities={cities} />
+      <RtNewComm>
+        <RtProjects projects={projects} cities={cities} />
+      </RtNewComm>
       <RtWhy />
       <RtNews articles={articles} />
     </>
