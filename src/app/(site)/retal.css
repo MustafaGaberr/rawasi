@@ -670,3 +670,7 @@ html{scroll-behavior:smooth}
 .rt .light-button,.rt .light-button:hover{color:var(--color-text-primary)}
 
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+/* a navy button disappears on a dark photo: the project hero uses the accent fill (design/system.md §2, accent on dark) */
+.rt .project-hero .button{background:var(--color-accent)}
+@media (hover:hover){.rt .project-hero .button:hover{background:var(--color-accent-hover)}}
