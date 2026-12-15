@@ -1,6 +1,6 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
-import { Layers } from "lucide-react";
+import { Layers, Move, Lock } from "lucide-react";
 import "maplibre-gl/dist/maplibre-gl.css";
 import { projectHref, type City, type Project } from "@/lib/projects";
 
@@ -24,6 +24,7 @@ export function CityMap({ city, projects, onReady }: { city: City; projects: Pro
   const mapRef = useRef<import("maplibre-gl").Map | null>(null);
   const [sat, setSat] = useState(false);
   const satRef = useRef(false);
+  const [pan, setPan] = useState(false);
   const apply = useRef<() => void>(() => {});
 
   useEffect(() => {
@@ -37,8 +38,12 @@ export function CityMap({ city, projects, onReady }: { city: City; projects: Pro
         attributionControl: false, maxZoom: 18, minZoom: 6, dragRotate: true,
       });
       mapRef.current = map;
+      // Touch: the page scroll owns one finger. The map only moves after the user deliberately turns on panning.
+      if (matchMedia("(pointer: coarse)").matches) {
+        map.dragPan.disable(); map.touchZoomRotate.disable(); map.touchPitch.disable(); map.scrollZoom.disable();
+      }
       map.addControl(new ml.AttributionControl({ compact: true, customAttribution: 'Satellite: <a href="https://cloudless.eox.at" target="_blank" rel="noopener">EOxCloudless</a> by EOX IT Services GmbH (Contains modified Copernicus Sentinel data 2016 &amp; 2017), CC BY 4.0' }), "bottom-left");
-      map.addControl(new ml.NavigationControl({ showCompass: true }), "bottom-right");
+      map.addControl(new ml.NavigationControl({ showCompass: true }), matchMedia("(max-width:900px)").matches ? "top-left" : "bottom-right");
 
       const orig = new Map<string, unknown>();
       apply.current = () => {
@@ -96,10 +101,20 @@ export function CityMap({ city, projects, onReady }: { city: City; projects: Pro
 
   useEffect(() => { satRef.current = sat; apply.current(); }, [sat]);
 
+  useEffect(() => {
+    const m = mapRef.current; if (!m) return;
+    if (pan) { m.dragPan.enable(); m.touchZoomRotate.enable(); m.touchPitch.enable(); }
+    else { m.dragPan.disable(); m.touchZoomRotate.disable(); m.touchPitch.disable(); }
+  }, [pan]);
+
   return (
     <div className="cm" key={city.slug}>
-      <div className="cm-map" ref={box} />
+      <div className={`cm-map ${pan ? "is-pan" : ""}`} ref={box} />
       <p className="cm-title"><span>{city.name}</span></p>
+      <button className={`cm-pan ${pan ? "is-on" : ""}`} onClick={() => setPan((v) => !v)} aria-pressed={pan}>
+        {pan ? <Lock size={15} /> : <Move size={15} />} {pan ? "قفل التحريك" : "تحريك الخريطة"}
+      </button>
+      {pan && <p className="cm-hint">اسحب بإصبع واحد لتحريك الخريطة · + و − للتكبير</p>}
       <button className={`cm-toggle ${sat ? "is-on" : ""}`} onClick={() => setSat((s) => !s)} aria-pressed={sat}><Layers size={15} /> {sat ? "خريطة" : "قمر صناعي"}</button>
     </div>
   );
