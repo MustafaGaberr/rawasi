@@ -823,3 +823,31 @@ html{scroll-behavior:smooth}
   .rt-news .rt-progress{margin-top:30px;max-width:180px}
   .rt-news .rt-center{margin-top:30px}
 }
+
+/* ---- footer: brand line, three link columns, one clean legal row ---- */
+.rt-foot-top{display:flex;align-items:center;gap:26px;flex-wrap:wrap;padding-bottom:32px}
+.rt-foot-brand{display:block;width:104px;flex:none}
+.rt-footer .rt-foot-logo{width:104px;height:auto}
+.rt-foot-about{margin:0;max-width:520px;font-size:13.5px;line-height:1.9;color:rgba(255,255,255,.72)}
+.rt-footer .rt-social{display:flex;flex-direction:row;gap:10px;margin:0;margin-inline-start:auto}
+.rt-footer .rt-social a{display:grid!important;place-items:center;width:40px;height:40px;margin:0!important;border:1px solid rgba(255,255,255,.3);border-radius:50%;background:none;color:var(--color-text-inverse)!important;transition:background var(--duration) var(--ease),color var(--duration) var(--ease),border-color var(--duration) var(--ease)}
+@media (hover:hover){.rt-footer .rt-social a:hover{background:var(--color-bg-surface);border-color:var(--color-bg-surface);color:var(--ac)!important}}
+.rt-footer .rt-foot-cols{grid-template-columns:repeat(3,1fr);gap:40px;border-top:1px solid rgba(255,255,255,.14);padding-top:34px}
+.rt-footer .rt-foot-cols h4{margin:0 0 14px;font-size:15px;font-weight:600;color:var(--color-text-inverse)}
+.rt-footer .rt-foot-cols a:not(.rt-btn-line){margin:0 0 10px;font-size:14px;line-height:1.7}
+.rt-footer .rt-legal{margin-top:32px;padding-top:22px;display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap}
+@media (max-width:900px){
+  .rt-foot-top{gap:14px;padding-bottom:24px}
+  .rt-foot-brand{width:88px}
+  .rt-footer .rt-foot-logo{width:88px}
+  .rt-foot-about{max-width:none;font-size:13px;line-height:1.85}
+  .rt-footer .rt-social{margin-inline-start:0;width:100%;margin-top:4px}
+  .rt-footer .rt-social a{width:38px;height:38px}
+  .rt-footer .rt-foot-cols{grid-template-columns:1fr 1fr;gap:26px 18px;padding-top:26px}
+  .rt-footer .rt-foot-cols h4{font-size:14.5px;margin-bottom:10px}
+  .rt-footer .rt-foot-cols a:not(.rt-btn-line){font-size:13.5px;margin-bottom:8px}
+  .rt-footer .rt-legal{flex-direction:column;align-items:flex-start;gap:10px;font-size:12.5px}
+}
+@media (max-width:900px){
+  .rt-footer .rt-foot-cols>div:last-child{grid-column:1 / -1;border-top:1px solid rgba(255,255,255,.1);padding-top:18px}
+}
