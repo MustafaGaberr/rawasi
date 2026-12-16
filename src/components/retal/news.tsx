@@ -6,7 +6,13 @@ import type { Article } from "@/lib/articles";
 import { useWarm } from "./use-warm";
 import { railProgress, useInfiniteRail } from "./use-infinite-rail";
 
-const fmt = (d: string) => new Date(d).toLocaleDateString("ar-SA", { year: "numeric", month: "long", day: "numeric" });
+const FMT = new Intl.DateTimeFormat("ar-SA", { year: "numeric", month: "long", day: "numeric" });
+/** Day, month and year as separate runs, so each number can be isolated from the RTL sentence. */
+const dateParts = (d: string) => {
+  const parts = FMT.formatToParts(new Date(d));
+  const get = (t: Intl.DateTimeFormatPartTypes) => parts.find((p) => p.type === t)?.value ?? "";
+  return { day: get("day"), month: get("month"), year: get("year") };
+};
 
 /** Blog carousel: native scroll-snap (smooth, touch-friendly) + drag with mouse + arrows + progress. */
 export function RtNews({ articles }: { articles: Article[] }) {
@@ -54,7 +60,10 @@ export function RtNews({ articles }: { articles: Article[] }) {
           <article key={`${c}-${a.slug}`} aria-hidden={c !== 1} className="rt-news-card">
             <a href={`/ar/media/${a.slug}`} draggable={false}>
               <div className="rt-news-img"><img src={warm ? a.image : undefined} alt="" loading="lazy" draggable={false} /></div>
-              <div className="rt-news-txt"><p className="rt-news-meta">{a.category} · {fmt(a.date)}</p><h3>{a.title}</h3></div>
+              <div className="rt-news-txt"><p className="rt-news-meta">
+                {a.category} · <bdi dir="ltr">{dateParts(a.date).day}</bdi> {dateParts(a.date).month}{" "}
+                <bdi dir="ltr">{dateParts(a.date).year}</bdi>
+              </p><h3>{a.title}</h3></div>
             </a>
           </article>
         )))}
