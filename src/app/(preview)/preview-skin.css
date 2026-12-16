@@ -559,3 +559,180 @@
     border-radius: 24px;
   }
 }
+
+/* ============================================================
+   Radius pass: one soft scale for every boxed element on the page
+   lg 28 (modals, banners) · card 26 (cards, image frames) ·
+   tile 20-22 (inner blocks, service tiles) · sm 14 (thumbnails,
+   fields) · xs 10 (chips) · pill 999 (buttons, badges)
+   ============================================================ */
+.pvskin {
+  --pv-r-lg: 28px;
+  --pv-r-tile: 22px;
+  --pv-r-sm: 14px;
+  --pv-r-xs: 10px;
+}
+
+.pvskin .rt-card {
+  border-radius: var(--pv-r-card);
+  overflow: hidden;
+}
+
+.pvskin .rt-card-img {
+  clip-path: none !important;
+  border-radius: 20px;
+  overflow: hidden;
+  background: var(--pv-subtle);
+}
+
+.pvskin .rt-card:hover .rt-card-img {
+  clip-path: none !important;
+}
+
+.pvskin .rt-card-img img {
+  border-radius: inherit;
+}
+
+.pvskin .rt-news-card,
+.pvskin .rt-news-card a,
+.pvskin .rt-news-img {
+  border-radius: var(--pv-r-card);
+  overflow: hidden;
+}
+
+.pvskin .rt-news-img img {
+  border-radius: inherit;
+}
+
+.pvskin .rt-svc-grid li,
+.pvskin .rt-svc-grid li a {
+  border-radius: var(--pv-r-tile);
+  overflow: hidden;
+}
+
+.pvskin .rt-abt-shot {
+  border-radius: var(--pv-r-card);
+  overflow: hidden;
+}
+
+.pvskin .rt-abt-shot img {
+  border-radius: inherit;
+}
+
+.pvskin .rt-abt-stats {
+  border-radius: var(--pv-r-tile);
+  overflow: hidden;
+}
+
+.pvskin .rt-abt-meta,
+.pvskin .rt-hero-facts {
+  border-radius: var(--pv-r-sm);
+}
+
+.pvskin .rt-hero-facts dt {
+  border-radius: var(--pv-r-xs);
+}
+
+.pvskin .rt-hero-thumbs button {
+  border-radius: var(--pv-r-sm);
+  overflow: hidden;
+}
+
+.pvskin .rt-hero-thumbs button span,
+.pvskin .rt-hero-thumbs button.is-on::after {
+  border-radius: var(--pv-r-sm);
+}
+
+.pvskin .gl-burger,
+.pvskin .gl-go,
+.pvskin .gl-tabs button {
+  border-radius: var(--pv-r-btn);
+}
+
+.pvskin .gl-panel {
+  border-radius: 24px;
+  overflow: hidden;
+}
+
+.pvskin .cm-popup,
+.pvskin .cm-title,
+.pvskin .cm-toggle,
+.pvskin .cm-pan {
+  border-radius: var(--pv-r-sm);
+  overflow: hidden;
+}
+
+.pvskin .rt-dd-panel {
+  border-radius: 20px;
+  overflow: hidden;
+}
+
+.pvskin .rt-dd-group {
+  border-radius: var(--pv-r-xs);
+}
+
+.pvskin .rt-why-list {
+  border-radius: var(--pv-r-tile);
+}
+
+.pvskin .rt-why-list li {
+  border-radius: 18px;
+  overflow: hidden;
+}
+
+.pvskin .rt-modal-card {
+  border-radius: var(--pv-r-lg);
+  overflow: hidden;
+}
+
+.pvskin .rt-modal-form input,
+.pvskin .rt-modal-form textarea,
+.pvskin .rt-modal-form select,
+.pvskin .rt-modal-ok,
+.pvskin .rt-modal-x {
+  border-radius: var(--pv-r-sm);
+}
+
+.pvskin .rt-modal-ok,
+.pvskin .rt-modal-x {
+  border-radius: var(--pv-r-btn);
+}
+
+.pvskin .rt-cta-card {
+  border-radius: var(--pv-r-lg);
+  overflow: hidden;
+}
+
+@media (max-width: 900px) {
+  .pvskin .rt-card,
+  .pvskin .rt-news-card,
+  .pvskin .rt-news-card a,
+  .pvskin .rt-abt-shot {
+    border-radius: 22px;
+  }
+
+  .pvskin .rt-card-img,
+  .pvskin .rt-svc-grid li {
+    border-radius: 18px;
+  }
+
+  .pvskin .rt-hero-thumbs button,
+  .pvskin .rt-hero-thumbs button span {
+    border-radius: 12px;
+  }
+}
+
+/* news cards sit on photography: keep their text white */
+.pvskin .rt-news-card h3,
+.pvskin .rt-news-txt,
+.pvskin .rt-news-meta {
+  color: var(--color-text-inverse);
+}
+
+.pvskin .rt-news-meta {
+  color: rgba(255, 255, 255, 0.82);
+}
+
+.pvskin .gl-list li {
+  border-radius: 12px;
+}
