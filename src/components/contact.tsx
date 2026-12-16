@@ -1,10 +1,41 @@
 "use client";
-import { useState } from "react";
-import { ArrowUpLeft, CheckCircle2, Mail, MessageCircle, Phone } from "lucide-react";
+import { useState, type FormEvent } from "react";
+import { AlertCircle, ArrowUpLeft, CheckCircle2, Mail, MessageCircle, Phone } from "lucide-react";
 import { SITE } from "@/lib/data/rawasi";
+import {
+  CONTACT_ERROR_MESSAGE,
+  CONTACT_SUCCESS_MESSAGE,
+  readContactForm,
+  submitContact,
+  type ContactStatus,
+} from "@/lib/contact";
 
 export function Contact() {
-  const [sent, setSent] = useState(false);
+  const [status, setStatus] = useState<ContactStatus>("idle");
+  const [error, setError] = useState("");
+
+  async function onSubmit(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    if (status === "sending") return;
+    const form = event.currentTarget;
+    const parsed = readContactForm(form);
+    if (!parsed.ok) {
+      setStatus("error");
+      setError(parsed.error);
+      return;
+    }
+    setStatus("sending");
+    setError("");
+    const result = await submitContact(parsed.payload);
+    if (result.ok) {
+      setStatus("success");
+      form.reset();
+    } else {
+      setStatus("error");
+      setError(result.error ?? CONTACT_ERROR_MESSAGE);
+    }
+  }
+
   return (
     <section id="contact" className="contact-section">
       <div className="container contact-layout">
@@ -37,13 +68,13 @@ export function Contact() {
           </ul>
           <p className="contact-note">{SITE.address}</p>
         </div>
-        <form
-          className="contact-form"
-          onSubmit={(e) => {
-            e.preventDefault();
-            setSent(true);
-          }}
-        >
+        <form className="contact-form" onSubmit={onSubmit} aria-busy={status === "sending"}>
+          <div className="form-honeypot" aria-hidden="true">
+            <label>
+              الشركة
+              <input name="company" tabIndex={-1} autoComplete="off" />
+            </label>
+          </div>
           <div className="form-pair">
             <label>
               الاسم
@@ -85,16 +116,25 @@ export function Contact() {
             الرسالة
             <textarea name="message" rows={3} maxLength={800} placeholder="كيف نقدر نساعدك؟" />
           </label>
-          <button className="button light-button" type="submit">
-            إرسال الرسالة
+          <button className="button light-button" type="submit" disabled={status === "sending"}>
+            {status === "sending" ? "جاري الإرسال..." : "إرسال الرسالة"}
             <ArrowUpLeft size={18} aria-hidden="true" />
           </button>
-          <div className="form-feedback" role="status">
-            {sent && (
+          <div
+            className={`form-feedback${status === "error" ? " is-error" : ""}${status === "success" ? " is-success" : ""}`}
+            role={status === "error" ? "alert" : "status"}
+            aria-live="polite"
+          >
+            {status === "success" && (
               <>
                 <CheckCircle2 size={19} aria-hidden="true" />
-                النموذج لسه مش مربوط بالباك اند. استخدم الهاتف أو البريد أو
-                واتساب فوق لحد ما يتم الربط.
+                {CONTACT_SUCCESS_MESSAGE}
+              </>
+            )}
+            {status === "error" && (
+              <>
+                <AlertCircle size={19} aria-hidden="true" />
+                {error || CONTACT_ERROR_MESSAGE}
               </>
             )}
           </div>
