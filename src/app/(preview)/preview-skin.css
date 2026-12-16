@@ -736,3 +736,14 @@
 .pvskin .gl-list li {
   border-radius: 12px;
 }
+
+/* dates: each number is its own isolated LTR run, so a day or year can never flip */
+.pvskin .rt-news-meta bdi {
+  direction: ltr;
+  unicode-bidi: isolate;
+}
+
+/* news cards: a stronger bottom scrim so a title never fights the photo behind it */
+.pvskin .rt-news-card a::after {
+  background: linear-gradient(180deg, rgba(6, 26, 32, 0) 26%, rgba(6, 26, 32, 0.55) 62%, rgba(6, 26, 32, 0.94) 100%);
+}
