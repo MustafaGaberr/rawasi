@@ -1,11 +1,41 @@
 "use client";
-import { useEffect, useState, type ReactNode } from "react";
-import { ArrowUpLeft, CheckCircle2, X } from "lucide-react";
+import { useEffect, useState, type FormEvent, type ReactNode } from "react";
+import { AlertCircle, ArrowUpLeft, CheckCircle2, X } from "lucide-react";
+import {
+  CONTACT_ERROR_MESSAGE,
+  CONTACT_SUCCESS_MESSAGE,
+  readContactForm,
+  submitContact,
+  type ContactStatus,
+} from "@/lib/contact";
 
 /** Button that opens the contact form in a modal, with the same fields as /ar/contact. */
 export function ContactModalButton({ className = "rt-cta-btn", children = "تواصل معنا" }: { className?: string; children?: ReactNode }) {
   const [open, setOpen] = useState(false);
-  const [sent, setSent] = useState(false);
+  const [status, setStatus] = useState<ContactStatus>("idle");
+  const [error, setError] = useState("");
+
+  async function onSubmit(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    if (status === "sending") return;
+    const form = event.currentTarget;
+    const parsed = readContactForm(form);
+    if (!parsed.ok) {
+      setStatus("error");
+      setError(parsed.error);
+      return;
+    }
+    setStatus("sending");
+    setError("");
+    const result = await submitContact(parsed.payload);
+    if (result.ok) {
+      setStatus("success");
+      form.reset();
+    } else {
+      setStatus("error");
+      setError(result.error ?? CONTACT_ERROR_MESSAGE);
+    }
+  }
 
   useEffect(() => {
     if (!open) return;
@@ -18,7 +48,7 @@ export function ContactModalButton({ className = "rt-cta-btn", children = "تو�
 
   return (
     <>
-      <button type="button" className={className} onClick={() => { setSent(false); setOpen(true); }}>
+      <button type="button" className={className} onClick={() => { setStatus("idle"); setError(""); setOpen(true); }}>
         {children}
       </button>
       {open && (
@@ -34,7 +64,13 @@ export function ContactModalButton({ className = "rt-cta-btn", children = "تو�
             <p className="rt-eyebrow">تواصل معنا</p>
             <h3>أرسل استفسارك</h3>
             <p className="rt-modal-lead">اكتب بياناتك وموضوع اهتمامك، وفريق رواسي يرجع لك في أقرب وقت.</p>
-            <form className="rt-modal-form" onSubmit={(e) => { e.preventDefault(); setSent(true); }}>
+            <form className="rt-modal-form" onSubmit={onSubmit} aria-busy={status === "sending"}>
+              <div className="form-honeypot" aria-hidden="true">
+                <label>
+                  الشركة
+                  <input name="company" tabIndex={-1} autoComplete="off" />
+                </label>
+              </div>
               <div className="rt-mrow">
                 <label>الاسم<input name="name" autoComplete="name" placeholder="الاسم الكريم" required maxLength={80} /></label>
                 <label>البريد الإلكتروني<input name="email" type="email" autoComplete="email" placeholder="name@example.com" dir="ltr" required maxLength={120} /></label>
@@ -51,11 +87,19 @@ export function ContactModalButton({ className = "rt-cta-btn", children = "تو�
                 </select>
               </label>
               <label>الرسالة<textarea name="message" rows={4} maxLength={800} placeholder="كيف نقدر نساعدك؟" /></label>
-              <button type="submit">إرسال الرسالة <ArrowUpLeft size={18} aria-hidden="true" /></button>
-              {sent && (
-                <div className="rt-modal-ok" role="status">
+              <button type="submit" disabled={status === "sending"}>
+                {status === "sending" ? "جاري الإرسال..." : "إرسال الرسالة"} <ArrowUpLeft size={18} aria-hidden="true" />
+              </button>
+              {status === "success" && (
+                <div className="rt-modal-ok" role="status" aria-live="polite">
                   <CheckCircle2 size={18} aria-hidden="true" />
-                  <span>النموذج لسه مش مربوط بالباك اند. استخدم الهاتف أو البريد أو واتساب لحد ما يتم الربط.</span>
+                  <span>{CONTACT_SUCCESS_MESSAGE}</span>
+                </div>
+              )}
+              {status === "error" && (
+                <div className="rt-modal-ok is-error" role="alert">
+                  <AlertCircle size={18} aria-hidden="true" />
+                  <span>{error || CONTACT_ERROR_MESSAGE}</span>
                 </div>
               )}
             </form>

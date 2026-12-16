@@ -896,3 +896,9 @@ html{scroll-behavior:smooth}
 .rt-pgrid{grid-template-columns:repeat(2,1fr);gap:28px}
 .rt-pgrid .rt-card-img{aspect-ratio:16/10}
 @media (max-width:900px){.rt-pgrid{grid-template-columns:1fr}.rt-pgrid .rt-card-img{aspect-ratio:16/10}}
+
+/* contact modal: error state under the fields */
+.rt-modal-ok.is-error {
+  color: #b42318;
+  background: #fdf1f0;
+}
