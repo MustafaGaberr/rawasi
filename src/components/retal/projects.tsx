@@ -11,7 +11,7 @@ export function RtNewComm({ children }: { children?: ReactNode }) {
       <div className="rt-wrap">
         <Reveal><p className="rt-eyebrow">المجتمعات الجديدة</p></Reveal>
         <Reveal delay={80}><h2 className="rt-h2">مشاريع تتميز بالنوعية<br />والعصرية والجودة</h2></Reveal>
-        <Reveal delay={160}><p className="rt-lead">ثلاثة مشاريع في جدة والرياض والقصيم، بين التطوير السكني والصناعي ومتعدد الاستخدامات، تجمعها رؤية واحدة لجودة المكان.</p></Reveal>
+        <Reveal delay={160}><p className="rt-lead">أربعة مشاريع: بالم هيلز في القصيم، وصناعية الشمال في الرياض، وأجدال جدة وأبيان نورث في جدة، بين التطوير السكني والصناعي ومتعدد الاستخدامات، تجمعها رؤية واحدة لجودة المكان.</p></Reveal>
         {children}
       </div>
     </section>
@@ -20,9 +20,10 @@ export function RtNewComm({ children }: { children?: ReactNode }) {
 
 /** Promotional card photography per project (plan drawings and old-site aerials are not used as cards). */
 const CARD_IMG: Record<string, string> = {
-  ajdal: "/images/ph8.jpg",
-  "north-industrial": "/images/logistics.jpg",
-  "palm-hills": "/images/ph3.jpg",
+  ajdal: "/images/projects/ajdal.jpg",
+  "north-industrial": "/images/projects/north-industrial.jpg",
+  "palm-hills": "/images/projects/palm-hills.jpg",
+  "abyan-north": "/images/projects/abyan-north.jpg",
 };
 
 /** Projects: three real projects in one clean row (no looped copies, so the order always reads as is). */
@@ -40,6 +41,11 @@ export function RtProjects({ projects, cities }: { projects: Project[]; cities: 
               <h3>{p.title}</h3>
               <span>{cityName(p.citySlug)}</span>
             </Link>
+            {p.website && (
+              <a className="rt-card-site" href={p.website} target="_blank" rel="noopener noreferrer">
+                زيارة موقع المشروع
+              </a>
+            )}
           </Reveal>
         </li>
       ))}

@@ -28,7 +28,7 @@ export function RtCounters() {
           <div className="rt-abt-stats">
             <div><span className="rt-count"><bdi>2007</bdi></span><p>سنة التأسيس</p></div>
             <div><span className="rt-count"><bdi>4</bdi></span><p>أهداف استراتيجية معلنة</p></div>
-            <div><span className="rt-count"><bdi>3</bdi></span><p>مجتمعات معروضة على الموقع</p></div>
+            <div><span className="rt-count"><bdi>4</bdi></span><p>مشاريع معروضة على الموقع</p></div>
             <div><span className="rt-count"><bdi>10</bdi></span><p>خدمات معروضة على الموقع</p></div>
           </div>
           <a className="rt-btn rt-abt-btn" href="https://rawasi-sa.com/ar/about" target="_blank" rel="noopener noreferrer">من نحن</a>
@@ -36,10 +36,10 @@ export function RtCounters() {
         <Reveal delay={180} className="rt-abt-fig">
           <figure>
             <div className="rt-abt-shot">
-              <img src="/images/rawasi-hq.svg" alt="رسم توضيحي لواجهة مبنى إداري بألوان هوية رواسي" loading="lazy" />
+              <img src="/images/architecture.jpg" alt="صورة توضيحية لأبراج مكتبية" loading="lazy" />
               <div className="rt-abt-sign"><img src="/images/rawasi-logo-white.png" alt="" /></div>
             </div>
-            <figcaption>رسم توضيحي لواجهة إدارية بألوان الهوية، وليس صورة المقر الفعلي.</figcaption>
+            <figcaption>صورة توضيحية لأبراج مكتبية، وليست صورة المقر الفعلي.</figcaption>
           </figure>
         </Reveal>
       </div>

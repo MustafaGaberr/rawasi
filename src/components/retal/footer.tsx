@@ -25,6 +25,7 @@ export function RtFooter() {
             <Link href="/ar/projects/ajdal">أجدال جدة</Link>
             <Link href="/ar/projects/north-industrial">صناعية الشمال</Link>
             <Link href="/ar/projects/palm-hills">بالم هيلز</Link>
+            <Link href="/ar/projects/abyan-north">أبيان نورث</Link>
           </div>
           <div>
             <h4>عن رواسي</h4>
@@ -38,9 +39,11 @@ export function RtFooter() {
             <Link href="/ar/media">المركز الإعلامي</Link>
             <div className="rt-foot-ic">
               <a href={SITE.phoneHref}><Phone size={16} /> <bdi>{SITE.phone}</bdi></a>
-              <a href="mailto:info@rawasi-sa.com"><Mail size={16} /> info@rawasi-sa.com</a>
+              <a href={`mailto:${SITE.email}`}><Mail size={16} /> {SITE.email}</a>
               <a href={SITE.whatsappHref} target="_blank" rel="noopener noreferrer"><MessageCircle size={16} /> واتساب</a>
-              <a href="https://www.google.com/maps?q=24.804868,46.624611" target="_blank" rel="noopener noreferrer"><MapPin size={16} /> الرياض، المملكة العربية السعودية</a>
+              {SITE.offices.map((o) => (
+                <a key={o.city} href={o.mapHref} target="_blank" rel="noopener noreferrer"><MapPin size={16} /> {o.city}</a>
+              ))}
             </div>
           </div>
         </div>

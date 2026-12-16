@@ -858,3 +858,41 @@ html{scroll-behavior:smooth}
 @media (max-width:900px){
   .rt-footer .rt-foot-cols a:not(.rt-btn-line){padding:11px 0;margin-bottom:-10px}
 }
+
+/* navbar: Rawasi blue identity on a light bar (Basheer round 1) */
+.rt-header.is-solid{background:var(--color-bg-surface);color:var(--navy-700);box-shadow:0 1px 0 rgba(15,44,89,.10),0 8px 24px rgba(8,20,40,.07)}
+.rt-header.is-solid.is-over{color:var(--navy-700)}
+.rt-header.is-solid .rt-logo-w{opacity:0}
+.rt-header.is-solid .rt-logo-c{opacity:1}
+.rt-header.is-solid .rt-nav a,.rt-header.is-solid .rt-dd-btn{color:#007597;opacity:1}
+.rt-header.is-solid .rt-nav a.is-active{border-color:#007597}
+.rt-header.is-solid .rt-tools a{color:var(--navy-700)}
+@media (hover:hover){
+  .rt-header.is-solid .rt-nav a:hover,.rt-header.is-solid .rt-dd-btn:hover{color:#00628a;border-color:#00628a}
+  .rt-header.is-solid .rt-tools a:hover{background:var(--navy-50)}
+}
+.rt-header.is-solid .rt-dd-panel{background:var(--color-bg-surface);color:var(--navy-700);border:1px solid var(--navy-100);box-shadow:0 18px 44px rgba(8,20,40,.16)}
+.rt-header.is-solid .rt-dd-panel a{color:var(--navy-700)}
+.rt-header.is-solid .rt-dd-title{color:#007597}
+.rt-header.is-solid .rt-dd-group+.rt-dd-group{border-top-color:var(--navy-100)}
+@media (hover:hover){.rt-header.is-solid .rt-dd-panel a:hover,.rt-header.is-solid .rt-dd-panel a:focus-visible{background:var(--navy-50);color:#007597}}
+.rt-header.menu-open{background:var(--color-bg-surface);color:var(--navy-700)}
+.rt-header.menu-open .rt-logo-w{opacity:0!important}
+.rt-header.menu-open .rt-logo-c{opacity:1!important}
+
+/* project card: external project-site link, kept outside the card link so links never nest */
+.rt-card-site {
+  display: inline-block;
+  margin-top: 8px;
+  font-size: 13px;
+  font-weight: 600;
+  color: #00628a;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.rt-card-site:hover { color: #0f2c59; }
+
+/* four projects: 2×2 so the fourth card never sits alone in a three-column row */
+.rt-pgrid{grid-template-columns:repeat(2,1fr);gap:28px}
+.rt-pgrid .rt-card-img{aspect-ratio:16/10}
+@media (max-width:900px){.rt-pgrid{grid-template-columns:1fr}.rt-pgrid .rt-card-img{aspect-ratio:16/10}}

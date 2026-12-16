@@ -6,7 +6,11 @@ export type ProjectFact = { label: string; value: string };
 export type ProjectSection = { heading: string; body: string[] };
 export type Project = {
   slug: string; citySlug: string; title: string; category: string; type: string;
+  lat: number; lng: number;
   image: string; logo?: string; gallery: string[]; desc: string; hasPlots?: boolean;
+  website?: string;
+  /** interactive plot map for projects that have one (opens in a new tab) */
+  mapUrl?: string;
   facts: ProjectFact[]; sections: ProjectSection[];
 };
 
@@ -18,10 +22,11 @@ export const CITIES: City[] = [
 
 export const PROJECTS: Project[] = [
   {
-    slug: "ajdal", citySlug: "jeddah", title: "أجدال جدة",
+    slug: "ajdal", citySlug: "jeddah", title: "أجدال جدة", lat: 21.342917, lng: 39.260997,
+    mapUrl: "https://ajdal-map.vercel.app/",
     category: "متعدد الاستخدامات", type: "مخطط متعدد الاستخدامات",
-    image: "/images/rawasi/projects/p2-1.jpg", logo: "/images/rawasi/projects/p2-0.jpg",
-    gallery: ["/images/rawasi/projects/p2-1.jpg"],
+    image: "/images/projects/ajdal.jpg", logo: "/images/rawasi/projects/p2-0.jpg",
+    gallery: ["/images/projects/ajdal.jpg"],
     desc: "تطوير سكني وتجاري متعدد الأدوار على مساحة تتجاوز مليون متر مربع جنوب جدة، باستثمارات متوقعة تصل إلى 455 مليون ريال، بشراكة مع شركة الإنماء للاستثمار.",
     hasPlots: true,
     facts: [{ label: "المالك", value: "Private" }, { label: "الموقع", value: "جدة - المملكة العربية السعودية" }, { label: "المدينة", value: "جدة" }],
@@ -35,10 +40,10 @@ export const PROJECTS: Project[] = [
     ],
   },
   {
-    slug: "north-industrial", citySlug: "riyadh", title: "صناعية الشمال",
+    slug: "north-industrial", citySlug: "riyadh", title: "صناعية الشمال", lat: 24.879392, lng: 46.562621,
     category: "صناعي", type: "مدينة صناعية",
-    image: "/images/rawasi/projects/p3-1.jpg", logo: "/images/rawasi/projects/p3-0.jpg",
-    gallery: ["/images/rawasi/projects/p3-1.jpg", "/images/rawasi/projects/p3-2.jpg", "/images/rawasi/projects/p3-3.jpg"],
+    image: "/images/projects/north-industrial.jpg", logo: "/images/rawasi/projects/p3-0.jpg",
+    gallery: ["/images/projects/north-industrial.jpg", "/images/rawasi/projects/p3-2.jpg", "/images/rawasi/projects/p3-3.jpg"],
     desc: "مدينة صناعية في حي القيروان شمال الرياض على مساحة 250,000 متر مربع، تشمل مراكز صيانة وورشًا ومتاجر قطع غيار ومراكز خدمة سيارات.",
     facts: [{ label: "المالك", value: "Private" }, { label: "الموقع", value: "الرياض - المملكة العربية السعودية" }, { label: "المدينة", value: "الرياض" }],
     sections: [
@@ -50,10 +55,10 @@ export const PROJECTS: Project[] = [
     ],
   },
   {
-    slug: "palm-hills", citySlug: "al-qassim", title: "بالم هيلز",
+    slug: "palm-hills", citySlug: "al-qassim", title: "بالم هيلز", lat: 26.359234, lng: 43.981753,
     category: "سكني", type: "مخطط سكني",
-    image: "/images/rawasi/projects/p4-1.jpg", logo: "/images/rawasi/projects/p4-0.jpg",
-    gallery: ["/images/rawasi/projects/p4-1.jpg", "/images/rawasi/projects/p4-2.jpg", "/images/rawasi/projects/p4-3.jpg"],
+    image: "/images/projects/palm-hills.jpg", logo: "/images/rawasi/projects/p4-0.jpg",
+    gallery: ["/images/projects/palm-hills.jpg", "/images/rawasi/projects/p4-2.jpg", "/images/rawasi/projects/p4-3.jpg"],
     desc: "مخطط سكني وتجاري على مساحة تتجاوز 280 ألف متر مربع شمال شرق بريدة، بأكثر من 180 قطعة وبنية تحتية متكاملة.",
     facts: [{ label: "المالك", value: "Private" }, { label: "الموقع", value: "القصيم - المملكة العربية السعودية" }, { label: "المدينة", value: "القصيم" }],
     sections: [
@@ -61,6 +66,19 @@ export const PROJECTS: Project[] = [
       { heading: "حالة المشروع :", body: ["العمل جاري على استكمال اعمال التطوير والتهيئة لتطوير البنية التحتية للمخطط بما يحقق متطلبات جودة الحياة وفق رؤية 2030"] },
       { heading: "هندسة المشروع :", body: ["روعي اثناء التخطيط تسهيل الدخول والخروج للموقع بما يلبي احتياجات الساكنين وتبلغ عدد القطع ما يزيد عن 180 قطعة موزعة بين الاستخدام السكني والتجاري"] },
       { heading: "مميزات المشروع :", body: ["الانارة،مواقع مخصصة للمساجد والجوامع،سفلتة الشوارع،حديقة عامة،شبكة مياه،شبكة صرف صحي،شبكة كهرباء،الياف بصرية ومسطحات خضراء"] },
+    ],
+  },
+  {
+    slug: "abyan-north", citySlug: "jeddah", title: "أبيان نورث", lat: 21.749933, lng: 39.108066,
+    category: "سكني", type: "مجمع فلل سكنية",
+    website: "https://abyannorth.com",
+    image: "/images/projects/abyan-north.jpg", gallery: ["/images/projects/abyan-north.jpg"],
+    desc: "مجمع فلل سكنية في شمال جدة، مشروع مشترك مع شركة الإنماء للاستثمار على مساحة تتجاوز 600 ألف متر مربع، باستثمارات تتجاوز 800 مليون ريال. الموقع الرسمي للمشروع: abyannorth.com.",
+    facts: [{ label: "الشراكة", value: "الإنماء للاستثمار" }, { label: "الموقع", value: "شمال جدة - المملكة العربية السعودية" }, { label: "المدينة", value: "جدة" }],
+    sections: [
+      { heading: "أبيان نورث.. شمال جدة", body: ["وقّعت شركة الإنماء للاستثمار وشركة رواسي العقارية اتفاقية لتطوير وتدشين هوية مشروع أبيان نورث الواقع شمال جدة، بمساحة إجمالية تتجاوز 600 ألف متر مربع واستثمارات تتجاوز 800 مليون ريال."] },
+      { heading: "الموقع", body: ["يقع المشروع شمال مدينة جدة، ويستهدف تطوير مجمع سكني متكامل يخدم الطلب المتنامي على السكن في شمال جدة."] },
+      { heading: "الموقع الرسمي", body: ["للمشروع موقع رسمي مستقل على abyannorth.com يعرض نماذج الفلل وصور المشروع وبيانات التواصل مع فريق البيع، وهو المصدر المعتمد لبيانات أبيان نورث."] },
     ],
   },
 ];
