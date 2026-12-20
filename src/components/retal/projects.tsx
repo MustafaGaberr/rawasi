@@ -1,6 +1,7 @@
 "use client";
 import Link from "next/link";
 import type { ReactNode } from "react";
+import { ArrowUpLeft } from "lucide-react";
 import { Reveal } from "./reveal";
 import { projectHref, type City, type Project } from "@/lib/projects";
 
@@ -36,10 +37,16 @@ export function RtProjects({ projects, cities }: { projects: Project[]; cities: 
           <Reveal delay={i * 90}>
             <Link href={projectHref(p)} draggable={false}>
               <div className="rt-card-img">
-                <img src={CARD_IMG[p.slug] ?? p.image} alt={p.title} loading="lazy" draggable={false} />
+                <img src={CARD_IMG[p.slug] ?? p.image} alt="" loading="lazy" draggable={false} />
               </div>
-              <h3>{p.title}</h3>
-              <span>{cityName(p.citySlug)}</span>
+              <div className="rt-card-copy">
+                <div>
+                  <p className="rt-card-type">{p.type}</p>
+                  <h3>{p.title}</h3>
+                  <span>{cityName(p.citySlug)}</span>
+                </div>
+                <span className="rt-card-arrow" aria-hidden="true"><ArrowUpLeft size={18} /></span>
+              </div>
             </Link>
             {p.website && (
               <a className="rt-card-site" href={p.website} target="_blank" rel="noopener noreferrer">

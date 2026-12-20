@@ -81,7 +81,7 @@ export function RtHeader({ cities = [], projects = [] }: { cities?: City[]; proj
         </HomeLink>
         <nav className="rt-nav" aria-label="القائمة الرئيسية" ref={navRef}
           onKeyDown={(e) => { if (e.key === "Escape") close(); }}>
-          {nav.map((l) => l.groups ? (
+          {nav.filter((l) => l.href !== "/ar/contact").map((l) => l.groups ? (
             <div key={l.t} className={`rt-dd ${open === l.t ? "is-open" : ""}`} onMouseEnter={() => hold(l.t)} onMouseLeave={release}
               onBlur={(e) => { if (!e.currentTarget.contains(e.relatedTarget as Node)) close(); }}>
               <a href={l.href} className="rt-dd-btn" aria-haspopup="true" aria-expanded={open === l.t}
@@ -104,6 +104,7 @@ export function RtHeader({ cities = [], projects = [] }: { cities?: City[]; proj
             <Link key={l.t} href={l.href} className={l.active ? "is-active" : ""}>{l.t}</Link>
           ))}
         </nav>
+        <Link className="rt-header-cta" href="/ar/contact" onClick={closeMenu}>تواصل معنا</Link>
         <div className="rt-tools">
           <a href="tel:+966112386090" aria-label="اتصال"><Phone size={17} /></a>
           <a href="https://api.whatsapp.com/send?phone=966112386090" target="_blank" rel="noopener noreferrer" aria-label="واتساب"><MessageCircle size={17} /></a>
