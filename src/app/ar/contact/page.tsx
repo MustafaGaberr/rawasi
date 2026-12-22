@@ -1,64 +1,39 @@
 import type { Metadata } from "next";
-import { Phone, Mail, MapPin, MessageCircle } from "lucide-react";
 import { PageIntro } from "@/components/ui";
 import { Contact } from "@/components/contact";
-import { SITE } from "@/lib/data/rawasi";
+import { SERVICES } from "@/lib/data/rawasi";
+import { projects } from "@/lib/content";
 
 export const metadata: Metadata = {
   alternates: { canonical: "/ar/contact" },
-  title: "اتصل بنا",
-  description:
-    "تواصل مع رواسي العقارية: هاتف 11 238 60 90، البريد info@rawasi-sa.com، وواتساب خدمة العملاء. المقر الرئيسي في الرياض، المملكة العربية السعودية.",
+  title: "تواصل معنا",
+  description: "الهاتف والبريد وواتساب لخدمة عملاء رواسي العقارية في المملكة العربية السعودية.",
 };
 
-const items = [
-  { icon: Phone, label: "الهاتف", value: SITE.phone, href: SITE.phoneHref, ltr: true },
-  { icon: MessageCircle, label: "واتساب", value: SITE.whatsapp, href: SITE.whatsappHref, ltr: true },
-  { icon: Mail, label: "البريد الإلكتروني", value: SITE.email, href: `mailto:${SITE.email}`, ltr: true },
-  { icon: MapPin, label: "العنوان", value: SITE.address, href: undefined, ltr: false },
-];
-
-export default function ContactPage() {
+export default async function ContactPage({
+  searchParams,
+}: {
+  searchParams: Promise<{ project?: string; service?: string; plot?: string }>;
+}) {
+  const q = await searchParams;
+  const project = projects.find((p) => p.slug === q.project);
+  const service = SERVICES.find((s) => s.slug === q.service);
+  const plot =
+    project?.slug === "ajdal" && q.plot && /^\d{1,4}$/.test(q.plot)
+      ? "، القطعة " + q.plot + " في المخطط التوضيحي"
+      : "";
+  const subject = project ? project.title + plot : service?.title;
   return (
     <>
       <PageIntro
-        title="اتصل بنا"
-        current="اتصل بنا"
-        description="فريق رواسي جاهز للرد على استفساراتك حول المشاريع والخدمات، ومناقشة فرص الاستثمار والتطوير."
+        title="تواصل معنا"
+        description={
+          subject
+            ? "استفسارك عن " + subject
+            : "للاستفسار عن مشروع، أو مناقشة فرصة استثمار أو شراكة، اختر وسيلة التواصل المناسبة لك."
+        }
       />
-      <section className="container section-space">
-        <div className="contact-cards">
-          {items.map((it) => {
-            const Icon = it.icon;
-            const inner = (
-              <>
-                <Icon size={22} strokeWidth={1.4} aria-hidden="true" />
-                <span className="contact-card-label">{it.label}</span>
-                <span className="contact-card-value" dir={it.ltr ? "ltr" : undefined}>
-                  {it.value}
-                </span>
-              </>
-            );
-            return it.href ? (
-              <a className="contact-card" href={it.href} key={it.label}>
-                {inner}
-              </a>
-            ) : (
-              <div className="contact-card" key={it.label}>
-                {inner}
-              </div>
-            );
-          })}
-        </div>
-        <div className="contact-socials">
-          {SITE.socials.map((s) => (
-            <a href={s.href} key={s.href} target="_blank" rel="noreferrer">
-              {s.label}
-            </a>
-          ))}
-        </div>
-      </section>
-      <Contact />
+      <Contact subject={subject} key={subject} />
     </>
   );
 }

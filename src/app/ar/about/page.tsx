@@ -1,11 +1,6 @@
 import type { Metadata } from "next";
-import {
-  PageIntro,
-  EditorialImage,
-  SectionHeading,
-  ActionLink,
-} from "@/components/ui";
-import { Contact } from "@/components/contact";
+import { PageIntro, EditorialImage, SectionHeading, ActionLink } from "@/components/ui";
+
 import { GOALS, INTRO, MISSION, SITE, STATS, STORY, VISION } from "@/lib/data/rawasi";
 
 export const metadata: Metadata = {
@@ -19,25 +14,18 @@ export default function About() {
   return (
     <>
       <PageIntro
-        title="رؤية راسخة. وأفق يتسع."
+        title="عن رواسي"
         current="عن رواسي"
-        description={`رواسي العقارية؛ شركة سعودية تأسست عام ${SITE.founded} في الرياض، وتعمل في الصناعة العقارية بمفهومها الشامل.`}
+        description={`منذ عام ${SITE.founded}، نعمل من الرياض في تطوير الأراضي والاستثمار وإدارة الممتلكات.`}
       />
       <div className="container about-cover">
-        <EditorialImage
-          src="/images/rawasi/projects/p3-2.jpg"
-          alt="مشروع صناعية الشمال لرواسي العقارية"
-          priority
-          caption={false}
-        />
+        <EditorialImage src="/images/hero.webp" alt="تصوّر لحي سكني" priority caption={false} />
       </div>
       <section className="container about-story section-space">
         <div className="story-title">
           <h2>
-            من الأرض،
-            {" "}
-            <br />
-            تبدأ الإمكانات.
+            من الرياض <br />
+            بدأت القصة
           </h2>
         </div>
         <div className="story-body">
@@ -98,7 +86,6 @@ export default function About() {
         />
         <ActionLink href="/ar/projects">استكشف المشاريع</ActionLink>
       </section>
-      <Contact />
     </>
   );
 }

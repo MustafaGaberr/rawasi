@@ -61,6 +61,20 @@
   --color-status-reserved:  var(--amber-600);
   --color-status-sold:      var(--neutral-500);
 
+  --color-atlas: #081e2c;
+  --color-atlas-depth: #061623;
+  --color-atlas-contour: #94c6c6;
+  --color-atlas-label: #b7d4d4;
+  --color-atlas-line: rgba(183,212,212,.22);
+  --color-atlas-pin: #d2f9e8;
+  --color-atlas-glint: #75e9d6;
+  --color-night: var(--navy-900);
+  --color-glass: rgba(2, 16, 44, .51);
+  --color-glass-edge: rgba(255, 255, 255, .65);
+  --color-shadow: rgba(2, 16, 44, .12);
+  --duration-scene: 620ms;
+  --duration-photo: 500ms;
+
   /* ---- legacy aliases: older rules keep working, same values ---- */
   --navy: var(--navy-700);
   --blue: var(--teal-600);

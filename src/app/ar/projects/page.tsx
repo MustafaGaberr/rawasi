@@ -1,26 +1,31 @@
 import type { Metadata } from "next";
 import { PageIntro } from "@/components/ui";
 import { ProjectBrowser } from "@/components/project-browser";
-export const metadata: Metadata = { title: "مشاريعنا", alternates: { canonical: "/ar/projects" }, description: "مشاريع رواسي العقارية في جدة والرياض والقصيم: أجدال جدة، صناعية الشمال، وبالم هيلز." };
-export default async function Projects({
-  searchParams,
-}: {
-  searchParams: Promise<{ category?: string }>;
-}) {
+import { projects } from "@/lib/content";
+
+export const metadata: Metadata = {
+  title: "مشاريعنا",
+  alternates: { canonical: "/ar/projects" },
+  description: "اكتشف أجدال جدة وأبيان نورث وصناعية الشمال وبالم هيلز على خريطة مشاريع رواسي.",
+};
+
+export default async function Projects({ searchParams }: { searchParams: Promise<Record<string, string>> }) {
   const params = await searchParams;
-  const category = ["سكني", "متعدد الاستخدامات", "صناعي"].includes(
-    params.category ?? "",
-  )
-    ? params.category!
-    : "";
+  const category = projects.some((p) => p.category === params.category) ? params.category : "";
+  const city = projects.some((p) => p.city === params.city) ? params.city : "";
+  const type = projects.some((p) => p.type === params.type) ? params.type : "";
   return (
     <>
       <PageIntro
-        title="لكل طموح، وجهة."
-        current="مشاريعنا"
-        description="استكشف مجالات رواسي العقارية، من المجتمعات السكنية إلى التطوير الاستثماري والقطاع اللوجستي."
+        title="مشاريعنا"
+        description="من مجمّعات جدة السكنية إلى صناعية الشمال في الرياض ومخطط بالم هيلز في القصيم."
       />
-      <ProjectBrowser initialCategory={category} key={category} />
+      <ProjectBrowser
+        key={[category, city, type].join()}
+        initialCategory={category}
+        initialCity={city}
+        initialType={type}
+      />
     </>
   );
 }

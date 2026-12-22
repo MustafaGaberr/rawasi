@@ -10,8 +10,7 @@ import { formatDate } from "@/lib/content";
 export const metadata: Metadata = {
   alternates: { canonical: "/ar/media" },
   title: "المركز الإعلامي",
-  description:
-    "أخبار رواسي العقارية واتفاقياتها ومشاريعها ومزاداتها، كما نُشرت على الموقع الرسمي.",
+  description: "أخبار رواسي العقارية واتفاقياتها ومشاريعها ومزاداتها، كما نُشرت على الموقع الرسمي.",
 };
 
 export default function Media() {
@@ -21,7 +20,7 @@ export default function Media() {
       <PageIntro
         title="المركز الإعلامي"
         current="المركز الإعلامي"
-        description="أخبار رواسي العقارية: الاتفاقيات، إطلاق المشاريع، المزادات، وقنوات التواصل مع العملاء."
+        description="أخبار المشاريع والمزادات واتفاقيات رواسي وإعلانات خدمة العملاء."
       />
       {feature && (
         <section className="container media-feature">

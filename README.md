@@ -1,49 +1,57 @@
-# Rawasi
+# رواسي العقارية
 
-Arabic (RTL) website prototype for Rawasi Real Estate (رواسي العقارية). It is a UI prototype: a 3D globe that zooms into a Saudi Arabia map, project pages, an about section with live counters, and a footer with real contact details. There is no backend yet.
+تجربة عربية مستقلة مبنية على مستودع Rawasi عند النسخة `8a09011`. تضم الجولة المعمارية، دليل المشاريع، خرائط المدن، مخطط أجدال، الخدمات، صفحة الشركة، الشركاء، الأخبار والتواصل. بيانات المشاريع محلية. يستخدم التطبيق Next.js وReact وTypeScript وThree.js وMapLibre.
 
-## Stack
+## تشغيل النسخة
 
-- Next.js (App Router), React, TypeScript
-- MapLibre GL JS and Three.js for the globe and map
-- IBM Plex Sans Arabic, self-hosted (SIL OFL 1.1)
-- Mock data behind a typed repository layer in `src/lib/data`, so a real API (planned: NestJS and SQL) can replace it without touching the UI
-
-## Run
+استخدم Node.js حديثًا يدعم متطلبات حزم المشروع. يُفضّل الإصدار 22.12 أو أحدث. بعد فك الضغط افتح المجلد الذي يحتوي على package.json وشغّل الأوامر التالية.
 
 ```sh
 npm ci
-npm run dev
+npm run build
+npm run start -- --port 3656
 ```
 
-Open http://127.0.0.1:3000/.
+افتح [الصفحة الرئيسية](http://127.0.0.1:3656/ar) أو [خريطة المشاريع](http://127.0.0.1:3656/ar#world). يستخدم أمر `npm run dev` المنفذ 3000 للتطوير المحلي.
+
+## تجربة الموقع
+
+- في المدخل اختر الواجهة أو الرسم أو الداخل. يحرك التمرير الباب والكاميرا في الاتجاهين. الصورة الداخلية تصور توضيحي من مكتبة المشروع.
+- تنتقل خريطة المشاريع من الكرة الأرضية إلى المملكة. اضغط اسم المدينة لتغيير القائمة أو النقطة لفتح الشوارع. يعيد زر «من الفضاء» الرحلة. عند تقليل الحركة أو تعذر WebGL تبقى خريطة المملكة والقائمة متاحتين. تحتاج خرائط الشوارع والقمر الصناعي إلى الإنترنت.
+- يدعم دليل المشاريع عوامل التصفية في الرابط. يقبل مخطط أجدال البحث بالأرقام العربية والإنجليزية والأسهم من لوحة المفاتيح. بيانات القطع توضيحية وحالات البيع مخفية.
+- يعرض نموذج التواصل مسودة. يختار الزائر تطبيق البريد أو واتساب، ويُتم الإرسال هناك. لا يخزن الموقع الرسائل.
+
+## تعديل الواجهة
+
+| المكوّن | الملف |
+| --- | --- |
+| الحركة المعمارية | `src/components/retal/hero.tsx` |
+| حركة الأرض وإضاءة الليل | `src/components/orbital-view.tsx` |
+| خريطة المملكة وقائمة المدن | `src/components/project-atlas.tsx` |
+| كتالوج المشاريع | `src/components/project-browser.tsx` |
+| صفحات المشاريع | `src/app/ar/projects/[slug]/page.tsx` |
+| مخطط القطع | `src/components/retal/plot-map.tsx` |
+| التنسيق | `src/app/experience.css` و`src/app/globals.css` |
+| الصور والطبقات | `public/images/tour` |
+| البيانات | `src/lib/projects.ts` و`src/lib/data/rawasi.ts` و`src/lib/articles.ts` |
+
+يستعمل التصميم خطّي KO Rubbama Expanded وKO Sans Medium عند توفرهما على الجهاز. حافظنا على رسم العنوان الرئيسي في ملفّي SVG مع نص عربي قابل للقراءة. يستخدم الموقع Kufam المرفق بترخيص OFL عند غياب خطوط KO. لتوحيد باقي العناوين على جميع الأجهزة يمكن إضافة ملفات ويب مرخصة في تعريفات الخطوط.
+
+تستخدم الأرض صور Solar System Scope الموجودة في المستودع، بعد معالجة ألوان الأرض وإضافة أضواء المدن. تعتمد طبقة المملكة على حدود geoBoundaries المبسطة. راجع [الاعتمادات](http://127.0.0.1:3656/credits) وتراخيص الصور قبل النشر. أبلغت أداة البناء عن تنبيه أمني في إصدار Next.js المثبت بالمستودع. راجع تحديث الاعتماد قبل الإتاحة العامة.
+
+## التحقق
 
 ```sh
-npm run typecheck   # TypeScript check
-npm run lint        # ESLint
-npm run build       # production build
-npm run start       # serve the build
-npm run qa          # scripted browser checks
+npm run typecheck
+npx eslint src
+npm run build
 ```
 
-## Routes
+يتطلب اختبار الواجهات Google Chrome محليًا وخادمًا يعمل. في PowerShell مع المنفذ 3656 شغّل ما يلي.
 
-| Route | Page |
-| --- | --- |
-| `/` | Home: hero slider, globe and map, projects rail, about, counters |
-| `/<city>/<project>` | Project page, for example `/jeddah/ajdal` |
-| `/credits` | Credits and licenses |
-| `/privacy`, `/terms` | Draft legal pages |
+```powershell
+$env:QA_BASE_URL = 'http://127.0.0.1:3656'
+npm run qa
+```
 
-## Structure
-
-- `src/app/(site)` pages and the main stylesheet (`retal.css`)
-- `src/components/retal` header, footer, hero, about, map and other sections
-- `src/lib` content, project data and the typed data layer
-- `public` fonts, images and globe assets
-
-## Notes
-
-- Colors: navy `#0f2c59`, teal `#00796b` / `#009688`, light theme.
-- Search engines are told not to index the site (`robots: noindex`) while it is a prototype.
-- Attributions for map data, imagery and fonts are on the `/credits` page.
+توجد لقطات التحقق ونتائج الفحص في `.qa/responsive`. يمكن تحديد مسار مختلف بالمتغير `QA_OUT`. تشمل الفحوص التخطيط العربي واتجاه النص والصور والروابط وفحص axe على سطح المكتب، والتفاعل باللمس والكيبورد. يتضمن المستودع ملفات من التصور السابق، وتصف هذه الصفحة النسخة الحالية.

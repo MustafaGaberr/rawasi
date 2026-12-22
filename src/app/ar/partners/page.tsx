@@ -16,7 +16,7 @@ export default function Partners() {
       <PageIntro
         title="شركاؤنا"
         current="شركاؤنا"
-        description="استكشف شراكاتنا الموثوقة في صناعة العقارات، حيث نعرض إرثًا من التفوق والابتكار."
+        description="نتعاون مع مؤسسات الاستثمار والتطوير والتسويق في مشاريعنا داخل المملكة."
       />
       <section className="container section-space">
         <div className="partners-grid">
@@ -35,7 +35,7 @@ export default function Partners() {
       </section>
       <section className="container section-space">
         <SectionHeading
-          title="شراكة تبني قيمة"
+          title="فرص الشراكة"
           description="نعمل مع جهات تمويلية ومطورين ومستشارين لتقديم منتجات عقارية متكاملة، من الدراسة إلى التسليم."
         />
         <ActionLink href="/ar/contact" secondary>

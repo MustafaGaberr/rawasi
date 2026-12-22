@@ -57,8 +57,7 @@ export const metadata: Metadata = {
     siteName: "رواسي العقارية",
     url: SITE_URL,
     title: "رواسي العقارية | ثبات الجذور واتساع الرؤية",
-    description:
-      "مشاريع رواسي العقارية في جدة والرياض والقصيم، وخدمات التطوير والاستثمار وإدارة الممتلكات.",
+    description: "مشاريع رواسي العقارية في جدة والرياض والقصيم، وخدمات التطوير والاستثمار وإدارة الممتلكات.",
     images: [{ url: "/images/rawasi/projects/p2-1.jpg", width: 1600, height: 900, alt: "مشروع أجدال جدة" }],
   },
   twitter: {
@@ -75,11 +74,9 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = { themeColor: "#0f2c59", width: "device-width", initialScale: 1 };
-export default function RootLayout({
-  children,
-}: Readonly<{ children: React.ReactNode }>) {
+export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="ar" dir="rtl">
+    <html lang="ar" dir="rtl" data-scroll-behavior="smooth">
       <body className={plex.variable}>
         <script
           type="application/ld+json"

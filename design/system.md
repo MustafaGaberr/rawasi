@@ -124,3 +124,14 @@ Rules:
 The tiers, token names, contrast method and motion rules follow the guidance summarised in
 [`references.md`](references.md), pinned to a specific commit of an external repository.
 This file stays the authority for Rawasi.
+
+## 9. Architectural tour
+
+The exterior and interior use inverse lettering over a photographic scrim. The alternate drawing uses the regular ink on cream.
+--color-night is the fallback under exterior photography. --color-glass is the translucent backing for controls. --color-glass-edge provides the control outline over photography. --color-shadow is the drop shadow for floating navigation. --duration-scene covers the elevation reveal, --duration-photo covers image hover. The scroll camera follows page position and is disabled for reduced motion.
+
+## 10. The orbital map and typography
+
+The map uses --color-atlas and --color-atlas-depth as space backgrounds. --color-atlas-contour and --color-atlas-line are administrative borders and navigation dividers. --color-atlas-label, --color-atlas-pin and --color-atlas-glint are the accessible secondary lettering, active point and active indicator. Earth lighting and the orbit texture are visual media. Geographic positions come from the project and city records. The terrain plate is illustrative.
+
+The standalone redesign uses local KO Rubbama Expanded and KO Sans Medium. The two-line slogan is shaped as vector lettering with accessible Arabic text. Kufam (SIL OFL) travels with the project for editorial content and fallback. Use the display face only on short headings. Keep touch labels, descriptions and navigation in the reading face.

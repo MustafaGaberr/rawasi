@@ -1,11 +1,7 @@
 import Link from "next/link";
 import Image from "next/image";
 import { ArrowUpLeft, MapPin } from "lucide-react";
-import {
-  conceptualImageCaption,
-  type Project,
-  type MediaRecord,
-} from "@/lib/content";
+import { conceptualImageCaption, type Project, type MediaRecord } from "@/lib/content";
 
 export function SectionHeading({
   title,
@@ -35,10 +31,7 @@ export function ActionLink({
   light?: boolean;
 }) {
   return (
-    <Link
-      className={`button${secondary ? " secondary" : ""}${light ? " on-dark" : ""}`}
-      href={href}
-    >
+    <Link className={`button${secondary ? " secondary" : ""}${light ? " on-dark" : ""}`} href={href}>
       {children}
       <ArrowUpLeft size={19} aria-hidden="true" />
     </Link>
@@ -60,78 +53,47 @@ export function EditorialImage({
   return (
     <figure className={`editorial-image ${className}`}>
       <div className="image-frame">
-        <Image
-          src={src}
-          alt={alt}
-          fill
-          priority={priority}
-          sizes="(max-width: 768px) 100vw, 70vw"
-        />
+        <Image src={src} alt={alt} fill priority={priority} sizes="(max-width: 768px) 100vw, 70vw" />
       </div>
       {caption && <figcaption>{conceptualImageCaption}</figcaption>}
     </figure>
   );
 }
-export function ProjectCard({
-  project,
-  large = false,
-}: {
-  project: Project;
-  large?: boolean;
-}) {
+export function ProjectCard({ project, large = false }: { project: Project; large?: boolean }) {
   return (
-    <article className={`project-card ${large ? "large" : ""}`}>
-      <Link
-        className="project-image"
-        href={`/ar/projects/${project.slug}`}
-        aria-label={`استكشف ${project.title}`}
-      >
-        <Image
-          src={project.image}
-          alt={`مشروع ${project.title} - ${project.type}`}
-          loading={project.slug === "ajdal" ? "eager" : "lazy"}
-          fill
-          sizes={
-            large
-              ? "(max-width: 768px) 100vw, 65vw"
-              : "(max-width: 768px) 100vw, 45vw"
-          }
-          style={{ objectPosition: project.imagePosition }}
-        />
-        <span className="image-category">{project.category}</span>
-        <span className="round-arrow">
-          <ArrowUpLeft aria-hidden="true" size={23} />
-        </span>
+    <article className="project-card" data-large={large}>
+      <Link href={"/ar/projects/" + project.slug}>
+        <div className="project-image">
+          <Image
+            src={project.image}
+            alt=""
+            fill
+            sizes="(max-width:760px) 100vw, 45vw"
+            style={{ objectPosition: project.imagePosition }}
+          />
+          <span className="view-mark">
+            <ArrowUpLeft />
+          </span>
+        </div>
+        <div className="spec">
+          <div>
+            <MapPin size={16} />
+            {project.city}
+            <span>{project.category}</span>
+          </div>
+          <h2>{project.title}</h2>
+          <p>{project.type}</p>
+        </div>
       </Link>
-      <div className="project-meta">
-        <span>
-          <MapPin size={14} aria-hidden="true" />
-          {project.city}
-        </span>
-        <span>{project.type}</span>
-      </div>
-      <h3>
-        <Link href={`/ar/projects/${project.slug}`}>{project.title}</Link>
-      </h3>
-      <p>{project.description}</p>
     </article>
   );
 }
 export function MediaCard({ item }: { item: MediaRecord }) {
   return (
     <article className="media-card">
-      <Link
-        href={item.href}
-        className="media-image"
-        aria-label={`اقرأ: ${item.title}`}
-      >
+      <Link href={item.href} className="media-image" aria-label={`اقرأ: ${item.title}`}>
         {item.image ? (
-          <Image
-            src={item.image}
-            alt={item.title}
-            fill
-            sizes="(max-width:768px) 100vw, 40vw"
-          />
+          <Image src={item.image} alt={item.title} fill sizes="(max-width:768px) 100vw, 40vw" />
         ) : (
           <span className="media-image-fallback" aria-hidden="true">
             رواسي
@@ -180,7 +142,7 @@ export function PageIntro({
   current?: string;
 }) {
   return (
-    <section className="page-intro container">
+    <section className="intro frame">
       <Breadcrumb current={current ?? title} />
       <h1>{title}</h1>
       <p>{description}</p>

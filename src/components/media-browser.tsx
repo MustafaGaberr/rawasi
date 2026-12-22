@@ -6,10 +6,10 @@ export function MediaBrowser() {
   return (
     <section className="container media-browser">
       <div className="results-line" role="status">
-        {media.length} مواد إعلامية
+        أخبار سابقة
       </div>
       <div className="media-grid">
-        {media.map((m) => (
+        {media.slice(1).map((m) => (
           <MediaCard item={m} key={m.id} />
         ))}
       </div>
