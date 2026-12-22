@@ -2,6 +2,8 @@
 import { useWarm } from "./use-warm";
 import { useEffect, useRef, useState } from "react";
 import type React from "react";
+import { ArrowUpLeft } from "lucide-react";
+import Link from "next/link";
 
 type Slide = { img: string; name: string; loc?: string; type?: string; count?: string; headline?: string[] };
 const slides: Slide[] = [
@@ -29,6 +31,7 @@ export function RtHero() {
   const N = slides.length;
   const [st, setSt] = useState<St>({ cur: 0, from: null, dir: 1, phase: 2 });
   const [paused, setPaused] = useState(false);
+  const [focused, setFocused] = useState(false);
   const warm = useWarm();
   const busy = useRef(false);
   const i = st.cur;
@@ -47,7 +50,7 @@ export function RtHero() {
   const goDot = (k: number) => { if (k !== i) move(k, k > i ? 1 : -1); };
 
   useEffect(() => {
-    if (paused || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    if (paused || focused || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     const t = setInterval(() => { if (!document.hidden) move(i + 1, 1); }, 5500);
     return () => clearInterval(t);
   });
@@ -83,7 +86,10 @@ export function RtHero() {
     return { x: 0, vis: false, anim: false };
   };
   return (
-    <section className="rt-hero" data-rt-over="image" onMouseEnter={() => setPaused(true)} onMouseLeave={() => setPaused(false)} aria-roledescription="carousel" aria-label="مشاريع مختارة">
+    <section className="rt-hero" data-rt-over="image" aria-roledescription="carousel" aria-label="مشاريع مختارة"
+      onMouseEnter={() => setPaused(true)} onMouseLeave={() => setPaused(false)}
+      onFocus={() => setFocused(true)}
+      onBlur={(e) => { if (!e.currentTarget.contains(e.relatedTarget)) setFocused(false); }}>
       <div
         className={`rt-hero-slides ${dragging ? "is-drag" : ""}`}
         onPointerDown={(e) => { if (busy.current) return; if (e.pointerType === "mouse" && e.button !== 0) return; sd.current = { on: true, x: e.clientX, moved: false }; }}
@@ -92,14 +98,22 @@ export function RtHero() {
         onPointerCancel={() => { sd.current.on = false; setDragging(false); setDx(0); }}
       >
         {slides.map((sl, k) => (
-          <div key={sl.name} className="rt-hero-slide" aria-hidden={k !== i}
+          <div key={sl.name} className="rt-hero-slide" aria-hidden={k !== i} inert={k !== i}
             style={(() => { const p = place(k); return { transform: `translate3d(calc(${p.x}% + ${p.x === 0 && k === i ? dx : p.vis ? dx : 0}px),0,0)`, visibility: p.vis ? "visible" : "hidden", transition: p.anim ? `transform ${DUR}ms cubic-bezier(.65,0,.25,1)` : "none" } as React.CSSProperties; })()}>
-            <div className="rt-hero-bg" style={{ backgroundImage: k === 0 || warm ? `url(${sl.img})` : undefined }} />
+            <div className="rt-hero-bg" style={{ backgroundImage: k === 0 || k === i || warm ? `url(${sl.img})` : undefined }} />
             <div className="rt-hero-shade" />
             {sl.headline ? (
-              <h1 className="rt-hero-headline">{sl.headline.map((l) => <span key={l}>{l}</span>)}</h1>
+              <div className="rt-hero-copy">
+                <p className="rt-hero-kicker">رواسي العقارية <span>·</span> منذ 2007</p>
+                <h1 className="rt-hero-headline">{sl.headline.map((l) => <span key={l}>{l}</span>)}</h1>
+                <p className="rt-hero-description">نطوّر مشاريع سكنية وتجارية وصناعية في جدة والرياض والقصيم.</p>
+                <div className="rt-hero-actions">
+                  <Link className="rt-hero-primary" href="/ar/projects">استكشف مشاريعنا <ArrowUpLeft size={18} aria-hidden="true" /></Link>
+                  <Link className="rt-hero-secondary" href="/ar/about">اكتشف رواسي</Link>
+                </div>
+              </div>
             ) : (
-              <div className="rt-hero-info">
+              <div className="rt-hero-info rt-hero-project-copy">
                 <div className="rt-hero-logo">
                   <svg viewBox="0 0 48 48" width="52" height="52" fill="#fff" aria-hidden="true">{MARKS[sl.name]}</svg>
                   <div><strong>{sl.name}</strong><small>{sub(sl.type)}</small></div>
@@ -109,6 +123,7 @@ export function RtHero() {
                   <div><dt>نوع العقار</dt><dd>{sl.type}</dd></div>
                   {sl.count ? <div><dt>عدد الوحدات</dt><dd>{sl.count}</dd></div> : null}
                 </dl>
+                <Link className="rt-hero-secondary" href="/ar/projects">عرض كل المجتمعات <ArrowUpLeft size={17} aria-hidden="true" /></Link>
               </div>
             )}
           </div>
