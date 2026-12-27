@@ -79,6 +79,17 @@ placeholder text, which AA exempts.
 | Focus ring, light surface | `--color-focus` | 2px outline, 3px offset |
 | Focus ring, navy surface | `--color-focus-on-dark` | 7.3:1 on navy |
 
+Harmonized border-radius tokens live in `:root` (`src/app/globals.css`):
+
+| Role | Token | Value | Use |
+| --- | --- | --- | --- |
+| Full-bleed hero | `--radius-none` | `0px` | hero frames and edge-to-edge covers |
+| Project photos | `--radius-photo` | `4px` | project cards, thumbnails, gallery tiles |
+| Standard buttons | `--radius-btn` | `4px` | primary/secondary buttons, mode toggles |
+| Form controls | `--radius-input` | `6px` | inputs, selects, textareas |
+| Media & panel cards | `--radius-card` | `8px` | media cards, form panels, header dropdown |
+| Pill & circular controls | `--radius-pill` | `999px` | header CTA pill, round arrows, steppers |
+
 Hover and focus are never colour alone. A link hover changes colour **and** keeps its
 underline or gains one; a focused control draws a ring; an active nav item keeps its bar.
 
@@ -134,4 +145,4 @@ The exterior and interior use inverse lettering over a photographic scrim. The a
 
 The map uses --color-atlas and --color-atlas-depth as space backgrounds. --color-atlas-contour and --color-atlas-line are administrative borders and navigation dividers. --color-atlas-label, --color-atlas-pin and --color-atlas-glint are the accessible secondary lettering, active point and active indicator. Earth lighting and the orbit texture are visual media. Geographic positions come from the project and city records. The terrain plate is illustrative.
 
-The standalone redesign uses local KO Rubbama Expanded and KO Sans Medium. The two-line slogan is shaped as vector lettering with accessible Arabic text. Kufam (SIL OFL) travels with the project for editorial content and fallback. Use the display face only on short headings. Keep touch labels, descriptions and navigation in the reading face.
+The site uses bundled **Kufam** (SIL OFL, variable `400 900`, loaded from `/fonts/Kufam.ttf`) as its guaranteed primary typeface across display headings (`900`), UI controls (`500`), and editorial copy (`400`) so every client renders consistently with zero missing local font errors. The two-line hero slogan uses vector artwork masks (`/images/tour/roots.svg` and `/images/tour/vision.svg`) layered over selectable, accessible Arabic text.

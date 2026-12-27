@@ -55,18 +55,32 @@
   color: var(--ink);
   height: var(--bar);
   background: var(--paper);
+  isolation: isolate;
   transition:
-    background var(--duration) var(--ease),
+    background-color var(--duration) var(--ease),
     height var(--duration) var(--ease);
 }
 .rt .mast.over {
   background: transparent;
   color: var(--light);
 }
+.rt .mast.over::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 -28px 0;
+  z-index: -1;
+  pointer-events: none;
+  background: linear-gradient(to bottom, var(--color-bg-scrim), transparent);
+  opacity: 1;
+  transition: opacity var(--duration) var(--ease);
+}
 .rt .mast.raised {
   background: var(--color-bg-inverse);
   color: var(--light);
   height: 76px;
+}
+.rt .mast.over.raised::before {
+  opacity: 0;
 }
 .mast-in,
 .mast-actions,
@@ -87,6 +101,7 @@
 .brand img {
   width: auto;
   height: calc(var(--bar) * 0.69);
+  transition: height var(--duration) var(--ease);
 }
 .raised .brand img {
   height: 56px;
@@ -138,8 +153,8 @@
   color: var(--ink);
   background: var(--color-bg-surface);
   border: 1px solid var(--color-border);
-  box-shadow: 0 16px 54px var(--color-shadow);
-  border-radius: 6px;
+  box-shadow: 0 10px 28px var(--color-shadow);
+  border-radius: var(--radius-card);
 }
 .rt .quick a {
   gap: 15px;
@@ -149,7 +164,7 @@
 }
 .rt .quick img {
   object-fit: cover;
-  border-radius: 3px;
+  border-radius: var(--radius-photo);
 }
 .quick a + a {
   border-block-start: 1px solid var(--color-border);
@@ -161,6 +176,7 @@
 }
 .quick svg {
   margin-inline-start: auto;
+  transition: transform var(--duration) var(--ease);
 }
 .mast-actions {
   gap: 18px;
@@ -168,7 +184,7 @@
 .rt .connect {
   gap: 25px;
   padding: 8px 20px;
-  border-radius: 99px;
+  border-radius: var(--radius-pill);
   border: 1px solid currentColor;
   font-weight: 600;
 }
@@ -242,6 +258,9 @@ html:has(dialog[open]) {
   .rt .quick a:hover {
     text-decoration: underline;
     color: var(--teal-ink);
+  }
+  .rt .quick a:hover svg {
+    transform: translate(-4px, -4px);
   }
   .tour-action:hover svg {
     transform: translate(-4px, -4px);
@@ -848,6 +867,7 @@ html:has(dialog[open]) {
 }
 .showcase-frame {
   aspect-ratio: 1.5;
+  border-radius: var(--radius-photo);
 }
 .showcase-frame img,
 .cut img,
@@ -861,7 +881,7 @@ html:has(dialog[open]) {
 }
 .showcase-frame img {
   opacity: 0;
-  transform: scale(1.045);
+  transform: scale(1.04);
 }
 .showcase-frame img.visible {
   opacity: 1;
@@ -873,7 +893,7 @@ html:has(dialog[open]) {
   place-items: center;
   width: 50px;
   height: 50px;
-  border-radius: 50%;
+  border-radius: var(--radius-pill);
   border: 1px solid var(--color-border-control);
   background: transparent;
   color: var(--ink);
@@ -959,7 +979,7 @@ html:has(dialog[open]) {
 .rt .media-card .media-image {
   aspect-ratio: 1.52;
   height: auto;
-  border-radius: 0;
+  border-radius: var(--radius-card);
 }
 .rt .media-card .media-meta {
   display: flex;
@@ -1051,13 +1071,13 @@ html:has(dialog[open]) {
     color: var(--teal-ink);
   }
   .rt :is(.line-link, .row-link, .base a, .showcase-frame):hover svg {
-    transform: translate(-3px, -3px);
+    transform: translate(-4px, -4px);
   }
   .rt :is(.base a, .media-card h3 a):hover {
     text-decoration: underline;
   }
   .rt :is(.showcase-frame, .media-image, .feature-image-frame, .project-image):hover img {
-    transform: scale(1.045);
+    transform: scale(1.04);
   }
 }
 @supports (animation-timeline: view()) {
@@ -1315,7 +1335,7 @@ html:has(dialog[open]) {
   width: 44px;
   display: grid;
   place-items: center;
-  border-radius: 3px;
+  border-radius: var(--radius-btn);
 }
 .rt .catalogue-mode button[aria-pressed="true"] {
   background: var(--color-action-bg);
@@ -1340,7 +1360,7 @@ html:has(dialog[open]) {
   position: relative;
   aspect-ratio: 1.65;
   isolation: isolate;
-  border-radius: 3px;
+  border-radius: var(--radius-photo);
   overflow: hidden;
   height: auto;
 }
@@ -1538,6 +1558,7 @@ html:has(dialog[open]) {
   position: relative;
   overflow: hidden;
   border: none;
+  border-radius: var(--radius-photo);
   background: var(--color-bg-subtle);
   padding: 0;
 }
@@ -1599,7 +1620,7 @@ html:has(dialog[open]) {
 }
 @media (hover: hover) {
   .rt :is(.project-card a, .photos button):hover img {
-    transform: scale(1.045);
+    transform: scale(1.04);
   }
   .rt :is(summary, .local-links a, .breadcrumb a, .clear):hover {
     color: var(--teal-ink);
@@ -1895,7 +1916,7 @@ html:has(dialog[open]) {
   background: var(--color-action-bg);
   padding: 15px 24px;
   min-height: 48px;
-  border-radius: 3px;
+  border-radius: var(--radius-btn);
 }
 .rt .media-feature {
   padding-bottom: 0;
@@ -1912,6 +1933,7 @@ html:has(dialog[open]) {
 .rt .feature-image-frame {
   aspect-ratio: 1.34;
   height: auto;
+  border-radius: var(--radius-card);
 }
 .rt .feature-story {
   padding: 0;
@@ -2035,6 +2057,7 @@ html:has(dialog[open]) {
 }
 .rt .desk-form {
   border: 1px solid var(--color-border);
+  border-radius: var(--radius-card);
   padding: clamp(22px, 3vw, 56px);
   background: var(--color-bg-surface);
 }
@@ -2055,7 +2078,7 @@ html:has(dialog[open]) {
   width: 100%;
   background: none;
   border: 1px solid var(--color-border-control);
-  border-radius: 3px;
+  border-radius: var(--radius-input);
   color: var(--color-text-body);
   font-weight: 400;
   min-width: 0;
@@ -2256,20 +2279,7 @@ html:has(dialog[open]) {
   color: var(--teal-ink);
 }
 
-/* The two locally installed faces are resolved on the owner's machine.
-   Kufam is the bundled, open-licensed face for other clients. */
-@font-face {
-  font-family: RawasiTitle;
-  src: local("KORubbamaExpanded-BlackExpanded"), local("KO Rubbama Expanded Black Expanded");
-  font-weight: 900;
-  font-display: swap;
-}
-@font-face {
-  font-family: RawasiSans;
-  src: local("KOSans-Medium"), local("KO Sans Medium");
-  font-weight: 500;
-  font-display: swap;
-}
+/* Kufam is the bundled, open-licensed primary typeface (variable 400–900). */
 @font-face {
   font-family: Kufam;
   src: url("/fonts/Kufam.ttf") format("truetype");
@@ -2277,8 +2287,8 @@ html:has(dialog[open]) {
   font-display: swap;
 }
 .rt {
-  --brand-type: RawasiTitle, Kufam, sans-serif;
-  --copy: RawasiSans, Kufam, sans-serif;
+  --brand-type: Kufam, sans-serif;
+  --copy: Kufam, sans-serif;
   --rt-font: var(--copy);
   --rt-body: var(--copy);
   --rt-head: var(--copy);

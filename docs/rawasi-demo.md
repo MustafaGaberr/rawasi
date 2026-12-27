@@ -184,3 +184,37 @@ npm run qa
 - `c:\Users\Musta\Desktop\temp\basheer\Rawasi\Rawasi\.qa\stage-01\mobile-390-above-fold.png`
 - `c:\Users\Musta\Desktop\temp\basheer\Rawasi\Rawasi\.qa\stage-01\mobile-390-full.png`
 - `c:\Users\Musta\Desktop\temp\basheer\Rawasi\Rawasi\.qa\stage-01\baseline-report.json`
+
+---
+
+## 10. Checkpoint 02 Summary — Design System, Data Hygiene, & Navigation
+
+**Status:** Passed (zero font errors, harmonized radius/motion tokens, legible `mast.over` scrim & `mast.raised` transition, safe verified data hygiene; `RtHero` preserved for Stage 03).
+
+### Changes Applied
+- **Typography (`src/app/experience.css`, `design/system.md`):** Removed the two failing `local("KO...")` `@font-face` rules (`RawasiTitle`, `RawasiSans`) and pointed `--brand-type` and `--copy` directly at bundled `Kufam` (`url("/fonts/Kufam.ttf")`, variable `400 900`), preserving the exact approved visual look and `roots.svg`/`vision.svg` hero slogan masks with **0** `status: "error"` fonts in `document.fonts`. Updated `design/system.md` section 10 accordingly.
+- **Design Tokens & Visual Polish (`src/app/globals.css`, `design/system.md`, `src/app/experience.css`):** Added harmonized border-radius tokens to `:root` (`--radius-none: 0px`, `--radius-photo: 4px`, `--radius-btn: 4px`, `--radius-input: 6px`, `--radius-card: 8px`, `--radius-pill: 999px`) and documented them in `design/system.md` section 4. Applied them across `.rt` controls, dropdowns, buttons, inputs, project photos, and media cards; capped image hover scale at `1.04`, harmonized `@media (hover: hover)` diagonal arrow shifts to `translate(-4px, -4px)`, and lightened `.quick` dropdown shadow. Zero raw color values added outside `:root`.
+- **Header & Navigation (`src/components/retal/header.tsx`, `src/app/experience.css`):** Added a `pointer-events: none` top-edge dark gradient scrim (`::before`, `--color-bg-scrim` → `transparent`) to `.mast.over` that fades cleanly (`opacity: 0`) when `.mast.raised` transitions to solid navy (`--color-bg-inverse`), ensuring legibility over bright or dark photography with zero layout shift. Added explicit `type="button"` to non-submit header controls; verified Escape closes projects dropdown & restores focus to `قائمة المشاريع`, direct dropdown links navigate cleanly, and mobile `<dialog>` drawer locks/unlocks scroll properly.
+- **Safe Data Hygiene (`src/lib/projects.ts`, `src/lib/articles.ts`):**
+  - Replaced duplicate `p3-2.jpg` in `north-industrial.gallery` with unused exterior photo `/images/rawasi/projects/p3-1.jpg` (count remains 3) and trimmed the broken mid-word ending (`"...أو خدمات متخصصة، فإن ه"` → `"...أو خدمات متخصصة."`). Preserved all 4 projects including `أبيان نورث`.
+  - Cleaned `ARTICLES`: fixed `article-8` duplicated monetary unit (`"200.000.000 مليون ريال"` → `"200 مليون ريال"`), stripped raw Unicode bidi control isolates (`article-8`, `article-2`), fixed `article-9` typo (`"لآن"` → `"الآن"`), completed `article-2` truncated excerpt (`"#ا"` → full verified sentence), removed visitor comment lines (`article-1`, `article-2`), and stripped the repeated scraped site footer line from all 8 articles.
+
+### Checks Run & Exact Outcomes
+| Check | Command | Outcome |
+| --- | --- | --- |
+| TypeScript | `npm run typecheck` | **EXIT 0** (`0` errors) |
+| ESLint (`src/` only) | `npx eslint src` | **EXIT 0** (`0` errors, `0` warnings) |
+| ESLint (full repo) | `npm run lint` | **EXIT 0** (`0` errors, `1150` pre-existing warnings in vendored MapLibre worker & `live.mjs`) |
+| Production build | `npm run build` | **EXIT 0** (Next.js `16.5.3` Turbopack compiled in `3.0s`, TS `3.3s`, `34/34` static pages generated) |
+| Playwright Chrome audit | `http://127.0.0.1:3102` (`channel: "chrome"`) | **EXIT 0** across `/ar`, `/ar/projects`, `/ar/projects/ajdal` at `1440×900`, `1024×768`, `390×844` + `/ar/projects/north-industrial`, `/ar/media/article-8`; `0` console/page/hydration errors, `0` broken images, `0px` horizontal overflow, `Kufam` loaded with `0` errored fonts; server terminated cleanly (`0` listeners on port `3102`) |
+
+### Stage 02 Artifacts Saved (`.qa/stage-02/`)
+- `c:\Users\Musta\Desktop\temp\basheer\Rawasi\Rawasi\.qa\stage-02\ar-1440-top.png`
+- `c:\Users\Musta\Desktop\temp\basheer\Rawasi\Rawasi\.qa\stage-02\ar-1440-scrolled.png`
+- `c:\Users\Musta\Desktop\temp\basheer\Rawasi\Rawasi\.qa\stage-02\ar-1440-dropdown.png`
+- `c:\Users\Musta\Desktop\temp\basheer\Rawasi\Rawasi\.qa\stage-02\ar-1024-top.png`
+- `c:\Users\Musta\Desktop\temp\basheer\Rawasi\Rawasi\.qa\stage-02\ar-390-top.png`
+- `c:\Users\Musta\Desktop\temp\basheer\Rawasi\Rawasi\.qa\stage-02\ar-390-menu.png`
+- `c:\Users\Musta\Desktop\temp\basheer\Rawasi\Rawasi\.qa\stage-02\projects-1440.png`
+- `c:\Users\Musta\Desktop\temp\basheer\Rawasi\Rawasi\.qa\stage-02\ajdal-1440.png`
+- `c:\Users\Musta\Desktop\temp\basheer\Rawasi\Rawasi\.qa\stage-02\stage-02-report.json`

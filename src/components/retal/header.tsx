@@ -82,6 +82,7 @@ export function RtHeader({ projects = [], cities = [] }: { projects?: Project[];
               {href === "/ar/projects" && (
                 <>
                   <button
+                    type="button"
                     ref={button}
                     onClick={() => setExpanded(!expanded)}
                     aria-label="قائمة المشاريع"
@@ -114,7 +115,12 @@ export function RtHeader({ projects = [], cities = [] }: { projects?: Project[];
           <Link className="connect" href="/ar/contact" onClick={close}>
             تواصل معنا <ArrowUpLeft size={19} />
           </Link>
-          <button aria-label="فتح القائمة" className="hamburger" onClick={() => panel.current?.showModal()}>
+          <button
+            type="button"
+            aria-label="فتح القائمة"
+            className="hamburger"
+            onClick={() => panel.current?.showModal()}
+          >
             <Menu />
           </button>
         </div>
@@ -136,7 +142,7 @@ export function RtHeader({ projects = [], cities = [] }: { projects?: Project[];
               height={54}
               alt="رواسي العقارية"
             />
-            <button onClick={close} aria-label="إغلاق القائمة">
+            <button type="button" onClick={close} aria-label="إغلاق القائمة">
               <X />
             </button>
           </div>

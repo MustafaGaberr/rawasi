@@ -75,6 +75,14 @@
   --duration-scene: 620ms;
   --duration-photo: 500ms;
 
+  /* ---- radii: harmonized surface & control corners ---- */
+  --radius-none: 0px;
+  --radius-photo: 4px;
+  --radius-btn: 4px;
+  --radius-input: 6px;
+  --radius-card: 8px;
+  --radius-pill: 999px;
+
   /* ---- legacy aliases: older rules keep working, same values ---- */
   --navy: var(--navy-700);
   --blue: var(--teal-600);
