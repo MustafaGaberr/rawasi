@@ -1,0 +1,186 @@
+# Rawasi Management Demo — Authoritative Handoff & Stage 01 Audit
+
+> **Scope:** UI-only management demo for Rawasi Real Estate (`رواسي العقارية`). No database, API, CMS, backend, migrations, secrets, real form submissions, or deployment.
+> **Constraint:** Zero raw hex/`rgb()`/`hsl()`/named CSS colors outside `:root` in `src/app/globals.css`. Preserve all 4 projects including **أبيان نورث**.
+
+---
+
+## 1. Git & Environment Baseline
+
+| Item | Value |
+| --- | --- |
+| Repository | `c:\Users\Musta\Desktop\temp\basheer\Rawasi\Rawasi` |
+| Working branch | `feat/rawasi-management-demo` |
+| Base commit (`main`) | `1de65d238439456f049d0bacef0b1a5cc65db0e2` — *Match the Next.js version verified for the Rawasi release* |
+| Prep commit (`HEAD`) | `24fec27` — *chore: add bespoke aerial hero image and clean Palm Hills aerial crop* (`public/images/rawasi-hero-aerial.jpg`, `public/images/projects/palm-hills-aerial.jpg`) |
+| Legacy read-only reference | `c:\Users\Musta\Desktop\temp\basheer\rawasi source` (read-only audit; Laravel not executed; no `.env`/secrets touched) |
+| Framework & key packages | Next.js `16.5.3` (Turbopack), React `19.2.4`, TypeScript `5.9.3`, `lucide-react ^0.577.0`, `three ^0.187.0`, `maplibre-gl ^6.20.0`, `@playwright/test ^1.58.2`, `@axe-core/playwright ^4.11.1` |
+| Environment note | Initial `node_modules` was stale (`next` 16.4.3, missing `three`/`maplibre-gl`) alongside a stale `.next/` cache referencing removed routes. Cleared `.next/` and ran `npm ci` to sync `node_modules` with `package-lock.json` cleanly before running baseline checks. |
+
+---
+
+## 2. Target Homepage Architecture (`/ar`)
+
+Required section order for Stages 02–08 (baseline currently still renders the legacy `RtHero` villa tour + separate `Showcase` + 5-service list + 3-card press grid):
+
+| # | Section | Target Spec |
+| --- | --- | --- |
+| **01** | **Continuous Company Hero & Projects Gallery** | Company-wide opening anchored by `public/images/rawasi-hero-aerial.jpg` transitioning continuously into the 4-project gallery (Plan A default + hidden `?reveal=b` Plan B). Replaces the single-villa `RtHero` door-zoom opening. |
+| **02** | **About** | Company profile spread (`عن رواسي`, founded 2007 in Riyadh, link to `/ar/about`). Do not surface unverified template counters (`STATS`). |
+| **03** | **Existing `ProjectAtlas`** | Preserve the existing Three.js orbital globe + Saudi province SVG + city switcher + MapLibre city modal (`#world`). |
+| **04** | **Services** | 4 editorial columns displaying **all 10 services** from `SERVICES` (`s1`–`s10`), linking to `/ar/services#<slug>` (currently only `SERVICES.slice(0, 5)` is shown). |
+| **05** | **Connected Media Carousel** | Editorial carousel wired to cleaned `ARTICLES` data (`src/lib/articles.ts`), linking to `/ar/media/[slug]` and `/ar/media`. |
+| **06** | **Contact CTA** | Direct phone (`011 238 6090`, `tel:+966112386090`) and `/ar/contact` CTA (`#contact`). |
+| **07** | **Footer** | Preserved `RtFooter` (`.base`) with company, project, contact, social, and legal links. |
+
+---
+
+## 3. Hero Asset Note
+
+- **File:** `public/images/rawasi-hero-aerial.jpg`
+- **Specs:** `1344×756` (16:9), `823,619 B`, SHA-256 prefix `5B93FD0EB21E`, added in prep commit `24fec27`.
+- **Visual audit:** Bespoke conceptual twilight aerial photograph looking down a palm-lined boulevard flanked by contemporary sandstone mixed-use blocks toward a Riyadh-style twilight skyline. Clean, high-contrast sky gradient suited for white inverse typography + dark scrim, zero text or watermarks.
+- **Provenance rule:** Because it is a bespoke conceptual aerial image rather than a documentary photo of a specific built Rawasi site, label/treat it transparently as company visual imagery (do not attribute it to a named project).
+
+---
+
+## 4. Per-Project Image Inventory
+
+All 4 existing projects (`ajdal`, `north-industrial`, `palm-hills`, `abyan-north`) are preserved. Visual + SHA-256 inspection of `public/images/projects/*` and `public/images/rawasi/projects/*`:
+
+| Project (`slug`, city) | Current Cover (`projects.ts`) | Distinct Verified Real Images | Logo Asset | Duplicates / Issues Found |
+| --- | --- | --- | --- | --- |
+| **أجدال جدة** (`ajdal`, Jeddah) | `/images/projects/ajdal.jpg` (`1600×900`, `281 KB`, 3D street render) | 1 real render: `/images/projects/ajdal.jpg`. *(Note: `/images/rawasi/articles/a8.jpg`, `1280×960`, is also an Ajdal Jeddah dusk LED tower campaign photo from legacy `Ajdal Jeddah/ajdal123.jpg`, but carries auction phone numbers.)* | `/images/rawasi/projects/p2-0.jpg` (`1600×900`, PNG bytes with `.jpg` ext; brown/white `AJDAL JEDDAH` mark) | `rawasi/projects/p2-1.jpg` (`1600×900`, `293 KB`) is visually **identical** to `projects/ajdal.jpg` (re-encoded JPEG of legacy `Ajdal Jeddah/43.jpeg`). Only 1 clean architectural image exists for gallery/hero. |
+| **صناعية الشمال** (`north-industrial`, Riyadh) | `/images/projects/north-industrial.jpg` (`1600×1067`, `230 KB`, dusk warehouse & site hoarding) | **3 distinct real photos:**<br>1. `/images/projects/north-industrial.jpg` (dusk warehouse/bench/hoarding)<br>2. `/images/rawasi/projects/p3-1.jpg` (`1105×680`, PNG bytes with `.jpg` ext; main glass complex entrance + fountains + signage — **currently unused in `gallery`!**)<br>3. `/images/rawasi/projects/p3-3.jpg` (`1600×1200`; glass facade corner with Starbucks Drive-Thru & leasing signage) | `/images/rawasi/projects/p3-0.jpg` (`594×420`, PNG bytes with `.jpg` ext; `صناعية الشمال` mark) | **Gallery duplicate bug:** `projects.ts` sets `gallery: [north-industrial.jpg, p3-2.jpg, p3-3.jpg]`, but `p3-2.jpg` (`1600×1067`, `238 KB`) is visually **identical** to `north-industrial.jpg` (both from legacy `IMG_0084.jpeg`). Replace `p3-2.jpg` with `p3-1.jpg` in Stage 02/content cleanup (keeps gallery count = 3, preserving `scripts/qa.cjs` assertion `/2 من 3/`). |
+| **بالم هيلز** (`palm-hills`, Al-Qassim) | `/images/projects/palm-hills.jpg` (`1600×1165`, `313 KB`, cropped CAD plot grid on white) | **2 clean visuals + 2 brochure/composite sheets:**<br>1. `/images/projects/palm-hills-aerial.jpg` (`791×365`, `128 KB`, prep commit `24fec27` — clean aerial satellite masterplan crop from `p4-2.jpg`, **currently unused**; note low native width `791px` / 2.17:1 aspect)<br>2. `/images/projects/palm-hills.jpg` (`1600×1165` CAD plot plan cropped from `p4-1.jpg`)<br>3. `/images/rawasi/projects/p4-1.jpg` (`1600×1131`, full brochure CAD sheet with legend & stats)<br>4. `/images/rawasi/projects/p4-2.jpg` (`1600×1135`, 3-panel promotional flyer with eagle wing & phone numbers `0533192233`/`0533182233`)<br>5. `/images/rawasi/projects/p4-3.jpg` (`1600×900`, PNG bytes with `.jpg` ext; 50/50 split: real site signboard photo on left, large logo on right) | `/images/rawasi/projects/p4-0.jpg` (`1600×1368`; `بالم هيلز` diamond mark) | `palm-hills.jpg` is a clean zoom crop of `p4-1.jpg`; `palm-hills-aerial.jpg` is a clean crop of `p4-2.jpg`. Current `gallery` includes `p4-2.jpg` (eagle brochure with old numbers) and `p4-3.jpg` (half-logo composite). For hero/gallery cards, `palm-hills-aerial.jpg` reads much better photographically than white-ground CAD `palm-hills.jpg`, though its `791×365` resolution requires careful framing so it does not appear soft on wide desktop displays. |
+| **أبيان نورث** (`abyan-north`, Jeddah) | `/images/projects/abyan-north.jpg` (`1600×900`, `179 KB`, twilight villa architectural render) | 1 image: `/images/projects/abyan-north.jpg`. *(Note: `tour/facade.webp` & `tour/evening.webp` are lighting variants of the same villa elevation used by legacy `RtHero`.)* | None in repo | Single-image project; keep preserved with external `https://abyannorth.com` link intact. |
+
+---
+
+## 5. Articles & Media Audit (`src/lib/articles.ts`)
+
+All 8 articles (`ARTICLES`, newest first) were inspected alongside `public/images/rawasi/articles/*` and the legacy `rawasi source` folder:
+
+| Slug | Date | Current Image | Visual / Asset Audit | Copy & Data Issues Flagged |
+| --- | --- | --- | --- | --- |
+| `article-8` | 2024-12-01 | `/images/rawasi/articles/a8.jpg` (`1280×960`) | **Real Rawasi photo:** dusk drone shot of skyscraper LED facade running Ajdal Jeddah campaign. Usable as-is. | **Duplicated monetary unit** in both `excerpt` and `body[0]`: `"200.000.000 مليون ريال"` (writes both `200,000,000` and `مليون` — should be fixed to `"200 مليون ريال"` or `"200,000,000 ريال"`). Contains raw Twitter hashtags/handles & Unicode bidi isolates (`\u2067`/`\u2066`), plus appended footer contact line in `body[1]`. |
+| `article-9` | 2024-12-01 | `/images/interior.jpg` (**generic Unsplash stock**) | `public/images/rawasi/articles/a9.jpg` (`1080×1080`, identical SHA-256 `61097888BD89` to `rawasi/site/whatsapp-number.jpg`) exists and is Rawasi's **real** WhatsApp announcement graphic (`0112386090`, QR code, `@rawasi_ksa`, `"صرنا اقربلك !"`). **Caveat:** 1:1 square Canva-style poster with heavy text/QR code — if used in wide `object-cover` cards it will crop text/QR awkwardly; needs `object-contain` or square/dedicated framing if swapped in. | Typo `"لآن"` (missing alif: `"الآن"`) in `excerpt` and `body[0]`. Appended footer line in `body[1]`. |
+| `article-10` | 2024-12-01 | `/images/architecture.jpg` (**generic Unsplash stock**) | `public/images/rawasi/articles/a10.jpg` (`1080×1080`, PNG bytes with `.jpg` ext, identical SHA-256 `32D4776A3194` to `rawasi/site/extra-number.png`) exists and is Rawasi's **real** announcement graphic: clean photo of a black office desk telephone + headset with Rawasi logo top-right and `"0592521609"` text at bottom. **Usable**, much cleaner than `a9.jpg`, though 1:1 aspect means wide `object-cover` crops would clip the bottom number unless framed/positioned carefully. | `body[1]` is bare mobile number `"0592521609"`; `body[2]` is appended footer contact line. |
+| `article-5` | 2024-09-22 | `/images/residence.jpg` (**generic Unsplash Western house**) | No `a5.jpg` in `public/images/rawasi/articles/`. Legacy repo (`rawasi source/public/public/images/saudi national day 94/`) has two real portrait graphics: `موقع رواسي 3.png` (clean green calligraphy `"اليوم الوطني / دام عزّك يا وطن"` + Saudi flag + AlUla) and `موقع رواسي 1.png` (94th National Day `"نحلم ونحقق"` + leadership portraits). | Very short body (`"دام عزك يا وطن"`) + appended footer contact line in `body[1]`. |
+| `article-4` | 2024-01-23 | `/images/rawasi/articles/a4.jpg` (`1242×502`) | **Real Rawasi event photo:** group photo of launch ceremony with Rawasi & Rafea logos behind. Wide 2.47:1 panoramic crop (`1242×502`). | Raw hashtags (`#رافع`, `#أرتال_رزيدنس`, `#رواسي`), bracket syntax `[...]`, typos (`"الإستاذ"`, `"اليحي"`, `"وحده"`), appended footer line in `body[4]`. |
+| `article-1` | 2023-10-23 | `/images/rawasi/articles/a1.jpg` (`1600×1066`) | **Real Rawasi signing photo:** Rawasi × Samaco Motors × Alinma / North Industrial Complex signing table. Clean 3:2 photo. | **Social-comment junk line** in `body[2]`: `"التعليق الأول ل محمود عبدالفتاح 🎊"`. Appended footer line in `body[3]`. Very short fragment `excerpt` (`"وقعت #شركة_رواسي العقارية ممثلة"`). |
+| `article-2` | 2023-10-23 | `/images/rawasi/articles/a2.jpg` (`1600×900`) | **Real Rawasi infographic:** 16:9 infographic for NHC / Rawasi / Khuzam MoU (5 projects, >4.5M m², signing photo inset). | **Social-comment junk line** in `body[1]`: `"جميل جداا"`. **Truncated excerpt** ending mid-word (`"#ا"`). Appended footer line in `body[2]`. |
+| `article-3` | 2023-10-23 | `/images/rawasi/articles/a3.jpg` (`1200×675`) | **Real Rawasi event photo:** Cityscape Global signing table with Rafea Development & Ajdal Jeddah branding. Clean 16:9 photo. | Body is only 1 generic comment-like sentence (`"خطوة جيدة في مجال المزادات العقارية في المملكة."`) + appended footer line in `body[1]`. |
+
+**Cross-cutting article bug:** Every single article (`article-8` through `article-3`) ends with a scraped site-footer paragraph: `"الهاتف: 11 238 60 90 البريد الإلكتروني: info@rawasi-sa.com الرياض, المملكة العربية السعودية"`. Strip this appended footer line and both visitor comment lines (`article-1`, `article-2`) during content cleanup.
+
+---
+
+## 6. Font & Typography Audit
+
+### Bundled Files (`public/fonts/`)
+- `plex-arabic-light.woff2` (300, 75 KB), `plex-arabic-regular.woff2` (400, 68 KB), `plex-arabic-semibold.woff2` (600, 72 KB), `plex-arabic-bold.woff2` (700, 74 KB) + `OFL.txt`
+- `Kufam.ttf` (variable `400 900`, 424 KB) + `Kufam-OFL.txt`
+- `README.txt` (documents IBM Plex Sans Arabic; notes Thmanyah fonts are excluded due to web license restrictions)
+
+### Wiring & Contradiction
+1. `src/app/layout.tsx` declares `IBM Plex Sans Arabic` via `next/font/local` (`variable: "--font-arabic"`, `preload: false`) and attaches `plex.variable` to `<body>`. `AGENTS.md` (line 32) states: *"IBM Plex Sans Arabic is the only typeface. Load weights, never synthesize them."*
+2. `src/app/experience.css` (lines 2261–2399) and `design/system.md` section 10 override `.rt` typography to:
+   - `@font-face RawasiTitle`: `local("KORubbamaExpanded-BlackExpanded")`, `local("KO Rubbama Expanded Black Expanded")` (`900`)
+   - `@font-face RawasiSans`: `local("KOSans-Medium")`, `local("KO Sans Medium")` (`500`)
+   - `@font-face Kufam`: `url("/fonts/Kufam.ttf") format("truetype")` (`400 900`)
+   - `--brand-type: RawasiTitle, Kufam, sans-serif` and `--copy: RawasiSans, Kufam, sans-serif`
+3. Only the hero H1 (`"ثبات الجذور / واتساع الرؤية"`) renders KO Rubbama-shaped lettering everywhere via SVG masks (`/images/tour/roots.svg` and `/images/tour/vision.svg`, `experience.css:3399–3424`).
+
+### Actual Rendered `document.fonts` on `/ar` (Playwright Chrome, 1440 & 390)
+- `Kufam` (`400 900`): **`loaded`** — only typeface actually rendered across `/ar`!
+- `RawasiTitle` (`900`): **`error`** (not installed on host/visitor OS)
+- `RawasiSans` (`500`): **`error`** (not installed on host/visitor OS)
+- `plex` (`300`, `400`, `600`, `700`) & `plex Fallback`: **`unloaded`** (zero elements inside `.rt` resolve to `var(--font-arabic)`!)
+
+**Action for Stage 02+:** Decide and align typography with `AGENTS.md` / `design/system.md` (either switch `.rt` reading/UI copy cleanly onto bundled `IBM Plex Sans Arabic` (`var(--font-arabic)`) — loading weights 300/400/600/700 without `local()` errors — and update `design/system.md` section 10 accordingly, or explicitly retain `Kufam` for display while using IBM Plex Sans Arabic for UI/body so `document.fonts` never errors on missing local KO fonts).
+
+---
+
+## 7. Additional Verified Findings (Legacy Source & Codebase)
+
+Flagged for Stages 02–08 (no UI edits made in Stage 01):
+
+1. **Truncated project copy (`src/lib/projects.ts:54`):** `north-industrial` section 5 ends abruptly mid-word: `"...سواء كان الأمر عن صيانة دورية أو إصلاحات أو خدمات متخصصة، فإن ه"`. Needs clean completion or editorial trim without inventing facts.
+2. **Unverified template counters (`src/lib/data/rawasi.ts:55–60`):** `STATS` (`232 عميل`, `521 مشروع`, `1463 ساعة دعم`, `15 موظف`) were copied verbatim from unmodified **BootstrapMade UpConstruction** placeholder counters in `rawasi source/resources/views/front/about.blade.php:62–93` (alongside a Costa Rica 4K stock YouTube link). Do **not** feature `STATS` on the homepage or claim them as verified Rawasi metrics.
+3. **Partner names (`src/lib/data/rawasi.ts:132–138`):** Currently placeholder labels `"شريك 1"`..`"شريك 5"` and generic alt text in `/ar/partners`. Visually verified on `public/images/rawasi/partners/1.png`–`5.png`:
+   - `1.png`: شركة مجموعة العمرو للاستشارات الهندسية (Al-Amr Group Company for Engineering Consultancy)
+   - `2.png`: شركة سعد سعيد الصاعدي وأولاده للمقاولات والصيانة (Saad S. Al-Saedi & Sons)
+   - `3.png`: awaj Branding builders
+   - `4.png`: بلوم إنفست (BLOMINVEST)
+   - `5.png`: الإنماء للاستثمار (alinma investment)
+4. **Verified Palm Hills public facts on official project graphics (`p4-1.jpg` & `p4-3.jpg`):** Approved plan `ق/ب/6721` in حي النقيب (Al-Naqib), northeast Buraidah; `188` plots (`400–1375 m²`); total area `282,531.96 m²`; owner `صندوق بالم هيلز العقاري` managed by `شركة بلوم إنفست`.
+5. **Legacy assets not copied into Next.js repo (FYI only):** Official brochure PDFs (`AJDAL A4 PRINT (1).pdf`, `Profile Without.pdf`, `بروشور مخطط القصيم (1) (1).pdf`), National Day 94 graphics (`موقع رواسي 1.png`, `موقع رواسي 3.png`), and `intro.mp4` (`51.7 MB`).
+6. **Pre-existing raw color violations outside `:root`:**
+   - `src/app/experience.css`: **0** raw color declarations (already token-clean!).
+   - `src/app/globals.css` (after line 91): **63** legacy matches (`white`, `#0f2c59...`, `rgba(...)` from older unused/shared rules).
+   - `src/app/(site)/retal.css`: **20** raw hex/`rgba()` values (mostly plot-map & city-map shadows/fills).
+   - `src/components/masterplan.tsx`: **14** hardcoded SVG fills/strokes; `src/app/layout.tsx:76` has viewport `themeColor: "#0f2c59"`.
+   - **Rule for Stages 02–08:** Every new/edited CSS rule and component MUST use semantic `--color-*` tokens from `:root` in `src/app/globals.css` only (0 new raw color values).
+7. **Lint noise:** `npm run lint` (`eslint .`) exits `0` with `0` errors and `1,150` warnings: `1,149` from vendored `public/maplibre/maplibre-gl-worker.mjs` (because `public/**` is not in `eslint.config.mjs` `globalIgnores`) and `1` unused catch variable in tracked root script `live.mjs:19:86`. `npx eslint src` passes with **0 errors and 0 warnings**.
+8. **Scroll-reveal CSS in full-page screenshots (`experience.css:1063–1085`):** `@supports (animation-timeline: view())` starts `.cut`, `.showcase-frame`, and `.media-image` at `opacity: 0.25` when off-screen at `scrollY = 0` under normal motion (which makes un-scrolled full-page captures appear pale). Use `reducedMotion: "reduce"` or scroll-through capture when taking full-page QA screenshots.
+9. **Legacy/unused files present:** `src/lib/project-detail.ts` (mock stats/models using `ph1..ph12.jpg`) is unused by `/ar/projects/[slug]` (check whether `/[city]/[slug]` still imports it before cleaning anything).
+
+---
+
+## 8. Baseline Commands & Local Preview
+
+Run from `c:\Users\Musta\Desktop\temp\basheer\Rawasi\Rawasi` (Windows PowerShell 5.1 — use `;`, never `&&`):
+
+```powershell
+# Sync dependencies (if node_modules is stale)
+npm ci
+
+# Static checks & production build
+npm run typecheck
+npm run lint
+npx eslint src
+npm run build
+
+# Local preview (production build)
+npm run start -- --port 3101
+# Open http://127.0.0.1:3101/ar
+
+# Full automated QA suite (against running production server)
+$env:QA_BASE_URL = 'http://127.0.0.1:3101'
+npm run qa
+```
+
+---
+
+## 9. Checkpoint 01 Summary
+
+**Status:** Passed (baseline audited & documented; no redesign edits made).
+
+### Checks Run & Exact Outcomes
+| Check | Command | Outcome |
+| --- | --- | --- |
+| Dependency sync | `Remove-Item -Recurse -Force .next; npm ci --no-audit --no-fund --prefer-offline` | **EXIT 0** (`385` packages installed; synced `next@16.5.3`, `three`, `maplibre-gl`) |
+| Production build | `npm run build` | **EXIT 0** (Next.js `16.5.3` Turbopack compiled in `4.0s`, TS `5.3s`, `34/34` static pages generated) |
+| TypeScript | `npm run typecheck` | **EXIT 0** (`0` errors) |
+| ESLint (full repo) | `npm run lint` | **EXIT 0** (`0` errors, `1150` warnings — `1149` vendored `public/maplibre/maplibre-gl-worker.mjs`, `1` `live.mjs`) |
+| ESLint (`src/` only) | `npx eslint src` | **EXIT 0** (`0` errors, `0` warnings) |
+| Playwright Chrome baseline | `http://127.0.0.1:3101` (`channel: "chrome"`) | **EXIT 0**; server terminated cleanly (`0` listeners remaining on port `3101`) |
+
+### Route HTTP Statuses Verified (`127.0.0.1:3101`)
+- Required routes: `/ar` (`200`), `/ar/projects` (`200`), `/ar/services` (`200`), `/ar/media` (`200`), `/ar/contact` (`200`)
+- Additional verified routes: `/ar/about` (`200`), `/ar/partners` (`200`), `/ar/projects/ajdal` (`200`), `/ar/projects/north-industrial` (`200`), `/ar/projects/palm-hills` (`200`), `/ar/projects/abyan-north` (`200`)
+
+### Rendered `/ar` Audit (1440×900 & 390×844)
+- `dir="rtl"`, `lang="ar"`, `h1Count=1` at both viewports
+- Horizontal overflow: **`0px`** at `1440×900` (`scrollWidth=1440`, `scrollHeight=7155`) and **`0px`** at `390×844` (`scrollWidth=390`, `scrollHeight=7929`)
+- Images: `27` total, **`0` broken images** (`naturalWidth > 0` for all)
+- Runtime errors: **`0` console errors**, **`0` console warnings**, **`0` hydration warnings**, **`0` pageerrors**, **`0` failed requests**
+- Loaded fonts: `Kufam` (`loaded`); `RawasiTitle` (`error`); `RawasiSans` (`error`); `plex` 300/400/600/700 (`unloaded`)
+
+### Baseline Artifacts Saved (`.qa/stage-01/`)
+- `c:\Users\Musta\Desktop\temp\basheer\Rawasi\Rawasi\.qa\stage-01\desktop-1440-above-fold.png`
+- `c:\Users\Musta\Desktop\temp\basheer\Rawasi\Rawasi\.qa\stage-01\desktop-1440-full.png`
+- `c:\Users\Musta\Desktop\temp\basheer\Rawasi\Rawasi\.qa\stage-01\mobile-390-above-fold.png`
+- `c:\Users\Musta\Desktop\temp\basheer\Rawasi\Rawasi\.qa\stage-01\mobile-390-full.png`
+- `c:\Users\Musta\Desktop\temp\basheer\Rawasi\Rawasi\.qa\stage-01\baseline-report.json`
