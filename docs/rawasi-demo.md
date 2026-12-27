@@ -256,3 +256,43 @@ npm run qa
 - `c:\Users\Musta\Desktop\temp\basheer\Rawasi\Rawasi\.qa\stage-03\mobile-390-hero.png`
 - `c:\Users\Musta\Desktop\temp\basheer\Rawasi\Rawasi\.qa\stage-03\mobile-390-gallery.png`
 - `c:\Users\Musta\Desktop\temp\basheer\Rawasi\Rawasi\.qa\stage-03\stage-03-report.json`
+
+---
+
+## 12. Checkpoint 04 Summary — Curved Gallery Horizontal Scroll (Phase 2 of `HomePortfolioStage`)
+
+**Status:** Passed (shallow concave smile arc + RTL lateral travel synced to the single Stage 03 ScrollTrigger pin; zero React re-renders per frame; zero raw color values outside `:root`; Stage 05 `.hps-card` hook untouched).
+
+### Changes Applied
+- **Single-Pin Phase 2 Timeline (`src/components/home-portfolio-stage.tsx`):**
+  - Extended the existing `.hps-stage` ScrollTrigger timeline across `"phase2-start"` (`0.42`) → `"phase2-end"` (`1.00`) via a scrubbed `phase2Proxy` tween so Phase 2 stays 100% locked to `scrub: 0.55` with zero seam at the `t = 0.42` flat handoff (for both Plan A default and hidden `?reveal=b` Plan B).
+  - Kept the 3-layer DOM strictly separate: `.hps-track` (`x` horizontal travel), `.hps-item` (`x` spacing pull, `y` concave lift, `rotation` inward tilt, `scale` framing + center focus), and `.hps-card` (`<Link>` untouched for Stage 05 elastic expansion).
+  - **Concave Arc & RTL Travel Math:**
+    - Measures resting untransformed card centers via `el.offsetLeft + el.offsetWidth / 2` (recomputed on `ResizeObserver` via rAF + `ScrollTrigger.refresh()`).
+    - `curveBlend = smoothstep(0, 0.16, p2)` eases seamlessly from the flat 4-column handoff (`p2 = 0`) into the framed concave arc (`baseScale = clamp((vh - 204) / vh, 0.70, 0.775)`, `transformOrigin: "50% 94%"`, `arcLift = min(38, vh * 0.04)`).
+    - Early intro (`p2: 0 -> 0.14`) settles project `01` (`أجدال جدة`) into the `0.58vw` focal zone; main travel (`p2: 0.14 -> 0.98`) translates `.hps-track` monotonically rightward (`+x`, `-358px -> +346px` at 1440px), sweeping `01 -> 02 -> 03 -> 04` (`أبيان نورث` at `0.42vw`) through viewport center and reversing 100% accurately on upward scroll.
+    - Per-card concave arc: `d = clamp((visualCenterX - vw/2) / (vw * 0.52), -1.6, 1.6)`, `y = -min(|d|, 1.15)^1.65 * arcLift * curveBlend`, `rot = d * -4.2 * curveBlend`, `scale = frameScale * (1 - min(|d|, 1.35) * 0.055 * curveBlend)`.
+    - Dynamic scaling for any project count: `0` projects stays in static flow mode; `1` project skips Phase 2 (`end: "+=115%"`); `>= 2` projects bounds pin distance dynamically (`+=260%` to `+=320%`, `298%` for 4 projects) with `--hps-item-basis` set to `100 / min(count, 4)%`.
+- **Progress Indicator & Curved Framing (`src/components/home-portfolio-stage.tsx`, `src/app/experience.css`):**
+  - Added tabular `01 / 04` counter + RTL hairline progress bar (`transform: scaleX(p2)` from `100% 50%`) inside `.hps-gallery-bar`, updated directly via DOM refs (zero React re-renders).
+  - Added `[data-hps-curved="true"]` framing (`--radius-photo`, `--color-border-on-dark`, and `--color-glass-edge` on `[data-active="true"]`) using semantic tokens only. Mobile `<= 768px` native horizontal snap rail and `prefers-reduced-motion: reduce` flat layout remain untouched.
+
+### Checks Run & Exact Outcomes
+| Check | Command | Outcome |
+| --- | --- | --- |
+| TypeScript | `npm run typecheck` | **EXIT 0** (`0` errors) |
+| ESLint (`src/` only) | `npx eslint src` | **EXIT 0** (`0` errors, `0` warnings) |
+| ESLint (full repo) | `npm run lint` | **EXIT 0** (`0` errors, `1150` pre-existing warnings in vendored MapLibre worker & `live.mjs`) |
+| Production build | `npm run build` | **EXIT 0** (Next.js `16.5.3` Turbopack compiled in `2.8s`, TS `3.4s`, `34/34` static pages generated) |
+| Playwright Chrome QA | `http://127.0.0.1:3104` (`channel: "chrome"`) | **EXIT 0** across Plan A (`t=0.42/0.50/0.72/0.98/reverse/release`), Plan B (`?reveal=b` at `t=0.72`), resize invariance (`1440 -> 1024 -> 1440`), `prefers-reduced-motion: reduce`, and `390×844` mobile; `0` console/page/hydration errors, `0` broken images, `0px` horizontal overflow (`1440/1024/390`), `barOverlaps=false` and `titleClips=false` across all curved states, `0` listeners left on port `3104` |
+
+### Stage 04 Artifacts Saved (`.qa/stage-04/`)
+- `c:\Users\Musta\Desktop\temp\basheer\Rawasi\Rawasi\.qa\stage-04\curve-01-handoff-flat.png`
+- `c:\Users\Musta\Desktop\temp\basheer\Rawasi\Rawasi\.qa\stage-04\curve-02-arc-start.png`
+- `c:\Users\Musta\Desktop\temp\basheer\Rawasi\Rawasi\.qa\stage-04\curve-03-arc-mid.png`
+- `c:\Users\Musta\Desktop\temp\basheer\Rawasi\Rawasi\.qa\stage-04\curve-04-arc-end.png`
+- `c:\Users\Musta\Desktop\temp\basheer\Rawasi\Rawasi\.qa\stage-04\curve-05-reverse-handoff.png`
+- `c:\Users\Musta\Desktop\temp\basheer\Rawasi\Rawasi\.qa\stage-04\curve-06-after-release.png`
+- `c:\Users\Musta\Desktop\temp\basheer\Rawasi\Rawasi\.qa\stage-04\plan-b-arc-mid.png`
+- `c:\Users\Musta\Desktop\temp\basheer\Rawasi\Rawasi\.qa\stage-04\mobile-390-rail.png`
+- `c:\Users\Musta\Desktop\temp\basheer\Rawasi\Rawasi\.qa\stage-04\stage-04-report.json`
