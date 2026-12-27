@@ -1,14 +1,13 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowUpLeft, Map } from "lucide-react";
-import { RtHero } from "@/components/retal/hero";
+import { ArrowUpLeft } from "lucide-react";
+import { HomePortfolioStage } from "@/components/home-portfolio-stage";
 import { ProjectAtlas } from "@/components/project-atlas";
 import { getCities, getProjects } from "@/lib/data/repository";
 import { SERVICES, SITE } from "@/lib/data/rawasi";
 import { media } from "@/lib/content";
 import { MediaCard } from "@/components/ui";
-import { Showcase } from "@/components/showcase";
 
 export const metadata: Metadata = {
   alternates: { canonical: "/ar" },
@@ -20,25 +19,7 @@ export default async function Home() {
   const [cities, projects] = await Promise.all([getCities(), getProjects()]);
   return (
     <>
-      <RtHero />
-      <section id="portfolio" className="frame spread">
-        <div className="spread-head">
-          <div>
-            <p className="kicker">جدة، الرياض، القصيم</p>
-            <h2>مشاريعنا</h2>
-          </div>
-          <div className="inline-actions">
-            <Link className="line-link" href="#world">
-              <Map size={20} />
-              على الخريطة
-            </Link>
-            <Link className="line-link" href="/ar/projects">
-              كل المشاريع <ArrowUpLeft size={20} />
-            </Link>
-          </div>
-        </div>
-        <Showcase />
-      </section>
+      <HomePortfolioStage projects={projects} cities={cities} />
       <section className="story-slice">
         <div className="frame">
           <div className="story-content">

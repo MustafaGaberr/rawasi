@@ -218,3 +218,41 @@ npm run qa
 - `c:\Users\Musta\Desktop\temp\basheer\Rawasi\Rawasi\.qa\stage-02\projects-1440.png`
 - `c:\Users\Musta\Desktop\temp\basheer\Rawasi\Rawasi\.qa\stage-02\ajdal-1440.png`
 - `c:\Users\Musta\Desktop\temp\basheer\Rawasi\Rawasi\.qa\stage-02\stage-02-report.json`
+
+---
+
+## 11. Checkpoint 03 Summary — Unified Hero to Projects Reveal (Plan A + Hidden `?reveal=b` Plan B)
+
+**Status:** Passed (company-wide aerial hero transitioning seamlessly into the 4-project gallery on one GSAP ScrollTrigger pin; zero raw color values outside `:root`; Stage 04 & 05 DOM/timeline slots reserved).
+
+### Changes Applied
+- **Dependency:** Installed `gsap` (`^3.15.1`) in `package.json` / `package-lock.json`; `ScrollTrigger` is registered strictly inside client `useEffect` with `gsap.matchMedia()` + `gsap.context()` full cleanup on unmount (zero Lenis, zero global wheel interception).
+- **Unified Stage (`src/components/home-portfolio-stage.tsx`, `src/app/ar/page.tsx`, `src/app/experience.css`):**
+  - Replaced `<RtHero />` and the separate homepage `<section id="portfolio">` + `<Showcase />` in `src/app/ar/page.tsx` with `<HomePortfolioStage projects={projects} cities={cities} />` (keeping server-side `getProjects()` / `getCities()` and preserving legacy files untouched for now).
+  - Removed all door leaves, villa interior, pencil sketch, storyboard controls, residential-only copy, and Abyan North attribution from the homepage opening.
+  - **Opening State (0% scroll):** Full-viewport (`100svh`, `0px` radius) `/images/rawasi-hero-aerial.jpg` (`priority`, `sizes="100vw"`) with semantic dark scrim (`--color-bg-scrim` / `--color-bg-scrim-strong`), centered company stack (`رواسي العقارية — منذ 2007`, single accessible `<h1>` using `roots.svg` / `vision.svg` masks over selectable Arabic text, 1-line company subtitle, crisp `--color-bg-surface` CTA `استكشف مشاريعنا ↖`, and `#portfolio` scroll cue).
+  - **Plan A (Default — Codrops Demo 4 principle):** Pinned ScrollTrigger (`end: "+=260%"`, `scrub: 0.55`). During Phase 1 (`0.00 -> 0.42`), the hero aerial photo contracts symmetrically via `clip-path: inset(0% 40% 0% 40%)` into a 20% central vertical strip over the illuminated boulevard (`0.04 -> 0.22`) while the 4 real project panels (`<Link href="/ar/projects/{slug}">`) glide in edge-locked from both sides (`xPercent: ±200 -> ±40`, zero blank gap). Between `0.26 -> 0.40`, the temporary center strip closes cleanly to `inset(0% 50% 0% 50%)` + `autoAlpha: 0` while the 4 real projects settle edge-to-edge (`xPercent: 0`, 25% each) and the floating header bar (`.hps-gallery-bar`, `inset-block-start: calc(76px + 20px)`, `--color-bg-scrim-strong` + blur) reveals with `مشاريعنا`, `على الخريطة` (`#world`), and `كل المشاريع ↖` (`/ar/projects`). Reverses 100% seamlessly on scroll back to top. Uses `/images/projects/palm-hills-aerial.jpg` for the Palm Hills vertical panel so all 4 cards read photographically.
+  - **Hidden Plan B (`?reveal=b`):** Read client-side inside `useEffect` (zero SSR hydration mismatch, zero public toggle UI). Swaps only Phase 1 to vertical center-line clip contraction (`inset(0% 0% 0% 0%) -> inset(50% 0% 50% 0%)`) into the exact same settled 4-project gallery at `t=0.42`.
+  - **Reduced Motion, No-JS & Mobile (`<= 768px`):** SSR renders `data-hps-mode="flow"` with the hero image, `<h1>`, and all 4 project `<Link>` anchors before JS executes. Under `prefers-reduced-motion: reduce`, renders static hero + 4-column gallery with no pinning. On `<= 768px`, renders `82svh` hero + native horizontal scroll-snap rail (`82vw` cards with next-card peek, `0px` page overflow).
+  - **Stage 04 / 05 Handoff Contract:** Phase 2 (`0.42 -> 1.00`, labels `"phase2-start"` to `"phase2-end"`) is cleanly reserved on the single ScrollTrigger timeline. 3-layer DOM structure preserved: `.hps-track` (Stage 04 horizontal travel) -> `.hps-item` (Stage 04 arc curve/rotation) -> `.hps-card` (Stage 05 elastic expansion `<Link>`).
+
+### Checks Run & Exact Outcomes
+| Check | Command | Outcome |
+| --- | --- | --- |
+| TypeScript | `npm run typecheck` | **EXIT 0** (`0` errors) |
+| ESLint (`src/` only) | `npx eslint src` | **EXIT 0** (`0` errors, `0` warnings) |
+| ESLint (full repo) | `npm run lint` | **EXIT 0** (`0` errors, `1150` pre-existing warnings in vendored MapLibre worker & `live.mjs`) |
+| Production build | `npm run build` | **EXIT 0** (Next.js `16.5.3` Turbopack compiled in `3.0s`, TS `3.6s`, `34/34` static pages generated) |
+| Playwright Chrome QA | `http://127.0.0.1:3103` (`channel: "chrome"`) | **EXIT 0** across Plan A (start/mid/settled/reverse + `#world` below pin), Plan B (`?reveal=b`), `prefers-reduced-motion: reduce`, and `390×844` mobile; `0` console/page/hydration errors, `0` broken images, `0px` horizontal overflow, `h1Count=1`, all 4 project routes `200`, `gapAfterPin=0px`; server terminated cleanly |
+
+### Stage 03 Artifacts Saved (`.qa/stage-03/`)
+- `c:\Users\Musta\Desktop\temp\basheer\Rawasi\Rawasi\.qa\stage-03\plan-a-00-start.png`
+- `c:\Users\Musta\Desktop\temp\basheer\Rawasi\Rawasi\.qa\stage-03\plan-a-mid-reveal.png`
+- `c:\Users\Musta\Desktop\temp\basheer\Rawasi\Rawasi\.qa\stage-03\plan-a-settled.png`
+- `c:\Users\Musta\Desktop\temp\basheer\Rawasi\Rawasi\.qa\stage-03\plan-a-reverse.png`
+- `c:\Users\Musta\Desktop\temp\basheer\Rawasi\Rawasi\.qa\stage-03\plan-b-mid-reveal.png`
+- `c:\Users\Musta\Desktop\temp\basheer\Rawasi\Rawasi\.qa\stage-03\plan-b-settled.png`
+- `c:\Users\Musta\Desktop\temp\basheer\Rawasi\Rawasi\.qa\stage-03\reduced-motion-1440.png`
+- `c:\Users\Musta\Desktop\temp\basheer\Rawasi\Rawasi\.qa\stage-03\mobile-390-hero.png`
+- `c:\Users\Musta\Desktop\temp\basheer\Rawasi\Rawasi\.qa\stage-03\mobile-390-gallery.png`
+- `c:\Users\Musta\Desktop\temp\basheer\Rawasi\Rawasi\.qa\stage-03\stage-03-report.json`
