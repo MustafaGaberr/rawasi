@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowDown, ArrowUpLeft, Map } from "lucide-react";
+import { ArrowUpLeft, Map } from "lucide-react";
 import { useCallback, useEffect, useRef, useState } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
@@ -10,36 +10,31 @@ import { projectHref, type City, type Project } from "@/lib/projects";
 import { dispatchProjectFocus } from "@/lib/project-events";
 
 /**
- * Unified Homepage Hero -> Projects Gallery Stage (Stages 03, 04 & 05).
+ * Unified Homepage Hero -> Projects Gallery Stage (Option A1 experiment).
  *
  * Timeline contract (desktop pinned ScrollTrigger, single owner on `.hps-stage`):
- *   - Phase 1 (0.00 -> 0.42): Hero contraction reveal into settled flat gallery.
- *       Plan A (default): Codrops Demo 4 symmetrical horizontal clip contraction into a
- *         20% central strip (t=0.22..0.26) while project panels glide in edge-to-edge
- *         from both sides, then the center strip closes cleanly to 0% by t=0.42.
- *       Plan B (?reveal=b): Codrops Demo 1 vertical clip split contraction into the exact
- *         same settled flat gallery at t=0.42.
- *   - Phase 2 (0.42 -> 1.00): Stage 04 curved horizontal scroll ("phase2-start" -> "phase2-end").
- *       Eases smoothly from the flat t=0.42 handoff into a shallow concave smile arc on
- *       `.hps-track` (x) and `.hps-item` (x spacing, y lift, inward rotation, framing scale),
- *       sweeping RTL projects 01 -> N through viewport center.
- *   - Stage 05 Elastic Interaction (on `.hps-card` inside fixed-box `.hps-item`):
+ *   - When `items.length <= 4` (current 4 projects):
+ *       Single clean scroll reveal (Plan A: Codrops Demo 4 horizontal clip contraction;
+ *       Plan B `?reveal=b`: Codrops Demo 1 vertical clip split contraction). All 4 project
+ *       cards slide in edge-to-edge and stay rock-solid at `x: 0, y: 0, rotation: 0, scale: 1`
+ *       with an explicit settled dwell window (`0.78 -> 1.00`) for Elastic Hover + alt-image
+ *       crossfade before unpinning smoothly into «عن رواسي». Zero leftward shove, zero reversal.
+ *   - When `items.length > 4` (future dynamic projects):
+ *       Same Plan A / Plan B reveal completes by `0.45`, followed by a single-direction
+ *       deterministic horizontal overflow slide driven purely on `.hps-track` (`x: maxShift * p2`)
+ *       inside `ScrollTrigger.onUpdate` — never competing with Phase 1 item transforms.
+ *   - Elastic Interaction (on `.hps-card` inside fixed-box `.hps-item`):
  *       Absolute-positioned `.hps-card` widens smoothly while immediate neighbors compress
  *       without ever mutating `.hps-item` layout width (preserving ResizeObserver & pin math).
- *       Includes scroll-pointer guard, verified alternate-image crossfade, rich Arabic overlay
- *       reveal, mobile snap-rail active tracking, and `rawasi:project-focus` city sync.
+ *       Includes scroll-pointer guard, fast scroll-collapse, verified alternate-image crossfade,
+ *       rich Arabic overlay reveal, mobile snap-rail active tracking, and `rawasi:project-focus`.
  */
 
-const PHASE1_END = 0.42;
-const PHASE1_SETTLED_PROGRESS = 0.42;
+const OVERFLOW_PHASE1_END = 0.45;
+const SETTLED_SINGLE_PROGRESS = 0.84;
 
 function clamp(value: number, min: number, max: number): number {
   return Math.min(max, Math.max(min, value));
-}
-
-function smoothstep(edge0: number, edge1: number, x: number): number {
-  const t = clamp((x - edge0) / (edge1 - edge0), 0, 1);
-  return t * t * (3 - 2 * t);
 }
 
 function pad2(n: number): string {
@@ -117,17 +112,6 @@ function elasticCardStyle(
   return { state: "receded", width: "100%", left: "50%" };
 }
 
-type GalleryGeometry = {
-  vw: number;
-  vh: number;
-  centers: number[];
-  startX: number;
-  endX: number;
-  baseScale: number;
-  arcLift: number;
-  spacingPull: number;
-};
-
 export function HomePortfolioStage({
   projects,
   cities,
@@ -154,6 +138,23 @@ export function HomePortfolioStage({
   const lastPointerPosRef = useRef<{ x: number; y: number } | null>(null);
   const lastScrollProgressRef = useRef<number>(0);
   const lastEmittedSlugRef = useRef<string | null>(null);
+  const settledProgressRef = useRef<number>(SETTLED_SINGLE_PROGRESS);
+  const scrollingTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+
+  const markScrollingBriefly = useCallback(() => {
+    const root = rootRef.current;
+    if (!root) return;
+    root.dataset.hpsScrolling = "true";
+    if (scrollingTimerRef.current !== null) {
+      clearTimeout(scrollingTimerRef.current);
+    }
+    scrollingTimerRef.current = setTimeout(() => {
+      scrollingTimerRef.current = null;
+      if (rootRef.current) {
+        delete rootRef.current.dataset.hpsScrolling;
+      }
+    }, 180);
+  }, []);
 
   const cityName = (citySlug: string) => cities.find((c) => c.slug === citySlug)?.name ?? "";
   const visibleCols = Math.min(Math.max(projects.length, 1), 4);
@@ -185,6 +186,7 @@ export function HomePortfolioStage({
       pointerMovedAfterScrollRef.current = false;
       if (expandedSourceRef.current === "pointer") {
         expandedSourceRef.current = null;
+        markScrollingBriefly();
         setExpandedIndex(null);
       }
     };
@@ -209,8 +211,12 @@ export function HomePortfolioStage({
     return () => {
       window.removeEventListener("scroll", onScroll);
       window.removeEventListener("pointermove", onPointerMove);
+      if (scrollingTimerRef.current !== null) {
+        clearTimeout(scrollingTimerRef.current);
+        scrollingTimerRef.current = null;
+      }
     };
-  }, []);
+  }, [markScrollingBriefly]);
 
   // Mobile (<= 768px) active snapped card observer (keeps native scroll-snap untouched)
   useEffect(() => {
@@ -301,10 +307,14 @@ export function HomePortfolioStage({
         const progressCount = progressCountRef.current;
         const progressFill = progressFillRef.current;
 
-        const phase2Enabled = items.length > 1;
-        const pinPercent = phase2Enabled
-          ? Math.min(320, Math.max(260, 170 + items.length * 32))
-          : 115;
+        const hasHorizontalOverflow = items.length > 4;
+        const phase1End = hasHorizontalOverflow ? OVERFLOW_PHASE1_END : 0.78;
+        const pinPercent = hasHorizontalOverflow
+          ? Math.min(300, 145 + (items.length - 4) * 42)
+          : 145;
+        settledProgressRef.current = hasHorizontalOverflow
+          ? OVERFLOW_PHASE1_END
+          : SETTLED_SINGLE_PROGRESS;
 
         // RTL visual order: first half of visible columns sit on the right; remaining on the left.
         const mid = Math.ceil(Math.min(items.length, 4) / 2);
@@ -314,52 +324,21 @@ export function HomePortfolioStage({
         // Initial inert states for keyboard / AT safety
         heroOverlay.inert = false;
         galleryBar.inert = true;
+        track.dataset.hpsCurved = "false";
 
-        const measureGeometry = (): GalleryGeometry => {
+        const measureOverflow = () => {
           const vw = stage.clientWidth || window.innerWidth;
-          const vh = stage.clientHeight || window.innerHeight;
           // offsetLeft / offsetWidth are untransformed layout coordinates (safe under active GSAP transforms)
           const centers = items.map((el) => el.offsetLeft + el.offsetWidth / 2);
-          const firstCenter = centers[0] ?? vw / 2;
-          const lastCenter = centers[centers.length - 1] ?? vw / 2;
-
-          // Keep card tops comfortably below .hps-gallery-bar (~158px) even at outer arc lift
-          const baseScale = clamp((vh - 204) / vh, 0.7, 0.775);
-          const arcLift = Math.min(38, vh * 0.04);
-
-          // Gentle inward pull when scaled so neighboring cards keep a refined ~36-44px architectural gap
-          const itemW = items[0]?.offsetWidth ?? vw / Math.min(items.length, 4);
-          const rawGap = itemW * (1 - baseScale);
-          const targetGap = clamp(vw * 0.026, 26, 40);
-          const spacingPull = Math.max(0, rawGap - targetGap);
-
-          // Effective resting centers after spacingPull is applied around the group midpoint
-          const midIdx = (items.length - 1) / 2;
-          const firstShifted = firstCenter - midIdx * spacingPull;
-          const lastShifted = lastCenter + midIdx * spacingPull;
-
-          // Start framing project 01 prominently near center-right (0.58vw) and finish project N near center-left (0.42vw)
-          const startAnchor = items.length === 2 ? vw * 0.56 : vw * 0.58;
-          const endAnchor = items.length === 2 ? vw * 0.44 : vw * 0.42;
-          const startX = startAnchor - firstShifted;
-          const endX = endAnchor - lastShifted;
-
-          return {
-            vw,
-            vh,
-            centers,
-            startX,
-            endX,
-            baseScale,
-            arcLift,
-            spacingPull,
-          };
+          const lastLeft = items[items.length - 1]?.offsetLeft ?? 0;
+          // In RTL flex row, overflow items beyond column 4 sit at negative offsetLeft;
+          // shifting .hps-track rightward (+x) reveals them cleanly in a single direction.
+          const maxShift = hasHorizontalOverflow ? Math.max(0, -lastLeft) : 0;
+          return { vw, centers, maxShift };
         };
 
-        let geo = measureGeometry();
+        let overflowGeo = measureOverflow();
         let lastActiveIndex = -1;
-        let lastCurvedState = false;
-        let lastAppliedP2 = -1;
 
         const updateProgressUI = (activeIndex: number, p2: number) => {
           if (progressFill) {
@@ -379,93 +358,36 @@ export function HomePortfolioStage({
           }
         };
 
-        const applyPhase2 = (p2Raw: number, force = false) => {
-          const p2 = clamp(p2Raw, 0, 1);
-
-          if (!phase2Enabled) {
-            return;
-          }
-          if (!force && p2 === 0 && lastAppliedP2 === 0) {
-            return;
-          }
-          lastAppliedP2 = p2;
-
-          const isCurved = p2 > 0.004;
-          if (isCurved !== lastCurvedState) {
-            track.dataset.hpsCurved = isCurved ? "true" : "false";
-            lastCurvedState = isCurved;
-          }
-
-          if (!isCurved) {
+        const applyOverflowTrack = (progress: number) => {
+          if (!hasHorizontalOverflow) {
             gsap.set(track, { x: 0 });
-            for (let i = 0; i < items.length; i++) {
-              gsap.set(items[i], {
-                x: 0,
-                y: 0,
-                rotation: 0,
-                scale: 1,
-                transformOrigin: "50% 94%",
-              });
-            }
+            return;
+          }
+          const p2 = clamp((progress - OVERFLOW_PHASE1_END) / (1 - OVERFLOW_PHASE1_END), 0, 1);
+          if (p2 <= 0) {
+            gsap.set(track, { x: 0 });
             updateProgressUI(0, 0);
             return;
           }
+          const trackX = overflowGeo.maxShift * p2;
+          gsap.set(track, { x: trackX, force3D: true });
 
-          // Smooth blend from flat Stage 03 handoff (p2=0) into concave arc (p2>=0.16)
-          const curveBlend = smoothstep(0, 0.16, p2);
-
-          // Early ease (p2: 0 -> 0.14) glides project 01 into the focal zone;
-          // main travel (p2: 0.14 -> 0.98) moves track rightward (+x) sweeping 01 -> N through center
-          const introBlend = smoothstep(0, 0.14, p2);
-          const travelProgress = clamp((p2 - 0.14) / 0.84, 0, 1);
-          const trackX = geo.startX * introBlend + (geo.endX - geo.startX) * travelProgress;
-
-          gsap.set(track, { x: trackX });
-
-          const halfVw = geo.vw / 2;
-          const normDenom = Math.max(geo.vw * 0.52, 1);
-          const midIdx = (items.length - 1) / 2;
-
+          const halfVw = overflowGeo.vw / 2;
           let closestIndex = 0;
           let closestDist = Infinity;
-
           for (let i = 0; i < items.length; i++) {
-            // In RTL, lower index sits further right; pulling toward midpoint reduces excess gap when scaled
-            const itemOffsetX = (i - midIdx) * geo.spacingPull * curveBlend;
-            const visualCenterX = geo.centers[i] + trackX + itemOffsetX;
-            const distFromCenter = visualCenterX - halfVw;
-            const absDist = Math.abs(distFromCenter);
-
+            const absDist = Math.abs(overflowGeo.centers[i] + trackX - halfVw);
             if (absDist < closestDist) {
               closestDist = absDist;
               closestIndex = i;
             }
-
-            const d = clamp(distFromCenter / normDenom, -1.6, 1.6);
-            const absD = Math.abs(d);
-
-            // Shallow concave smile arc: center card sits lowest & upright; outer cards lift & tilt inward
-            const yOffset = -Math.pow(Math.min(absD, 1.15), 1.65) * geo.arcLift * curveBlend;
-            const rot = d * -4.2 * curveBlend;
-            const focusScale = 1 - Math.min(absD, 1.35) * 0.055 * curveBlend;
-            const frameScale = 1 - (1 - geo.baseScale) * curveBlend;
-            const scale = frameScale * focusScale;
-
-            gsap.set(items[i], {
-              x: itemOffsetX,
-              y: yOffset,
-              rotation: rot,
-              scale,
-              transformOrigin: "50% 94%",
-            });
           }
-
           updateProgressUI(closestIndex, p2);
         };
 
         const syncInteractivity = (progress: number) => {
-          const heroHidden = progress > 0.14;
-          const galleryReady = progress > 0.34;
+          const heroHidden = progress > (hasHorizontalOverflow ? 0.14 : 0.24);
+          const galleryReady = progress > (hasHorizontalOverflow ? 0.38 : 0.64);
           if (heroOverlay.inert !== heroHidden) {
             heroOverlay.inert = heroHidden;
           }
@@ -474,8 +396,6 @@ export function HomePortfolioStage({
           }
         };
 
-        const phase2Proxy = { p: 0 };
-
         const tl = gsap.timeline({
           defaults: { ease: "none" },
           scrollTrigger: {
@@ -483,26 +403,27 @@ export function HomePortfolioStage({
             start: "top top",
             end: `+=${pinPercent}%`,
             pin: true,
-            scrub: 0.55,
+            scrub: 0.35,
+            fastScrollEnd: true,
             anticipatePin: 1,
             invalidateOnRefresh: true,
             onUpdate: (self) => {
               syncInteractivity(self.progress);
+              applyOverflowTrack(self.progress);
               if (Math.abs(self.progress - lastScrollProgressRef.current) > 0.0015) {
                 lastScrollProgressRef.current = self.progress;
                 pointerMovedAfterScrollRef.current = false;
                 if (expandedSourceRef.current === "pointer") {
                   expandedSourceRef.current = null;
+                  markScrollingBriefly();
                   setExpandedIndex(null);
                 }
               }
             },
             onRefresh: (self) => {
-              geo = measureGeometry();
+              overflowGeo = measureOverflow();
               syncInteractivity(self.progress);
-              if (phase2Enabled) {
-                applyPhase2(phase2Proxy.p, true);
-              }
+              applyOverflowTrack(self.progress);
             },
           },
         });
@@ -513,146 +434,232 @@ export function HomePortfolioStage({
           // Plan A (Codrops Demo 4 principle):
           // Symmetrical horizontal clip contraction to 20% central strip while side project
           // panels glide in edge-locked with zero blank gap, then center strip closes cleanly
-          // to 0% so all real Rawasi projects settle edge-to-edge.
+          // to 0% so all real Rawasi projects settle edge-to-edge and stay rock-solid.
           gsap.set(heroMedia, { clipPath: "inset(0% 0% 0% 0%)", opacity: 1, autoAlpha: 1 });
-          gsap.set(heroImgWrap, { scale: 1.04 });
+          gsap.set(heroImgWrap, { scale: 1.04, force3D: true });
           gsap.set(heroOverlay, { opacity: 1, y: 0 });
           gsap.set(galleryBar, { opacity: 0, y: -12 });
           gsap.set(cardsMeta, { opacity: 0, y: 18 });
-          gsap.set(cardImgs, { scale: 1.08 });
-          gsap.set(rightItems, { xPercent: 200 });
-          gsap.set(leftItems, { xPercent: -200 });
+          gsap.set(cardImgs, { scale: 1.08, force3D: true });
+          gsap.set(rightItems, { xPercent: 200, force3D: true });
+          gsap.set(leftItems, { xPercent: -200, force3D: true });
 
-          // 0.00 -> 0.14: Hero opening copy settles out cleanly
-          tl.to(
-            heroOverlay,
-            { opacity: 0, y: -28, duration: 0.14, ease: "power2.out" },
-            0
-          );
-
-          // 0.04 -> 0.22: Contract hero to 20% central strip; side pairs stay edge-locked
-          tl.to(
-            heroMedia,
-            { clipPath: "inset(0% 40% 0% 40%)", duration: 0.18, ease: "power2.inOut" },
-            0.04
-          );
-          tl.to(
-            heroImgWrap,
-            { scale: 1.0, duration: 0.18, ease: "power2.inOut" },
-            0.04
-          );
-          tl.to(
-            rightItems,
-            { xPercent: 40, duration: 0.18, ease: "power2.inOut" },
-            0.04
-          );
-          tl.to(
-            leftItems,
-            { xPercent: -40, duration: 0.18, ease: "power2.inOut" },
-            0.04
-          );
-
-          // 0.22 -> 0.26: Brief symmetrical hold on the 5-strip moment before closing center
-          // 0.26 -> 0.40: Close temporary center brand strip cleanly to 0%; real projects settle edge-to-edge
-          tl.to(
-            heroMedia,
-            { clipPath: "inset(0% 50% 0% 50%)", duration: 0.14, ease: "power2.inOut" },
-            0.26
-          );
-          tl.to(
-            rightItems,
-            { xPercent: 0, duration: 0.14, ease: "power2.inOut" },
-            0.26
-          );
-          tl.to(
-            leftItems,
-            { xPercent: 0, duration: 0.14, ease: "power2.inOut" },
-            0.26
-          );
-          tl.to(
-            cardImgs,
-            { scale: 1.0, duration: 0.34, ease: "power2.out" },
-            0.06
-          );
-          tl.to(
-            heroMedia,
-            { autoAlpha: 0, duration: 0.05, ease: "power1.out" },
-            0.37
-          );
+          if (!hasHorizontalOverflow) {
+            // 0.00 -> 0.24: Hero opening copy settles out cleanly
+            tl.to(
+              heroOverlay,
+              { opacity: 0, y: -28, duration: 0.24, ease: "power2.out" },
+              0
+            );
+            // 0.06 -> 0.44: Contract hero to 20% central strip; side pairs stay edge-locked
+            tl.to(
+              heroMedia,
+              { clipPath: "inset(0% 40% 0% 40%)", duration: 0.38, ease: "power2.inOut" },
+              0.06
+            );
+            tl.to(
+              heroImgWrap,
+              { scale: 1.0, duration: 0.38, ease: "power2.inOut" },
+              0.06
+            );
+            tl.to(
+              rightItems,
+              { xPercent: 40, duration: 0.38, ease: "power2.inOut" },
+              0.06
+            );
+            tl.to(
+              leftItems,
+              { xPercent: -40, duration: 0.38, ease: "power2.inOut" },
+              0.06
+            );
+            // 0.44 -> 0.50: Brief symmetrical hold on the 5-strip moment before closing center
+            // 0.50 -> 0.78: Close temporary center brand strip cleanly to 0%
+            tl.to(
+              heroMedia,
+              { clipPath: "inset(0% 50% 0% 50%)", duration: 0.28, ease: "power2.inOut" },
+              0.5
+            );
+            tl.to(
+              rightItems,
+              { xPercent: 0, duration: 0.28, ease: "power2.inOut" },
+              0.5
+            );
+            tl.to(
+              leftItems,
+              { xPercent: 0, duration: 0.28, ease: "power2.inOut" },
+              0.5
+            );
+            tl.to(
+              cardImgs,
+              { scale: 1.0, duration: 0.7, ease: "power2.out" },
+              0.08
+            );
+            tl.to(
+              heroMedia,
+              { autoAlpha: 0, duration: 0.05, ease: "power1.out" },
+              0.73
+            );
+          } else {
+            // Overflow mode (>4 projects): same Plan A reveal packed cleanly into 0.00 -> 0.45
+            tl.to(
+              heroOverlay,
+              { opacity: 0, y: -28, duration: 0.14, ease: "power2.out" },
+              0
+            );
+            tl.to(
+              heroMedia,
+              { clipPath: "inset(0% 40% 0% 40%)", duration: 0.2, ease: "power2.inOut" },
+              0.04
+            );
+            tl.to(
+              heroImgWrap,
+              { scale: 1.0, duration: 0.2, ease: "power2.inOut" },
+              0.04
+            );
+            tl.to(
+              rightItems,
+              { xPercent: 40, duration: 0.2, ease: "power2.inOut" },
+              0.04
+            );
+            tl.to(
+              leftItems,
+              { xPercent: -40, duration: 0.2, ease: "power2.inOut" },
+              0.04
+            );
+            tl.to(
+              heroMedia,
+              { clipPath: "inset(0% 50% 0% 50%)", duration: 0.17, ease: "power2.inOut" },
+              0.28
+            );
+            tl.to(
+              rightItems,
+              { xPercent: 0, duration: 0.17, ease: "power2.inOut" },
+              0.28
+            );
+            tl.to(
+              leftItems,
+              { xPercent: 0, duration: 0.17, ease: "power2.inOut" },
+              0.28
+            );
+            tl.to(
+              cardImgs,
+              { scale: 1.0, duration: 0.4, ease: "power2.out" },
+              0.05
+            );
+            tl.to(
+              heroMedia,
+              { autoAlpha: 0, duration: 0.05, ease: "power1.out" },
+              0.4
+            );
+          }
         } else {
           // Plan B (?reveal=b, Codrops Demo 1 principle):
           // Vertical clip contraction toward horizontal center line into the exact same
-          // settled gallery row at t=0.42.
+          // settled flat gallery row.
           gsap.set(heroMedia, { clipPath: "inset(0% 0% 0% 0%)", opacity: 1, autoAlpha: 1 });
-          gsap.set(heroImgWrap, { scale: 1.04 });
+          gsap.set(heroImgWrap, { scale: 1.04, force3D: true });
           gsap.set(heroOverlay, { opacity: 1, y: 0 });
           gsap.set(galleryBar, { opacity: 0, y: -12 });
           gsap.set(cardsMeta, { opacity: 0, y: 18 });
-          gsap.set(items, { yPercent: 6 });
-          gsap.set(cardImgs, { scale: 1.08 });
+          gsap.set(items, { yPercent: 6, force3D: true });
+          gsap.set(cardImgs, { scale: 1.08, force3D: true });
 
-          tl.to(
-            heroOverlay,
-            { opacity: 0, y: -24, duration: 0.12, ease: "power2.out" },
-            0
-          );
-          tl.to(
-            heroMedia,
-            { clipPath: "inset(50% 0% 50% 0%)", duration: 0.34, ease: "power2.inOut" },
-            0.04
-          );
-          tl.to(
-            heroImgWrap,
-            { scale: 1.1, duration: 0.34, ease: "power2.inOut" },
-            0.04
-          );
-          tl.to(
-            items,
-            { yPercent: 0, duration: 0.32, stagger: 0.02, ease: "power2.out" },
-            0.08
-          );
-          tl.to(
-            cardImgs,
-            { scale: 1.0, duration: 0.34, ease: "power2.out" },
-            0.06
-          );
-          tl.to(
-            heroMedia,
-            { autoAlpha: 0, duration: 0.05, ease: "power1.out" },
-            0.36
-          );
+          if (!hasHorizontalOverflow) {
+            tl.to(
+              heroOverlay,
+              { opacity: 0, y: -24, duration: 0.22, ease: "power2.out" },
+              0
+            );
+            tl.to(
+              heroMedia,
+              { clipPath: "inset(50% 0% 50% 0%)", duration: 0.68, ease: "power2.inOut" },
+              0.06
+            );
+            tl.to(
+              heroImgWrap,
+              { scale: 1.1, duration: 0.68, ease: "power2.inOut" },
+              0.06
+            );
+            tl.to(
+              items,
+              { yPercent: 0, duration: 0.53, stagger: 0.03, ease: "power2.out" },
+              0.12
+            );
+            tl.to(
+              cardImgs,
+              { scale: 1.0, duration: 0.66, ease: "power2.out" },
+              0.08
+            );
+            tl.to(
+              heroMedia,
+              { autoAlpha: 0, duration: 0.06, ease: "power1.out" },
+              0.7
+            );
+          } else {
+            tl.to(
+              heroOverlay,
+              { opacity: 0, y: -24, duration: 0.13, ease: "power2.out" },
+              0
+            );
+            tl.to(
+              heroMedia,
+              { clipPath: "inset(50% 0% 50% 0%)", duration: 0.39, ease: "power2.inOut" },
+              0.04
+            );
+            tl.to(
+              heroImgWrap,
+              { scale: 1.1, duration: 0.39, ease: "power2.inOut" },
+              0.04
+            );
+            tl.to(
+              items,
+              { yPercent: 0, duration: 0.24, stagger: 0.02, ease: "power2.out" },
+              0.07
+            );
+            tl.to(
+              cardImgs,
+              { scale: 1.0, duration: 0.38, ease: "power2.out" },
+              0.05
+            );
+            tl.to(
+              heroMedia,
+              { autoAlpha: 0, duration: 0.05, ease: "power1.out" },
+              0.4
+            );
+          }
         }
 
-        // 0.31 -> 0.42: Reveal project captions and floating gallery bar
-        tl.to(
-          cardsMeta,
-          { opacity: 1, y: 0, duration: 0.11, stagger: 0.015, ease: "power2.out" },
-          0.31
-        );
-        tl.to(
-          galleryBar,
-          { opacity: 1, y: 0, duration: 0.11, ease: "power2.out" },
-          0.31
-        );
-
-        // Phase 2 (0.42 -> 1.00): Stage 04 concave curved horizontal scroll synced with scrub
-        tl.addLabel("phase2-start", PHASE1_END);
-        if (phase2Enabled) {
+        // Reveal project captions and floating gallery bar cleanly inside Phase 1 end
+        if (!hasHorizontalOverflow) {
           tl.to(
-            phase2Proxy,
-            {
-              p: 1,
-              duration: 1 - PHASE1_END,
-              ease: "none",
-              onUpdate: () => applyPhase2(phase2Proxy.p),
-            },
-            PHASE1_END
+            cardsMeta,
+            { opacity: 1, y: 0, duration: 0.145, stagger: 0.025, ease: "power2.out" },
+            0.56
           );
+          tl.to(
+            galleryBar,
+            { opacity: 1, y: 0, duration: 0.22, ease: "power2.out" },
+            0.56
+          );
+          // 0.78 -> 1.00: Settled dwell window for Elastic Hover before unpinning to «عن رواسي»
+          tl.to({}, { duration: 0.22 }, 0.78);
+        } else {
+          tl.to(
+            cardsMeta,
+            { opacity: 1, y: 0, duration: 0.12, ease: "power2.out" },
+            0.33
+          );
+          tl.to(
+            galleryBar,
+            { opacity: 1, y: 0, duration: 0.12, ease: "power2.out" },
+            0.33
+          );
+          // 0.45 -> 1.00: Scroll range mapped directly to deterministic single-direction track shift
+          tl.to({}, { duration: 1 - phase1End }, phase1End);
         }
-        tl.addLabel("phase2-end", phase2Enabled ? 1.0 : PHASE1_END);
 
-        // Initialize Phase 2 resting state cleanly
-        applyPhase2(0, true);
+        // Initialize track resting state cleanly
+        applyOverflowTrack(0);
 
         // Recompute resting geometry cleanly on stage resize (debounced via rAF)
         if (typeof ResizeObserver !== "undefined") {
@@ -666,7 +673,7 @@ export function HomePortfolioStage({
             lastH = h;
             cancelAnimationFrame(resizeRaf);
             resizeRaf = requestAnimationFrame(() => {
-              geo = measureGeometry();
+              overflowGeo = measureOverflow();
               ScrollTrigger.refresh();
             });
           });
@@ -676,7 +683,7 @@ export function HomePortfolioStage({
         // If the page loaded with #portfolio hash, jump cleanly to the settled gallery row
         if (window.location.hash === "#portfolio" && tl.scrollTrigger) {
           const st = tl.scrollTrigger;
-          const targetY = st.start + (st.end - st.start) * PHASE1_SETTLED_PROGRESS;
+          const targetY = st.start + (st.end - st.start) * settledProgressRef.current;
           window.scrollTo({ top: targetY, behavior: "auto" });
         }
       }, root);
@@ -688,6 +695,7 @@ export function HomePortfolioStage({
         heroOverlay.inert = false;
         galleryBar.inert = false;
         delete track.dataset.hpsCurved;
+        delete root.dataset.hpsScrolling;
         ctx.revert();
         root.dataset.hpsMode = "flow";
       };
@@ -696,7 +704,7 @@ export function HomePortfolioStage({
     const onHashChange = () => {
       if (window.location.hash === "#portfolio" && triggerRef.current) {
         const st = triggerRef.current;
-        const targetY = st.start + (st.end - st.start) * PHASE1_SETTLED_PROGRESS;
+        const targetY = st.start + (st.end - st.start) * settledProgressRef.current;
         window.scrollTo({ top: targetY, behavior: "smooth" });
       }
     };
@@ -706,15 +714,7 @@ export function HomePortfolioStage({
       window.removeEventListener("hashchange", onHashChange);
       mm.revert();
     };
-  }, [projects.length]);
-
-  function handleJumpToPortfolio(e: React.MouseEvent<HTMLAnchorElement>) {
-    const st = triggerRef.current;
-    if (!st) return;
-    e.preventDefault();
-    const targetY = st.start + (st.end - st.start) * PHASE1_SETTLED_PROGRESS;
-    window.scrollTo({ top: targetY, behavior: "smooth" });
-  }
+  }, [projects.length, markScrollingBriefly]);
 
   function handleItemPointerEnter(index: number, e: React.PointerEvent<HTMLDivElement>) {
     if (e.pointerType !== "mouse" && e.pointerType !== "pen") return;
@@ -809,15 +809,6 @@ export function HomePortfolioStage({
                 </Link>
               </div>
             </div>
-
-            <a
-              className="hps-scroll-cue"
-              href="#portfolio"
-              onClick={handleJumpToPortfolio}
-            >
-              <span>مرّر لاستكشاف المشاريع</span>
-              <ArrowDown size={16} aria-hidden="true" />
-            </a>
           </div>
         </div>
 
@@ -829,7 +820,7 @@ export function HomePortfolioStage({
                 <span className="hps-gallery-kicker">جدة، الرياض، القصيم</span>
                 <h2>مشاريعنا</h2>
               </div>
-              {projects.length > 1 && (
+              {projects.length > 4 && (
                 <div className="hps-gallery-progress" aria-hidden="true">
                   <span ref={progressCountRef} className="hps-progress-count" dir="ltr">
                     01 / {pad2(projects.length)}

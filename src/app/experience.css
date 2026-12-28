@@ -3676,26 +3676,6 @@ html:has(dialog[open]) {
 .rt .hps-cta svg {
   transition: transform var(--duration) var(--ease);
 }
-.rt .hps-scroll-cue {
-  position: absolute;
-  inset-block-end: clamp(20px, 3.2svh, 36px);
-  inset-inline-start: 50%;
-  transform: translateX(50%);
-  display: inline-flex;
-  align-items: center;
-  gap: 10px;
-  padding: 8px 18px;
-  border-radius: var(--radius-pill);
-  background: var(--color-glass);
-  border: 1px solid var(--color-border-on-dark);
-  color: var(--color-text-inverse);
-  font-size: 14px;
-  font-weight: 500;
-  white-space: nowrap;
-}
-.rt .hps-scroll-cue svg {
-  transition: transform var(--duration) var(--ease);
-}
 
 /* Gallery layer — flow mode (reduced motion, no-JS, mobile) */
 .rt .hps-gallery {
@@ -4035,6 +4015,9 @@ html:has(dialog[open]) {
     border-color var(--duration) var(--ease),
     box-shadow 420ms var(--ease);
 }
+.rt .hps[data-hps-mode="pinned"][data-hps-scrolling="true"] .hps-card {
+  transition-duration: 160ms;
+}
 .rt .hps[data-hps-mode="pinned"] .hps-track[data-hps-curved="true"] .hps-card {
   border-radius: var(--radius-photo);
   border: 1px solid var(--color-border-on-dark);
@@ -4125,9 +4108,6 @@ html:has(dialog[open]) {
   .rt .hps-cta:hover svg {
     transform: translate(-4px, -4px);
   }
-  .rt .hps-scroll-cue:hover {
-    border-color: var(--color-glass-edge);
-  }
   .rt .hps-bar-link:hover {
     color: var(--color-text-inverse);
     text-decoration: underline;
@@ -4156,6 +4136,11 @@ html:has(dialog[open]) {
 }
 
 /* Reduced motion: show concise project summary immediately without animation or expansion jump */
+@media (min-width: 769px) {
+  .rt .hps[data-hps-mode="flow"] .hps-track {
+    flex-wrap: wrap;
+  }
+}
 @media (prefers-reduced-motion: reduce) {
   .rt .hps-card-scrim-active {
     opacity: 1;
