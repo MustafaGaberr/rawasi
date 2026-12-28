@@ -296,3 +296,42 @@ npm run qa
 - `c:\Users\Musta\Desktop\temp\basheer\Rawasi\Rawasi\.qa\stage-04\plan-b-arc-mid.png`
 - `c:\Users\Musta\Desktop\temp\basheer\Rawasi\Rawasi\.qa\stage-04\mobile-390-rail.png`
 - `c:\Users\Musta\Desktop\temp\basheer\Rawasi\Rawasi\.qa\stage-04\stage-04-report.json`
+
+---
+
+## 13. Checkpoint 05 Summary — Elastic Card Interaction & Project-to-Atlas City Sync
+
+**Status:** Passed (Elastic Gallery card expansion & neighbor compression on `.hps-card` inside fixed-box `.hps-item`; zero `ResizeObserver` / pin-spacer jumps; scroll-pointer guard; strict provenance alternate-image crossfade; rich Arabic detail overlay; `rawasi:project-focus` city sync; zero raw color values outside `:root`).
+
+### Changes Applied
+- **Project Focus Event Contract (`src/lib/project-events.ts`):**
+  - Exported `RAWASI_PROJECT_FOCUS_EVENT = "rawasi:project-focus"`, `RawasiProjectFocusDetail` (`{ citySlug, projectSlug }`), and `dispatchProjectFocus()`. Dispatched whenever a project card is hovered (past the scroll-pointer guard), keyboard-focused, clicked, or snapped active on mobile; also writes `data-last-city` on `.hps`. Stage 06 will wire `ProjectAtlas` to listen for this event.
+- **Elastic Expansion & Neighbor Compression (`src/components/home-portfolio-stage.tsx`, `src/app/experience.css`):**
+  - Applied on the existing Stage 03/04 curved gallery cards (`.hps-card` inside fixed-layout `.hps-item`), with **zero** mutation of `.hps-item` layout width (`offsetWidth` stays `360px` at 1440px, keeping `ScrollTrigger` pin-spacer height invariant at `3582px` with `0px` delta).
+  - Middle cards expand symmetrically (`width: 140%`, `left: 50%`) while immediate RTL right (`k-1`: `width: 80%`, `left: 60%`) and left (`k+1`: `width: 80%`, `left: 40%`) neighbors compress smoothly. Edge cards expand strictly inward (`01`: `width: 136%`, `left: 32%`; `04`: `width: 136%`, `left: 68%`) so neither clips past the viewport edge.
+  - Non-expanded cards recede subtly (`opacity: 0.72` on `.hps-card-media`), while the expanded card elevates (`z-index: 6`) with `--color-glass-edge` border and `--color-shadow` depth.
+  - **Scroll-Pointer Guard:** Tracks intentional `pointermove` (`>= 4px`) vs `window` `scroll` and ScrollTrigger `onUpdate` progress deltas (`> 0.0015`), and ignores pointer hovers while `galleryBar.inert === true`, eliminating flicker when cards scroll under an idle cursor.
+- **Verified Alternate-Image Crossfade & Rich Arabic Overlay (`src/components/home-portfolio-stage.tsx`, `src/app/experience.css`):**
+  - `north-industrial`: `/images/projects/north-industrial.jpg` → `/images/rawasi/projects/p3-1.jpg` (main complex entrance + fountains + signage).
+  - `palm-hills`: `/images/projects/palm-hills-aerial.jpg` → `/images/projects/palm-hills.jpg` (CAD plot grid under deepened `--color-bg-scrim-strong` active scrim).
+  - `ajdal` & `abyan-north`: single verified architectural render each → subtle `scale(1.06)` reframe (zero cross-project substitution or logos).
+  - Each card remains a single `<Link href="/ar/projects/{slug}">` (no nested anchors/buttons). On expand/focus, reveals category pill + city, bold title, concise 2-line verified `project.desc`, and `استكشف المشروع ↖`.
+  - Mobile (`<= 768px`) keeps native `scroll-snap-type: x mandatory` untouched and uses an `IntersectionObserver` (`threshold: [0.55, 0.75]`) to reveal the active snapped card's summary & emit `rawasi:project-focus`. `prefers-reduced-motion: reduce` reveals the concise summary immediately without animation or expansion jumps.
+
+### Checks Run & Exact Outcomes
+| Check | Command | Outcome |
+| --- | --- | --- |
+| TypeScript | `npm run typecheck` | **EXIT 0** (`0` errors) |
+| ESLint (`src/` only) | `npx eslint src` | **EXIT 0** (`0` errors, `0` warnings) |
+| Production build | `npm run build` | **EXIT 0** (Next.js `16.5.3` Turbopack compiled in `941ms`, TS `2.1s`, `34/34` static pages generated) |
+| Playwright Chrome QA | `http://127.0.0.1:3105` (`channel: "chrome"`) | **EXIT 0** across rest (`t=0.65`), all 4 hover states (`01..04`), keyboard Tab focus (`--color-focus-on-dark` visible ring), direct card click navigation (`/ar/projects/north-industrial` HTTP `200`), `prefers-reduced-motion: reduce`, `1024×768`, and `390×844` mobile; `pinSpacerInvariant=true` (`3582px` exact), `scrollPointerGuardBlocksIdleHover=true`, `clippedLeft=false` / `clippedRight=false` on all 4 cards, `rawasi:project-focus` verified for all 3 cities, `0` console/page/hydration errors, `0` broken images, `0px` horizontal overflow (`1440/1024/390`), `0` listeners left on port `3105` |
+
+### Stage 05 Artifacts Saved (`.qa/stage-05/`)
+- `c:\Users\Musta\Desktop\temp\basheer\Rawasi\Rawasi\.qa\stage-05\elastic-rest-1440.png`
+- `c:\Users\Musta\Desktop\temp\basheer\Rawasi\Rawasi\.qa\stage-05\elastic-hover-01-ajdal.png`
+- `c:\Users\Musta\Desktop\temp\basheer\Rawasi\Rawasi\.qa\stage-05\elastic-hover-02-north-industrial.png`
+- `c:\Users\Musta\Desktop\temp\basheer\Rawasi\Rawasi\.qa\stage-05\elastic-hover-03-palm-hills.png`
+- `c:\Users\Musta\Desktop\temp\basheer\Rawasi\Rawasi\.qa\stage-05\elastic-hover-04-abyan.png`
+- `c:\Users\Musta\Desktop\temp\basheer\Rawasi\Rawasi\.qa\stage-05\elastic-focus-keyboard.png`
+- `c:\Users\Musta\Desktop\temp\basheer\Rawasi\Rawasi\.qa\stage-05\mobile-390-active.png`
+- `c:\Users\Musta\Desktop\temp\basheer\Rawasi\Rawasi\.qa\stage-05\stage-05-report.json`
