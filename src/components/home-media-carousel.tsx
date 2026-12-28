@@ -1,10 +1,12 @@
 "use client";
 
-import { Fragment, useCallback, useRef, useState } from "react";
+import { Fragment, useCallback, useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowUpLeft, ChevronLeft, ChevronRight } from "lucide-react";
 import type { MediaRecord } from "@/lib/content";
+
+const AUTOPLAY_MS = 3000;
 
 type Props = {
   items: MediaRecord[];
@@ -24,8 +26,7 @@ function formatIndex(n: number): string {
   return String(n).padStart(2, "0");
 }
 
-function getSlotHeightPct(index: number, activeIndex: number): number {
-  const dist = Math.abs(index - activeIndex);
+function getSlotHeightPct(dist: number): number {
   if (dist === 0) return 100;
   if (dist === 1) return 78;
   if (dist === 2) return 60;
@@ -33,9 +34,8 @@ function getSlotHeightPct(index: number, activeIndex: number): number {
   return 42;
 }
 
-function getSlotFlexGrow(index: number, activeIndex: number, count: number): number {
+function getSlotFlexGrow(dist: number, count: number): number {
   if (count <= 1) return 1;
-  const dist = Math.abs(index - activeIndex);
   if (dist === 0) return 5.4;
   if (dist === 1) return 1.15;
   if (dist === 2) return 0.82;
@@ -47,29 +47,87 @@ export function HomeMediaCarousel({ items }: Props) {
   const entries = items.slice(0, 5);
   const count = entries.length;
   const [activeIndex, setActiveIndex] = useState(0);
+  const [direction, setDirection] = useState<"next" | "prev">("next");
+  const [isHovered, setIsHovered] = useState(false);
+  const [isFocused, setIsFocused] = useState(false);
+  const [isHidden, setIsHidden] = useState(false);
+  const [reducedMotion, setReducedMotion] = useState(false);
 
   const pointerStartRef = useRef<{ x: number; y: number; id: number } | null>(null);
   const didDragRef = useRef(false);
+  const remainingRef = useRef<number>(AUTOPLAY_MS);
+  const timerStartRef = useRef<number>(0);
 
   const safeIndex = count > 0 ? Math.min(activeIndex, count - 1) : 0;
+  const isPaused = isHovered || isFocused || isHidden || reducedMotion;
+
+  const resetAutoplayClock = useCallback(() => {
+    remainingRef.current = AUTOPLAY_MS;
+    timerStartRef.current = Date.now();
+  }, []);
 
   const goPrev = useCallback(() => {
     if (count <= 1) return;
+    setDirection("prev");
     setActiveIndex((prev) => (prev - 1 + count) % count);
-  }, [count]);
+    resetAutoplayClock();
+  }, [count, resetAutoplayClock]);
 
   const goNext = useCallback(() => {
     if (count <= 1) return;
+    setDirection("next");
     setActiveIndex((prev) => (prev + 1) % count);
-  }, [count]);
+    resetAutoplayClock();
+  }, [count, resetAutoplayClock]);
 
   const selectIndex = useCallback(
     (idx: number) => {
       if (idx < 0 || idx >= count) return;
+      if (idx !== safeIndex) {
+        const forwardDist = (idx - safeIndex + count) % count;
+        const backwardDist = (safeIndex - idx + count) % count;
+        setDirection(forwardDist <= backwardDist ? "next" : "prev");
+      }
       setActiveIndex(idx);
+      resetAutoplayClock();
     },
-    [count]
+    [count, safeIndex, resetAutoplayClock]
   );
+
+  useEffect(() => {
+    const mq = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const update = () => setReducedMotion(mq.matches);
+    update();
+    mq.addEventListener("change", update);
+    return () => mq.removeEventListener("change", update);
+  }, []);
+
+  useEffect(() => {
+    const onVisibility = () => setIsHidden(document.hidden);
+    onVisibility();
+    document.addEventListener("visibilitychange", onVisibility);
+    return () => document.removeEventListener("visibilitychange", onVisibility);
+  }, []);
+
+  useEffect(() => {
+    resetAutoplayClock();
+  }, [safeIndex, resetAutoplayClock]);
+
+  useEffect(() => {
+    if (count <= 1 || isPaused) return;
+    const wait = Math.max(80, remainingRef.current);
+    timerStartRef.current = Date.now();
+    const timer = window.setTimeout(() => {
+      remainingRef.current = AUTOPLAY_MS;
+      setDirection("next");
+      setActiveIndex((prev) => (prev + 1) % count);
+    }, wait);
+    return () => {
+      window.clearTimeout(timer);
+      const elapsed = Date.now() - timerStartRef.current;
+      remainingRef.current = Math.max(0, wait - elapsed);
+    };
+  }, [count, safeIndex, isPaused]);
 
   const handleKeyDown = useCallback(
     (e: React.KeyboardEvent<HTMLDivElement>) => {
@@ -134,10 +192,21 @@ export function HomeMediaCarousel({ items }: Props) {
     }
   }, []);
 
+  const handleBlur = useCallback((e: React.FocusEvent<HTMLDivElement>) => {
+    if (!e.currentTarget.contains(e.relatedTarget as Node | null)) {
+      setIsFocused(false);
+    }
+  }, []);
+
   if (count === 0) return null;
 
   const activeItem = entries[safeIndex];
   const activeExcerpt = cleanCarouselExcerpt(activeItem.summary);
+
+  // Circular symmetric offsets so the active card (offset === 0) is ALWAYS dead-center.
+  // For 5 items: [-2, -1, 0, 1, 2].
+  const halfBefore = Math.floor((count - 1) / 2);
+  const slotOffsets = Array.from({ length: count }, (_, i) => i - halfBefore);
 
   return (
     <section className="home-media" aria-labelledby="home-media-title">
@@ -158,9 +227,14 @@ export function HomeMediaCarousel({ items }: Props) {
           aria-roledescription="carousel"
           aria-label="أحدث أخبار رواسي"
           tabIndex={0}
+          data-paused={isPaused ? "true" : "false"}
           onKeyDown={handleKeyDown}
+          onMouseEnter={() => setIsHovered(true)}
+          onMouseLeave={() => setIsHovered(false)}
+          onFocus={() => setIsFocused(true)}
+          onBlur={handleBlur}
         >
-          {/* Desktop Connected Carousel (>= 960px) */}
+          {/* Desktop Connected Carousel (>= 960px) — active card permanently centered */}
           <div
             className="hmc-desktop"
             data-count={count}
@@ -169,23 +243,28 @@ export function HomeMediaCarousel({ items }: Props) {
             onPointerCancel={handlePointerCancel}
             onClickCapture={handleClickCapture}
           >
-            {entries.map((item, index) => {
-              const isActive = index === safeIndex;
-              const dist = Math.abs(index - safeIndex);
-              const heightPct = getSlotHeightPct(index, safeIndex);
-              const flexGrow = getSlotFlexGrow(index, safeIndex, count);
+            {slotOffsets.map((offset, slotPos) => {
+              const itemIndex = (safeIndex + offset + count) % count;
+              const item = entries[itemIndex];
+              const isActive = offset === 0;
+              const dist = Math.abs(offset);
+              const heightPct = getSlotHeightPct(dist);
+              const flexGrow = getSlotFlexGrow(dist, count);
               const excerpt = cleanCarouselExcerpt(item.summary);
 
               const nextBridgeHeight =
-                index < count - 1
+                slotPos < count - 1
                   ? Math.max(
-                      Math.min(heightPct, getSlotHeightPct(index + 1, safeIndex)) - 12,
+                      Math.min(
+                        heightPct,
+                        getSlotHeightPct(Math.abs(slotOffsets[slotPos + 1]))
+                      ) - 12,
                       26
                     )
                   : 0;
 
               return (
-                <Fragment key={item.id}>
+                <Fragment key={`slot-${offset}`}>
                   <div
                     className="hmc-slot"
                     data-active={isActive ? "true" : "false"}
@@ -197,7 +276,9 @@ export function HomeMediaCarousel({ items }: Props) {
                   >
                     {isActive ? (
                       <article
+                        key={item.id}
                         className="hmc-card hmc-card-active"
+                        data-dir={direction}
                         aria-current="true"
                       >
                         <div className="hmc-active-body">
@@ -235,8 +316,8 @@ export function HomeMediaCarousel({ items }: Props) {
                       <button
                         type="button"
                         className="hmc-card hmc-card-preview"
-                        onClick={() => selectIndex(index)}
-                        aria-label={`عرض الخبر ${index + 1}: ${item.title}`}
+                        onClick={() => selectIndex(itemIndex)}
+                        aria-label={`عرض الخبر ${itemIndex + 1}: ${item.title}`}
                       >
                         <span className="hmc-preview-media">
                           <Image
@@ -249,7 +330,7 @@ export function HomeMediaCarousel({ items }: Props) {
                           <span className="hmc-preview-scrim" aria-hidden="true" />
                         </span>
                         <span className="hmc-preview-num" dir="ltr">
-                          {formatIndex(index + 1)}
+                          {formatIndex(itemIndex + 1)}
                         </span>
                         {dist === 1 && (
                           <span className="hmc-preview-title">{item.title}</span>
@@ -258,7 +339,7 @@ export function HomeMediaCarousel({ items }: Props) {
                     )}
                   </div>
 
-                  {index < count - 1 && (
+                  {slotPos < count - 1 && (
                     <div
                       className="hmc-bridge"
                       style={{ height: `${nextBridgeHeight}%` }}
@@ -302,7 +383,12 @@ export function HomeMediaCarousel({ items }: Props) {
             onPointerCancel={handlePointerCancel}
             onClickCapture={handleClickCapture}
           >
-            <article className="hmc-mobile-card" aria-current="true">
+            <article
+              key={activeItem.id}
+              className="hmc-mobile-card"
+              data-dir={direction}
+              aria-current="true"
+            >
               <Link
                 href={activeItem.href}
                 className="hmc-mobile-media"
@@ -400,13 +486,20 @@ export function HomeMediaCarousel({ items }: Props) {
                       aria-label={`الانتقال إلى الخبر ${idx + 1}: ${item.title}`}
                       onClick={() => selectIndex(idx)}
                     >
-                      <span className="hmc-dot-bar" aria-hidden="true" />
+                      <span className="hmc-dot-bar" aria-hidden="true">
+                        {selected && (
+                          <span
+                            key={`fill-${safeIndex}`}
+                            className="hmc-dot-fill"
+                          />
+                        )}
+                      </span>
                     </button>
                   );
                 })}
               </div>
 
-              <div className="hmc-counter" dir="ltr" aria-live="polite">
+              <div className="hmc-counter" dir="ltr" aria-live="off">
                 <span className="hmc-counter-current">
                   {formatIndex(safeIndex + 1)}
                 </span>

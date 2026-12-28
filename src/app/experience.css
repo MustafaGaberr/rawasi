@@ -4594,14 +4594,29 @@ html:has(dialog[open]) {
 .rt .hmc-card-active {
   display: grid;
   grid-template-columns: minmax(0, 1.12fr) minmax(0, 0.92fr);
-  animation: hmc-reveal 320ms var(--ease) both;
+  animation: hmc-reveal-next 380ms var(--ease) both;
 }
-@keyframes hmc-reveal {
+.rt .hmc-card-active[data-dir="prev"] {
+  animation-name: hmc-reveal-prev;
+}
+@keyframes hmc-reveal-next {
   from {
-    opacity: 0.65;
+    opacity: 0.45;
+    transform: translateX(-18px);
   }
   to {
     opacity: 1;
+    transform: translateX(0);
+  }
+}
+@keyframes hmc-reveal-prev {
+  from {
+    opacity: 0.45;
+    transform: translateX(18px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
   }
 }
 .rt .hmc-active-body {
@@ -4823,18 +4838,39 @@ html:has(dialog[open]) {
   border-radius: var(--radius-pill);
 }
 .rt .hmc-dot-bar {
+  position: relative;
   display: block;
   width: 22px;
   height: 6px;
   border-radius: var(--radius-pill);
   background: var(--color-border-strong);
+  overflow: hidden;
   transition:
     width 320ms var(--ease),
     background-color var(--duration) var(--ease);
 }
 .rt .hmc-dot-btn[data-active="true"] .hmc-dot-bar {
   width: 44px;
+  background: var(--color-border-strong);
+}
+.rt .hmc-dot-fill {
+  position: absolute;
+  inset: 0;
+  border-radius: var(--radius-pill);
   background: var(--color-accent);
+  transform-origin: right center;
+  animation: hmc-autoplay-fill 3000ms linear forwards;
+}
+.rt .hmc-region[data-paused="true"] .hmc-dot-fill {
+  animation-play-state: paused;
+}
+@keyframes hmc-autoplay-fill {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
 }
 
 .rt .hmc-counter {
@@ -4931,6 +4967,10 @@ html:has(dialog[open]) {
     border: 1px solid var(--color-border);
     border-radius: var(--radius-card);
     overflow: hidden;
+    animation: hmc-reveal-next 360ms var(--ease) both;
+  }
+  .rt .hmc-mobile-card[data-dir="prev"] {
+    animation-name: hmc-reveal-prev;
   }
   .rt .hmc-mobile-media {
     position: relative;
@@ -5005,8 +5045,13 @@ html:has(dialog[open]) {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .rt .hmc-card-active {
+  .rt .hmc-card-active,
+  .rt .hmc-mobile-card {
     animation: none;
+  }
+  .rt .hmc-dot-fill {
+    animation: none;
+    transform: scaleX(1);
   }
 }
 
