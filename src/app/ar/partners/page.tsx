@@ -34,13 +34,13 @@ export default function Partners() {
         </div>
       </section>
       <section className="container section-space">
-        <SectionHeading
-          title="فرص الشراكة"
-          description="نعمل مع جهات تمويلية ومطورين ومستشارين لتقديم منتجات عقارية متكاملة، من الدراسة إلى التسليم."
-        />
-        <ActionLink href="/ar/contact" secondary>
-          تحدث مع فريق رواسي
-        </ActionLink>
+        <div className="inner-cta-band">
+          <SectionHeading
+            title="فرص الشراكة"
+            description="نعمل مع جهات تمويلية ومطورين ومستشارين لتقديم منتجات عقارية متكاملة، من الدراسة إلى التسليم."
+          />
+          <ActionLink href="/ar/contact">تحدث مع فريق رواسي</ActionLink>
+        </div>
       </section>
     </>
   );

@@ -82,7 +82,8 @@ export default async function Article({
         </div>
       </article>
       {related.length > 0 && (
-        <section className="container section-space">
+        <section className="container section-space article-related">
+          <h2 className="related-heading">أخبار ذات صلة</h2>
           <div className="related-grid">
             {related.map((m) => (
               <MediaCard item={m} key={m.id} />
@@ -90,7 +91,7 @@ export default async function Article({
           </div>
         </section>
       )}
-      <div className="container section-space">
+      <div className="container article-footer-nav">
         <ActionLink href="/ar/media" secondary>
           العودة إلى المركز الإعلامي
         </ActionLink>

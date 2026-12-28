@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { PageIntro } from "@/components/ui";
 
 export const metadata: Metadata = { title: "الاعتمادات" };
 
@@ -49,24 +50,27 @@ const items: { name: string; body: React.ReactNode }[] = [
     name: "الخطوط",
     body: (
       <>
-        تستخدم الواجهة KO Rubbama وKO Sans عند توفرهما على الجهاز. تشمل النسخة خط Kufam وخط IBM Plex Sans
-        Arabic بترخيص {L("https://openfontlicense.org", "SIL Open Font License 1.1")}.
+        تستخدم الواجهة خط Kufam المضمّن (ترخيص{" "}
+        {L("https://openfontlicense.org", "SIL Open Font License 1.1")}).
       </>
     ),
   },
   {
     name: "مكتبات مفتوحة المصدر",
-    body: <>{L("https://maplibre.org", "MapLibre GL JS")} وThree.js وLucide Icons وNext.js.</>,
+    body: <>{L("https://maplibre.org", "MapLibre GL JS")} وThree.js وGSAP وFramer Motion وLucide Icons وNext.js.</>,
   },
 ];
 
 export default function CreditsPage() {
   return (
-    <section className="rt-credits-page">
-      <div className="rt-wrap">
-        <h1 className="rt-h2">الاعتمادات</h1>
-        <p className="rt-lead">المصادر والتراخيص التي يعتمد عليها هذا الموقع.</p>
-        <ul>
+    <>
+      <PageIntro
+        title="الاعتمادات"
+        current="الاعتمادات"
+        description="المصادر والتراخيص التي يعتمد عليها هذا الموقع."
+      />
+      <section className="frame legal-sheet-wrap">
+        <ul className="legal-sheet">
           {items.map((it) => (
             <li key={it.name}>
               <h2>{it.name}</h2>
@@ -74,7 +78,7 @@ export default function CreditsPage() {
             </li>
           ))}
         </ul>
-      </div>
-    </section>
+      </section>
+    </>
   );
 }

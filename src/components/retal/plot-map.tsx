@@ -1,6 +1,6 @@
 "use client";
 import { memo, useCallback, useEffect, useMemo, useRef, useState } from "react";
-import { Search, Plus, Minus, Maximize2, Link2, X, Info } from "lucide-react";
+import { ArrowUpLeft, Search, Plus, Minus, Maximize2, Link2, X, Info } from "lucide-react";
 import type { PlotRecord, PlotStatus, ViewBox } from "@/lib/data/types";
 import Link from "next/link";
 import { Reveal } from "./reveal";
@@ -323,7 +323,7 @@ export function PlotMap({
               aria-label="ابحث برقم القطعة"
             />
             {query && (
-              <button onClick={() => onSearch("")} aria-label="مسح">
+              <button type="button" onClick={() => onSearch("")} aria-label="مسح">
                 <X size={14} />
               </button>
             )}
@@ -332,6 +332,7 @@ export function PlotMap({
             <div className="aj-chips" role="group" aria-label="تصفية بحسب الحالة">
               {(["all", "available", "reserved", "sold"] as const).map((s) => (
                 <button
+                  type="button"
                   key={s}
                   className={`aj-chip ${status === s ? "is-on" : ""} ${s !== "all" ? "aj-chip--" + s : ""}`}
                   onClick={() => setStatus(s)}
@@ -345,6 +346,7 @@ export function PlotMap({
           <div className="aj-chips" role="group" aria-label="نوع الاستخدام">
             {(["all", "residential", "commercial"] as const).map((t) => (
               <button
+                type="button"
                 key={t}
                 className={`aj-chip ${type === t ? "is-on" : ""}`}
                 aria-pressed={type === t}
@@ -407,13 +409,14 @@ export function PlotMap({
               )}
             </svg>
             <div className="aj-zoom">
-              <button onClick={() => zoomBy(0.7)} aria-label="تكبير">
+              <button type="button" onClick={() => zoomBy(0.7)} aria-label="تكبير">
                 <Plus size={16} />
               </button>
-              <button onClick={() => zoomBy(1.4)} aria-label="تصغير">
+              <button type="button" onClick={() => zoomBy(1.4)} aria-label="تصغير">
                 <Minus size={16} />
               </button>
               <button
+                type="button"
                 onClick={() => {
                   setAnimate(true);
                   setVb(FULL);
@@ -445,7 +448,7 @@ export function PlotMap({
           <aside className={`aj-panel ${cur ? "is-open" : ""}`} aria-live="polite">
             {cur ? (
               <>
-                <button className="aj-panel-x" onClick={() => select(null)} aria-label="إغلاق">
+                <button type="button" className="aj-panel-x" onClick={() => select(null)} aria-label="إغلاق">
                   <X size={16} />
                 </button>
                 <p className="aj-panel-k">بيانات القطعة</p>
@@ -471,7 +474,7 @@ export function PlotMap({
                   <Info size={14} />
                   <span>المساحة ورقم البلوك بيانات توضيحية غير معتمدة من رواسي.</span>
                 </p>
-                <button className="aj-share" onClick={share}>
+                <button type="button" className="aj-share" onClick={share}>
                   <Link2 size={15} />
                   انسخ رابط القطعة
                 </button>
@@ -479,7 +482,8 @@ export function PlotMap({
                   {shared}
                 </p>
                 <Link className="aj-cta-btn" href={"/ar/contact?project=ajdal&plot=" + cur.n}>
-                  استفسر عن القطعة
+                  <span>استفسر عن القطعة</span>
+                  <ArrowUpLeft size={16} aria-hidden="true" />
                 </Link>
               </>
             ) : (
@@ -493,7 +497,8 @@ export function PlotMap({
                 <div className="aj-cta">
                   <p className="aj-panel-k">هل لديك استفسار عن المشروع؟</p>
                   <Link className="aj-cta-btn" href="/ar/contact?project=ajdal">
-                    تواصل مع فريق المبيعات
+                    <span>تواصل مع فريق المبيعات</span>
+                    <ArrowUpLeft size={16} aria-hidden="true" />
                   </Link>
                 </div>
                 {SHOW_STATUS && (

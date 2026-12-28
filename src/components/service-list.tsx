@@ -29,6 +29,8 @@ export function ServiceList() {
     window.addEventListener("hashchange", reveal);
     return () => window.removeEventListener("hashchange", reveal);
   }, []);
+  const activeIndex = Math.max(0, selected);
+  const activeService = SERVICES[activeIndex];
   return (
     <section className="frame service-library">
       <div className="service-photo">
@@ -39,15 +41,20 @@ export function ServiceList() {
             key={src}
             sizes="45vw"
             fill
-            className={Math.max(0, selected) % photos.length === i ? "visible" : ""}
+            className={activeIndex % photos.length === i ? "visible" : ""}
           />
         ))}
+        <div className="service-photo-caption" aria-live="polite">
+          <span>{String(activeIndex + 1).padStart(2, "0")}</span>
+          <strong>{activeService.title}</strong>
+        </div>
       </div>
       <div>
         {SERVICES.map((s, i) => (
           <article className="service-entry" id={s.slug} key={s.slug}>
             <h2>
               <button
+                type="button"
                 aria-expanded={selected === i}
                 aria-controls={"service-" + i}
                 onClick={() => {

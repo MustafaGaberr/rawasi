@@ -15,6 +15,7 @@ export function Gallery({ images, title }: { images: string[]; title: string }) 
       <div className="photos">
         {images.map((src, i) => (
           <button
+            type="button"
             key={src}
             onClick={() => {
               setCurrent(i);
@@ -41,7 +42,7 @@ export function Gallery({ images, title }: { images: string[]; title: string }) 
           if (e.target === modal.current) modal.current?.close();
         }}
       >
-        <button className="exit-viewer" aria-label="إغلاق المعرض" onClick={() => modal.current?.close()}>
+        <button type="button" className="exit-viewer" aria-label="إغلاق المعرض" onClick={() => modal.current?.close()}>
           <X />
         </button>
         <div className="viewer-image">
@@ -53,10 +54,10 @@ export function Gallery({ images, title }: { images: string[]; title: string }) 
           </span>
           {images.length > 1 && (
             <div className="stepper">
-              <button aria-label="الصورة السابقة" onClick={() => step(-1)}>
+              <button type="button" aria-label="الصورة السابقة" onClick={() => step(-1)}>
                 <ArrowRight />
               </button>
-              <button aria-label="الصورة التالية" onClick={() => step(1)}>
+              <button type="button" aria-label="الصورة التالية" onClick={() => step(1)}>
                 <ArrowLeft />
               </button>
             </div>

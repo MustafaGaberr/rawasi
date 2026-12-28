@@ -39,7 +39,7 @@ export default function About() {
         <div className="container direction-layout">
           <div>
             <SectionHeading
-              title="رؤيتنا ومهمتنا."
+              title="رؤيتنا ومهمتنا"
               description="بوابة عقارية احترافية، وشراكة طويلة الأمد مع المجتمع."
             />
           </div>
@@ -80,11 +80,13 @@ export default function About() {
         </div>
       </section>
       <section className="container section-space">
-        <SectionHeading
-          title="تعرّف على أعمالنا"
-          description="أربعة مشاريع في جدة والرياض والقصيم، بين التطوير السكني والصناعي ومتعدد الاستخدامات."
-        />
-        <ActionLink href="/ar/projects">استكشف المشاريع</ActionLink>
+        <div className="inner-cta-band">
+          <SectionHeading
+            title="تعرّف على أعمالنا"
+            description="أربعة مشاريع في جدة والرياض والقصيم، بين التطوير السكني والصناعي ومتعدد الاستخدامات."
+          />
+          <ActionLink href="/ar/projects">استكشف المشاريع</ActionLink>
+        </div>
       </section>
     </>
   );
