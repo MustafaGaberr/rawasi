@@ -103,20 +103,17 @@ export function HomePortfolioStage({
                 trigger: heroChapter,
                 start: "top top",
                 end: "bottom top",
-                scrub: 0.25,
+                scrub: true,
                 invalidateOnRefresh: true,
               },
             });
 
-            // 0.00 -> 0.16: crisp full-bleed opening hold
-            heroTl.to({}, { duration: 0.16 }, 0);
-            // 0.16 -> 0.55: hero opening copy fades out cleanly
+            // Start immediately with scroll so the hero responds in sync with the header transition
             heroTl.to(
               heroOverlay,
-              { opacity: 0, y: -32, duration: 0.39, ease: "power2.out" },
-              0.16
+              { opacity: 0, y: -32, duration: 0.5, ease: "power1.out" },
+              0
             );
-            // 0.16 -> 1.00: hero plane scales down, tilts back gently, and rounds corners
             heroTl.to(
               heroFrame,
               {
@@ -124,15 +121,15 @@ export function HomePortfolioStage({
                 rotateX: 12,
                 borderRadius: 32,
                 yPercent: -6,
-                duration: 0.84,
-                ease: "power2.inOut",
+                duration: 1,
+                ease: "none",
               },
-              0.16
+              0
             );
             heroTl.to(
               heroImgWrap,
-              { scale: 1.12, duration: 0.84, ease: "none" },
-              0.16
+              { scale: 1.12, duration: 1, ease: "none" },
+              0
             );
           }
         }
