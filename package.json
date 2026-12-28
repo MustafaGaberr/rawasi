@@ -11,6 +11,7 @@
     "qa": "node scripts/qa.cjs"
   },
   "dependencies": {
+    "framer-motion": "^15.0.3",
     "gsap": "^3.15.1",
     "lucide-react": "^0.577.0",
     "maplibre-gl": "^6.20.0",
