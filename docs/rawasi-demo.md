@@ -403,3 +403,35 @@ npm run qa
 - `c:\Users\Musta\Desktop\temp\basheer\Rawasi\Rawasi\.qa\stage-07\media-1024.png`
 - `c:\Users\Musta\Desktop\temp\basheer\Rawasi\Rawasi\.qa\stage-07\media-390.png`
 - `c:\Users\Musta\Desktop\temp\basheer\Rawasi\Rawasi\.qa\stage-07\stage-07-report.json`
+
+---
+
+## 16. Checkpoint 08 Summary — Contact CTA (`#contact`) & Refined Footer (`RtFooter`)
+
+**Status:** Passed (monumental warm-cream Contact CTA replacing `.outreach` on `/ar`; conservative accessibility/spacing/RTL polish on shared `RtFooter` verified across `/ar` and `/ar/about`; SSR-visible & reduced-motion-safe entrance reveal; zero raw color values outside `:root`).
+
+### Changes Applied
+- **Home Contact CTA (`src/components/home-contact-cta.tsx`, `src/app/ar/page.tsx`, `src/app/experience.css`):**
+  - Replaced legacy `.outreach` on `/ar` with `<HomeContactCta />` (`id="contact"`) on full-width `--color-bg-page` cream separated from `.home-media` (`--color-bg-subtle`) by `border-block-start: 1px solid var(--color-border)` and generous desktop padding (`padding-block: clamp(88px, 10.5vw, 156px)`).
+  - Centered editorial stack (`max-width: 1000px`): teal hairline rule (`36px × 1.5px`, `--color-accent`) beside `تواصل معنا`, bold fluid 2-line Arabic `<h2>` (`clamp(34px, 5.4vw, 88px)`, `line-height: 1.24`, `--color-text-primary`, emphasizing `الخطوة التالية` via `--color-accent` + weight `900` with zero synthetic italics), supporting copy (`max-width: 58ch`, `--color-text-secondary`), primary navy pill CTA (`<Link href="/ar/contact">` `ناقش مشروعك معنا ↖`, `--radius-pill`, `--color-action-bg` → `--color-action-bg-hover` + diagonal arrow shift inside `@media (hover: hover)`), and 3 understated direct channels below (`البريد الإلكتروني`: `mailto:info@rawasi-sa.com`, `الهاتف`: `tel:+966112386090` rendered as `011 238 6090` without country code, `واتساب`: `https://api.whatsapp.com/send?phone=966112386090` + `ArrowUpLeft`), all wrapped in `<bdi dir="ltr">` with `>= 44px` tap targets.
+  - Light `IntersectionObserver` reveal arms only when the section starts below the fold (`data-reveal="armed"` → `"shown"`), guaranteeing SSR-visible fallback and immediate full visibility under `prefers-reduced-motion: reduce`.
+- **Conservative `RtFooter` Polish (`src/components/retal/footer.tsx`, `src/app/experience.css`):**
+  - Preserved deep navy (`--color-bg-inverse`) surface, all navigation, project, contact, social, legal (`/privacy`, `/terms`, `/credits`), and `أعلى الصفحة` (`#main`) links.
+  - Added `<bdi dir="ltr">` to both phone and email, `aria-hidden="true"` to decorative icons, crisp column alignment and `--color-border-on-dark` dividers, `@media (hover: hover)` teal-on-dark + underline hover states (with upward arrow shift on `أعلى الصفحة`), `--color-focus-on-dark` keyboard focus rings, and `>= 44px` tap targets across desktop and `390px` mobile.
+
+### Checks Run & Exact Outcomes
+| Check | Command | Outcome |
+| --- | --- | --- |
+| TypeScript | `npm run typecheck` | **EXIT 0** (`0` errors) |
+| ESLint (`src/` only) | `npx eslint src` | **EXIT 0** (`0` errors, `0` warnings) |
+| Production build | `npm run build` | **EXIT 0** (Next.js `16.5.3` Turbopack compiled in `1098ms`, TS `2.7s`, `34/34` static pages generated) |
+| Playwright Chrome QA | `http://127.0.0.1:3108` (`channel: "chrome"`) | **EXIT 0** across `/ar` (`1440×900`, `1024×768`, `390×844`, `prefers-reduced-motion: reduce`) and `/ar/about` (`1440×900`); verified `#contact` headline/accent (`fontStyle: "normal"`, `fontWeight: "900"`), pill CTA (`/ar/contact`), email/phone/WhatsApp hrefs, light CTA & dark footer focus rings, `>= 44px` mobile tap targets, `0` console/page/hydration errors, `0` broken visible images, `0px` horizontal overflow, `0` listeners left on port `3108` |
+
+### Stage 08 Artifacts Saved (`.qa/stage-08/`)
+- `c:\Users\Musta\Desktop\temp\basheer\Rawasi\Rawasi\.qa\stage-08\cta-1440.png`
+- `c:\Users\Musta\Desktop\temp\basheer\Rawasi\Rawasi\.qa\stage-08\footer-1440.png`
+- `c:\Users\Musta\Desktop\temp\basheer\Rawasi\Rawasi\.qa\stage-08\cta-footer-1024.png`
+- `c:\Users\Musta\Desktop\temp\basheer\Rawasi\Rawasi\.qa\stage-08\cta-390.png`
+- `c:\Users\Musta\Desktop\temp\basheer\Rawasi\Rawasi\.qa\stage-08\footer-390.png`
+- `c:\Users\Musta\Desktop\temp\basheer\Rawasi\Rawasi\.qa\stage-08\about-footer-1440.png`
+- `c:\Users\Musta\Desktop\temp\basheer\Rawasi\Rawasi\.qa\stage-08\stage-08-report.json`

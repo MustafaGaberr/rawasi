@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowUpLeft } from "lucide-react";
+import { HomeContactCta } from "@/components/home-contact-cta";
 import { HomeMediaCarousel } from "@/components/home-media-carousel";
 import { HomePortfolioStage } from "@/components/home-portfolio-stage";
 import { HomeServices } from "@/components/home-services";
@@ -50,15 +51,7 @@ export default async function Home() {
       <ProjectAtlas cities={cities} projects={projects} />
       <HomeServices services={SERVICES} />
       <HomeMediaCarousel items={media.slice(0, 5)} />
-      <section className="outreach frame" id="contact">
-        <h2>نتحدّث عن مشروعك؟</h2>
-        <a dir="ltr" href={SITE.phoneHref}>
-          {SITE.phone}
-        </a>
-        <Link href="/ar/contact" className="line-link">
-          تواصل معنا <ArrowUpLeft />
-        </Link>
-      </section>
+      <HomeContactCta />
     </>
   );
 }

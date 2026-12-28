@@ -9,8 +9,8 @@ export function RtFooter() {
     <footer className="base">
       <div className="frame">
         <div className="base-main">
-          <div>
-            <Link href="/ar">
+          <div className="base-about">
+            <Link href="/ar" className="base-brand">
               <Image
                 src="/images/rawasi-logo-white.png"
                 width={110}
@@ -40,14 +40,16 @@ export function RtFooter() {
               </Link>
             ))}
           </nav>
-          <div>
+          <div className="base-contact">
             <h2>تواصل معنا</h2>
             <a href={SITE.phoneHref}>
-              <bdi>{SITE.phone}</bdi>
+              <bdi dir="ltr">{SITE.phone}</bdi>
             </a>
-            <a href={"mailto:" + SITE.email}>{SITE.email}</a>
+            <a href={"mailto:" + SITE.email}>
+              <bdi dir="ltr">{SITE.email}</bdi>
+            </a>
             <a href={SITE.whatsappHref} target="_blank" rel="noreferrer">
-              واتساب <ArrowUpLeft size={15} />
+              واتساب <ArrowUpLeft size={15} aria-hidden="true" />
             </a>
             <Link href="/ar/contact">جميع وسائل التواصل</Link>
           </div>
@@ -56,11 +58,11 @@ export function RtFooter() {
           {SITE.socials.map((s) => (
             <a key={s.href} href={s.href} target="_blank" rel="noreferrer">
               {s.label}
-              <ArrowUpLeft size={16} />
+              <ArrowUpLeft size={16} aria-hidden="true" />
             </a>
           ))}
-          <a href="#main">
-            أعلى الصفحة <ArrowUp size={16} />
+          <a href="#main" className="base-top-link">
+            أعلى الصفحة <ArrowUp size={16} aria-hidden="true" />
           </a>
         </div>
         <div className="legal">
