@@ -71,6 +71,9 @@
   --color-night: var(--navy-900);
   --color-glass: rgba(2, 16, 44, .51);
   --color-glass-edge: rgba(255, 255, 255, .65);
+  --color-photo-scrim: rgba(12, 14, 18, 0.86);
+  --color-photo-scrim-soft: rgba(12, 14, 18, 0.34);
+  --color-photo-glass: rgba(12, 14, 18, 0.56);
   --color-shadow: rgba(2, 16, 44, .12);
   --duration-scene: 620ms;
   --duration-photo: 500ms;

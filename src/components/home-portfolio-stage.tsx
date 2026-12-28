@@ -339,31 +339,27 @@ export function HomePortfolioStage({
                   <div className="ol-scrim" aria-hidden="true" />
 
                   <div className="ol-top-meta">
-                    <span className="ol-counter" dir="ltr">
-                      {pad2(index + 1)} / {pad2(projects.length)}
+                    <span className="ol-meta-pill">
+                      <span className="ol-counter" dir="ltr">
+                        {pad2(index + 1)} / {pad2(projects.length)}
+                      </span>
+                      <span className="ol-meta-sep" aria-hidden="true" />
+                      <span className="ol-city-badge">{city}</span>
                     </span>
-                    <span className="ol-city-badge">{city}</span>
                   </div>
-
-                  <span className="ol-center-cue" aria-hidden="true">
-                    <span>استكشف المشروع</span>
-                    <ArrowUpLeft size={16} />
-                  </span>
 
                   <div className="ol-content">
                     <div className="frame ol-content-grid">
                       <div className="ol-col-id">
-                        <span className="ol-cat-pill">{project.category}</span>
+                        <span className="ol-cat-kicker">{project.category}</span>
                         <h3 className="ol-title">{project.title}</h3>
                       </div>
                       <div className="ol-col-overview">
                         <span className="ol-label">نبذة عن المشروع</span>
-                        <span className="ol-rule" aria-hidden="true" />
                         <p className="ol-overview">{project.desc}</p>
                       </div>
                       <div className="ol-col-details">
                         <span className="ol-label">التصنيف والموقع</span>
-                        <span className="ol-rule" aria-hidden="true" />
                         <p className="ol-meta-text">
                           {project.type} · {city}
                         </p>

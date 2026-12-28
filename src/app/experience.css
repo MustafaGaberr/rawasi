@@ -3794,15 +3794,14 @@ html:has(dialog[open]) {
   background:
     linear-gradient(
       to bottom,
-      var(--color-bg-scrim) 0%,
-      transparent 24%
+      var(--color-photo-scrim-soft) 0%,
+      transparent 20%
     ),
     linear-gradient(
       to top,
-      var(--color-bg-scrim-strong) 0%,
-      var(--color-bg-scrim-strong) 28%,
-      var(--color-bg-scrim) 58%,
-      transparent 100%
+      var(--color-photo-scrim) 0%,
+      var(--color-photo-scrim-soft) 42%,
+      transparent 66%
     );
 }
 .rt .ol-top-meta {
@@ -3815,63 +3814,36 @@ html:has(dialog[open]) {
   display: flex;
   align-items: center;
   justify-content: flex-start;
-  gap: 12px;
   pointer-events: none;
   will-change: transform, opacity;
 }
-.rt .ol-counter,
-.rt .ol-city-badge {
+.rt .ol-meta-pill {
   display: inline-flex;
   align-items: center;
+  gap: 12px;
   min-height: 36px;
-  padding: 4px 14px;
+  padding: 5px 16px;
   border-radius: var(--radius-pill);
-  background: var(--color-bg-scrim-strong);
+  background: var(--color-photo-glass);
   border: 1px solid var(--color-border-on-dark);
+  backdrop-filter: blur(14px);
   color: var(--color-text-inverse);
   font-size: 13px;
   font-weight: 600;
-  font-variant-numeric: tabular-nums;
-  backdrop-filter: blur(8px);
+}
+.rt .ol-meta-sep {
+  display: block;
+  width: 1px;
+  height: 14px;
+  background: var(--color-border-on-dark);
 }
 .rt .ol-counter {
+  font-variant-numeric: tabular-nums;
   letter-spacing: 0.06em;
-  color: var(--color-accent-on-dark);
-}
-.rt .ol-center-cue {
-  position: absolute;
-  left: 50%;
-  top: 46%;
-  opacity: 0;
-  transform: translate(-50%, -50%) scale(0.9);
-  z-index: 4;
-  width: 116px;
-  height: 116px;
-  border-radius: var(--radius-pill);
-  border: 1px solid var(--color-glass-edge);
-  background: var(--color-glass);
-  backdrop-filter: blur(10px);
   color: var(--color-text-inverse);
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 4px;
-  text-align: center;
-  padding: 12px;
-  font-size: 13px;
-  font-weight: 600;
-  line-height: 1.3;
-  pointer-events: none;
-  will-change: transform, opacity;
-  transition:
-    opacity 260ms var(--ease),
-    transform 320ms var(--ease),
-    border-color 320ms var(--ease),
-    background 320ms var(--ease);
 }
-.rt .ol-center-cue svg {
-  transition: transform var(--duration) var(--ease);
+.rt .ol-city-badge {
+  color: var(--color-text-inverse);
 }
 
 /* Bottom Horizontal Metadata Bar (RTL mirror of Otherlife) */
@@ -3884,9 +3856,11 @@ html:has(dialog[open]) {
 }
 .rt .ol-content-grid {
   display: grid;
-  grid-template-columns: minmax(0, 1.15fr) minmax(0, 1.55fr) minmax(0, 0.9fr) auto;
+  grid-template-columns: minmax(170px, 1.05fr) minmax(240px, 1.6fr) minmax(145px, 0.85fr) auto;
   align-items: start;
-  gap: clamp(20px, 2.8vw, 44px);
+  gap: clamp(16px, 2.2vw, 40px);
+  padding-block-start: 22px;
+  border-block-start: 1px solid var(--color-border-on-dark);
 }
 .rt .ol-col-id,
 .rt .ol-col-overview,
@@ -3895,26 +3869,30 @@ html:has(dialog[open]) {
   display: flex;
   flex-direction: column;
   align-items: flex-start;
-  gap: 10px;
+  gap: 8px;
 }
 .rt .ol-col-id {
-  align-self: end;
+  align-self: start;
 }
-.rt .ol-cat-pill {
+.rt .ol-cat-kicker {
   display: inline-flex;
   align-items: center;
-  padding: 4px 12px;
-  border-radius: var(--radius-pill);
-  background: var(--color-bg-scrim-strong);
-  border: 1px solid var(--color-border-on-dark);
-  color: var(--color-accent-on-dark);
-  font-size: 12px;
+  gap: 8px;
+  font-size: 13px;
   font-weight: 600;
   line-height: 1.4;
+  color: var(--color-accent-on-dark);
+}
+.rt .ol-cat-kicker::before {
+  content: "";
+  display: inline-block;
+  width: 18px;
+  height: 1.5px;
+  background: var(--color-accent-on-dark);
 }
 .rt .ol-title {
   font-family: var(--brand-type);
-  font-size: clamp(28px, 2.8vw, 44px);
+  font-size: clamp(26px, 2.6vw, 42px);
   font-weight: 700;
   line-height: 1.18;
   color: var(--color-text-inverse);
@@ -3923,18 +3901,12 @@ html:has(dialog[open]) {
   font-size: 12px;
   font-weight: 600;
   letter-spacing: 0.03em;
-  color: var(--color-accent-on-dark);
-}
-.rt .ol-rule {
-  display: block;
-  width: 48px;
-  height: 1px;
-  background: var(--color-border-on-dark);
+  color: var(--color-text-inverse-muted);
 }
 .rt .ol-overview {
-  font-size: clamp(14px, 1vw, 16px);
+  font-size: clamp(14px, 0.98vw, 15.5px);
   line-height: 1.7;
-  color: var(--color-text-inverse-muted);
+  color: var(--color-text-inverse);
   display: -webkit-box;
   -webkit-line-clamp: 3;
   -webkit-box-orient: vertical;
@@ -3942,13 +3914,13 @@ html:has(dialog[open]) {
   max-width: 46ch;
 }
 .rt .ol-meta-text {
-  font-size: clamp(14px, 1vw, 16px);
+  font-size: clamp(14px, 0.98vw, 15.5px);
   font-weight: 500;
   line-height: 1.65;
   color: var(--color-text-inverse);
 }
 .rt .ol-col-cta {
-  align-self: end;
+  align-self: center;
   display: flex;
   justify-content: flex-end;
 }
@@ -3957,11 +3929,12 @@ html:has(dialog[open]) {
   align-items: center;
   justify-content: center;
   gap: 10px;
-  min-height: 52px;
+  min-height: 50px;
   padding: 12px 26px;
   border-radius: var(--radius-btn);
   border: 1px solid var(--color-glass-edge);
-  background: var(--color-bg-scrim-strong);
+  background: var(--color-photo-glass);
+  backdrop-filter: blur(12px);
   color: var(--color-text-inverse);
   font-size: 14px;
   font-weight: 600;
@@ -4035,15 +4008,6 @@ html:has(dialog[open]) {
   .rt .ol-intro-map:hover {
     color: var(--color-text-primary);
   }
-  .rt .ol-card:hover .ol-center-cue {
-    opacity: 1;
-    transform: translate(-50%, -50%) scale(1);
-    border-color: var(--color-text-inverse);
-    background: var(--color-bg-scrim-strong);
-  }
-  .rt .ol-card:hover .ol-center-cue svg {
-    transform: translate(-3px, -3px);
-  }
   .rt .ol-card:hover .ol-cta-btn {
     background: var(--color-bg-surface);
     color: var(--color-text-primary);
@@ -4061,19 +4025,15 @@ html:has(dialog[open]) {
   }
 }
 
-/* Tablet breakpoint (769px..1100px): balanced 2-column metadata grid */
-@media (max-width: 1100px) and (min-width: 769px) {
+/* Narrow tablet breakpoint (769px..899px): balanced 2-column metadata grid */
+@media (max-width: 899px) and (min-width: 769px) {
   .rt .ol-content-grid {
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr);
-    gap: 20px 32px;
+    grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+    gap: 18px 28px;
   }
   .rt .ol-col-cta {
+    align-self: end;
     justify-content: flex-start;
-  }
-  .rt .ol-center-cue {
-    width: 96px;
-    height: 96px;
-    font-size: 12px;
   }
 }
 
@@ -4116,12 +4076,23 @@ html:has(dialog[open]) {
     margin-inline: auto;
     border-radius: var(--radius-card);
   }
+  .rt .ol-scrim {
+    background:
+      linear-gradient(
+        to bottom,
+        var(--color-photo-scrim-soft) 0%,
+        transparent 22%
+      ),
+      linear-gradient(
+        to top,
+        var(--color-photo-scrim) 0%,
+        var(--color-photo-scrim-soft) 62%,
+        transparent 84%
+      );
+  }
   .rt .ol-top-meta {
     inset-block-start: 18px;
     width: calc(100% - 36px);
-  }
-  .rt .ol-center-cue {
-    display: none;
   }
   .rt .ol-content {
     inset-block-end: 22px;
@@ -4130,6 +4101,7 @@ html:has(dialog[open]) {
     width: calc(100% - 36px);
     grid-template-columns: minmax(0, 1fr);
     gap: 14px;
+    padding-block-start: 16px;
   }
   .rt .ol-title {
     font-size: clamp(24px, 6.8vw, 30px);
