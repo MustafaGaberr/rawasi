@@ -3588,13 +3588,15 @@ html:has(dialog[open]) {
   align-items: center;
   justify-content: center;
   text-align: center;
-  padding-block-start: calc(var(--bar) + 28px);
-  padding-block-end: clamp(72px, 10svh, 116px);
+  padding-block-start: var(--bar);
+  padding-block-end: clamp(32px, 5svh, 56px);
 }
 .rt .ol-hero-stack {
+  width: 100%;
   display: flex;
   flex-direction: column;
   align-items: center;
+  text-align: center;
   gap: clamp(16px, 2.2vh, 26px);
   max-width: min(100%, 820px);
 }
@@ -3659,51 +3661,11 @@ html:has(dialog[open]) {
 }
 .rt .hps-subtitle {
   max-width: 68ch;
+  margin-inline: auto;
+  text-align: center;
   font-size: clamp(15px, 1.2vw, 18px);
   line-height: 1.7;
   color: var(--color-text-inverse-muted);
-}
-.rt .hps-hero-actions {
-  margin-block-start: 6px;
-}
-.rt .hps-cta {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 12px;
-  min-height: 56px;
-  padding: 12px 30px;
-  border-radius: var(--radius-btn);
-  background: var(--color-bg-surface);
-  color: var(--color-text-primary);
-  font-weight: 600;
-  font-size: clamp(15px, 1.1vw, 17px);
-  border: 1px solid var(--color-bg-surface);
-  transition: background var(--duration) var(--ease), border-color var(--duration) var(--ease);
-}
-.rt .hps-cta svg {
-  transition: transform var(--duration) var(--ease);
-}
-.rt .hps-scroll-cue {
-  position: absolute;
-  inset-block-end: clamp(20px, 3.2svh, 36px);
-  inset-inline-start: 50%;
-  transform: translateX(50%);
-  display: inline-flex;
-  align-items: center;
-  gap: 10px;
-  padding: 8px 18px;
-  border-radius: var(--radius-pill);
-  background: var(--color-glass);
-  border: 1px solid var(--color-border-on-dark);
-  color: var(--color-text-inverse);
-  font-size: 14px;
-  font-weight: 500;
-  white-space: nowrap;
-  transition: border-color var(--duration) var(--ease);
-}
-.rt .hps-scroll-cue svg {
-  transition: transform var(--duration) var(--ease);
 }
 
 /* --- Part 2: Editorial Statement Bridge --- */
@@ -3880,7 +3842,8 @@ html:has(dialog[open]) {
   position: absolute;
   left: 50%;
   top: 46%;
-  transform: translate(-50%, -50%);
+  opacity: 0;
+  transform: translate(-50%, -50%) scale(0.9);
   z-index: 4;
   width: 116px;
   height: 116px;
@@ -3902,6 +3865,7 @@ html:has(dialog[open]) {
   pointer-events: none;
   will-change: transform, opacity;
   transition:
+    opacity 260ms var(--ease),
     transform 320ms var(--ease),
     border-color 320ms var(--ease),
     background 320ms var(--ease);
@@ -3921,7 +3885,7 @@ html:has(dialog[open]) {
 .rt .ol-content-grid {
   display: grid;
   grid-template-columns: minmax(0, 1.15fr) minmax(0, 1.55fr) minmax(0, 0.9fr) auto;
-  align-items: end;
+  align-items: start;
   gap: clamp(20px, 2.8vw, 44px);
 }
 .rt .ol-col-id,
@@ -3932,6 +3896,9 @@ html:has(dialog[open]) {
   flex-direction: column;
   align-items: flex-start;
   gap: 10px;
+}
+.rt .ol-col-id {
+  align-self: end;
 }
 .rt .ol-cat-pill {
   display: inline-flex;
@@ -3981,6 +3948,7 @@ html:has(dialog[open]) {
   color: var(--color-text-inverse);
 }
 .rt .ol-col-cta {
+  align-self: end;
   display: flex;
   justify-content: flex-end;
 }
@@ -4056,16 +4024,6 @@ html:has(dialog[open]) {
 
 /* Hover states gated strictly behind @media (hover: hover) */
 @media (hover: hover) {
-  .rt .hps-cta:hover {
-    background: var(--color-bg-subtle);
-    border-color: var(--color-bg-subtle);
-  }
-  .rt .hps-cta:hover svg {
-    transform: translate(-4px, -4px);
-  }
-  .rt .hps-scroll-cue:hover {
-    border-color: var(--color-glass-edge);
-  }
   .rt .ol-intro-btn:hover {
     background: var(--color-text-primary);
     color: var(--color-text-inverse);
@@ -4078,7 +4036,8 @@ html:has(dialog[open]) {
     color: var(--color-text-primary);
   }
   .rt .ol-card:hover .ol-center-cue {
-    transform: translate(-50%, -50%) scale(1.08);
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1);
     border-color: var(--color-text-inverse);
     background: var(--color-bg-scrim-strong);
   }

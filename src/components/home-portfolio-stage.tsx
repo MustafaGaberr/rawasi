@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowDown, ArrowUpLeft, Map } from "lucide-react";
+import { ArrowUpLeft, Map } from "lucide-react";
 import { useCallback, useEffect, useRef } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
@@ -145,8 +145,7 @@ export function HomePortfolioStage({
             const mediaParallax = chapter.querySelector<HTMLElement>(".ol-media-parallax");
             const content = chapter.querySelector<HTMLElement>(".ol-content");
             const topMeta = chapter.querySelector<HTMLElement>(".ol-top-meta");
-            const centerCue = chapter.querySelector<HTMLElement>(".ol-center-cue");
-            if (!card || !mediaParallax || !content || !topMeta || !centerCue) return;
+            if (!card || !mediaParallax || !content || !topMeta) return;
 
             gsap.set(card, {
               scale: 0.9,
@@ -158,7 +157,6 @@ export function HomePortfolioStage({
             gsap.set(mediaParallax, { scale: 1.12, force3D: true });
             gsap.set(content, { opacity: 0, y: 26, force3D: true });
             gsap.set(topMeta, { opacity: 0, y: -14, force3D: true });
-            gsap.set(centerCue, { opacity: 0, scale: 0.88, force3D: true });
 
             const tl = gsap.timeline({
               scrollTrigger: {
@@ -199,11 +197,6 @@ export function HomePortfolioStage({
               { opacity: 1, y: 0, duration: 0.145, ease: "power2.out" },
               0.27
             );
-            tl.to(
-              centerCue,
-              { opacity: 1, scale: 1, duration: 0.125, ease: "power2.out" },
-              0.29
-            );
 
             // Settled full-bleed hold (0.415 -> 0.585)
             tl.to({}, { duration: 0.17 }, 0.415);
@@ -217,11 +210,6 @@ export function HomePortfolioStage({
             tl.to(
               topMeta,
               { opacity: 0, y: -12, duration: 0.12, ease: "power2.in" },
-              0.585
-            );
-            tl.to(
-              centerCue,
-              { opacity: 0, scale: 0.88, duration: 0.12, ease: "power2.in" },
               0.585
             );
             tl.to(
@@ -254,13 +242,6 @@ export function HomePortfolioStage({
       mm.revert();
     };
   }, [projects, emitProjectFocus]);
-
-  function handleJumpToPortfolio(e: React.MouseEvent<HTMLAnchorElement>) {
-    const target = portfolioRef.current;
-    if (!target) return;
-    e.preventDefault();
-    target.scrollIntoView({ behavior: "smooth", block: "start" });
-  }
 
   return (
     <section
@@ -299,21 +280,7 @@ export function HomePortfolioStage({
                   <p className="hps-subtitle">
                     تطوير واستثمار وإدارة عقارية عبر مشاريع سكنية وتجارية وصناعية في المملكة.
                   </p>
-                  <div className="hps-hero-actions">
-                    <Link className="hps-cta" href="/ar/projects">
-                      استكشف مشاريعنا <ArrowUpLeft size={20} aria-hidden="true" />
-                    </Link>
-                  </div>
                 </div>
-
-                <a
-                  className="hps-scroll-cue"
-                  href="#portfolio"
-                  onClick={handleJumpToPortfolio}
-                >
-                  <span>مرّر لاستكشاف المشاريع</span>
-                  <ArrowDown size={16} aria-hidden="true" />
-                </a>
               </div>
             </div>
           </div>
