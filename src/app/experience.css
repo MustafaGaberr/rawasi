@@ -3959,12 +3959,11 @@ html:has(dialog[open]) {
 /* Active Desktop Scroll Mode (native position: sticky — zero GSAP pin: true!) */
 .rt .ol-showcase[data-ol-motion="active"] .ol-hero-chapter {
   position: relative;
-  height: 118svh;
+  height: 100svh;
 }
 .rt .ol-showcase[data-ol-motion="active"] .ol-hero-sticky {
-  position: sticky;
-  top: 0;
-  height: 100svh;
+  position: relative;
+  height: 100%;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -5298,5 +5297,1066 @@ html:has(dialog[open]) {
   .rt .base .legal a:first-of-type,
   .rt .base .socials a:last-child {
     margin-inline-start: 0;
+  }
+}
+
+
+/* ==========================================================================
+   Restored Retal-style 3D Globe -> Inline CityMap (.gl / .cm)
+   Tokens only — zero raw hex/rgb/hsl/named colors outside :root.
+   ========================================================================== */
+.rt .gl {
+  position: relative;
+  height: 100svh;
+  min-height: 640px;
+  padding: 0;
+  background: var(--color-atlas-depth);
+  color: var(--color-text-primary);
+  overflow: hidden;
+  scroll-margin-top: -115px;
+}
+.rt .gl-frame {
+  position: absolute;
+  inset: 0;
+  display: block;
+}
+.rt .gl-stage {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse at 50% 50%, var(--color-atlas) 0%, var(--color-atlas-depth) 80%);
+}
+.rt .gl-stage::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 280px;
+  z-index: 5;
+  pointer-events: none;
+  background: linear-gradient(
+    180deg,
+    var(--color-photo-scrim) 0%,
+    var(--color-photo-scrim-soft) 52%,
+    transparent 100%
+  );
+}
+.rt .gl-canvas-wrap {
+  position: absolute;
+  inset: 0;
+}
+.rt .gl-canvas {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+/* Header overlay (clears fixed top navbar, hides cleanly during CityMap) */
+.rt .gl-head {
+  position: absolute;
+  z-index: 6;
+  top: calc(var(--bar) + 18px);
+  inset-inline-start: var(--gutter);
+  max-width: min(560px, 76%);
+  pointer-events: none;
+  transition: opacity 320ms var(--ease), transform 320ms var(--ease);
+}
+.rt .gl-head > * {
+  pointer-events: auto;
+}
+.rt .gl-head.is-hidden {
+  opacity: 0;
+  transform: translateY(-12px);
+  pointer-events: none;
+}
+.rt .gl-head.is-hidden > * {
+  pointer-events: none;
+}
+.rt .gl-kicker {
+  font-size: clamp(13px, 1vw, 15px);
+  font-weight: 600;
+  color: var(--color-accent-on-dark);
+  margin: 0 0 8px;
+}
+.rt .gl-title {
+  font-family: var(--brand-type);
+  font-size: clamp(30px, 3.2vw, 50px);
+  font-weight: 700;
+  line-height: 1.24;
+  color: var(--color-text-inverse);
+  margin: 0 0 18px;
+}
+.rt .gl-burger {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 46px;
+  padding: 8px 18px 8px 10px;
+  border: 1px solid var(--color-border-on-dark);
+  border-radius: var(--radius-pill);
+  background: var(--color-gl-surface);
+  color: var(--color-text-primary);
+  font-family: var(--font-arabic), sans-serif;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  box-shadow: 0 8px 24px var(--color-shadow);
+  transition:
+    transform var(--duration) var(--ease),
+    opacity var(--duration) var(--ease),
+    background var(--duration) var(--ease),
+    color var(--duration) var(--ease);
+}
+.rt .gl-burger b {
+  min-width: 26px;
+  height: 26px;
+  border-radius: var(--radius-pill);
+  background: var(--color-bg-inverse);
+  color: var(--color-text-inverse);
+  display: grid;
+  place-items: center;
+  font-size: 12px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+.rt .gl-burger.is-hidden {
+  opacity: 0;
+  pointer-events: none;
+  transform: translateX(24px);
+}
+
+/* Loading ring */
+.rt .gl-loader {
+  position: absolute;
+  inset: 0;
+  z-index: 6;
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: 14px;
+  background: radial-gradient(ellipse at 50% 50%, var(--color-atlas) 0%, var(--color-atlas-depth) 80%);
+  color: var(--color-text-inverse-muted);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 600ms var(--ease);
+}
+.rt .gl-loader.is-on {
+  opacity: 1;
+  pointer-events: auto;
+}
+.rt .gl-loader p {
+  margin: 0;
+  font-size: 14px;
+}
+.rt .gl-ring {
+  position: relative;
+  width: 84px;
+  height: 84px;
+  display: grid;
+  place-items: center;
+}
+.rt .gl-ring svg {
+  position: absolute;
+  inset: 0;
+  transform: rotate(-90deg);
+}
+.rt .gl-ring-bg {
+  fill: none;
+  stroke: var(--color-border-on-dark);
+  stroke-width: 3;
+}
+.rt .gl-ring-fg {
+  fill: none;
+  stroke: var(--color-accent-on-dark);
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-dasharray: 276;
+  transition: stroke-dashoffset var(--duration) var(--ease);
+}
+.rt .gl-ring span {
+  font-weight: 600;
+  font-size: 15px;
+  color: var(--color-text-inverse);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Projected SVG provinces & pulsing pins */
+.rt .gl-ov {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 4;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 800ms var(--ease);
+}
+.rt .gl-ov.is-on {
+  opacity: 1;
+  pointer-events: auto;
+}
+.rt .gl-ov.is-flat {
+  inset: calc(var(--bar) + 20px) 24px 86px;
+  width: calc(100% - 48px);
+  height: calc(100% - var(--bar) - 106px);
+}
+.rt .gl-prov {
+  fill: var(--color-gl-prov);
+  stroke: var(--color-glass-edge);
+  stroke-width: 1.2;
+  stroke-dasharray: 5 4;
+  stroke-linejoin: round;
+  cursor: pointer;
+  transition: fill var(--duration) var(--ease), stroke var(--duration) var(--ease);
+}
+.rt .gl-prov.has {
+  fill: var(--color-gl-prov-has);
+}
+.rt .gl-prov.is-hover,
+.rt .gl-prov.is-sel {
+  fill: var(--color-gl-prov-active);
+  stroke: var(--color-text-inverse);
+  stroke-width: 2;
+  stroke-dasharray: none;
+}
+.rt .gl-plabel {
+  pointer-events: none;
+}
+.rt .gl-pill rect {
+  fill: var(--color-gl-surface);
+  filter: drop-shadow(0 2px 6px var(--color-shadow));
+}
+.rt .gl-pill text {
+  font-family: var(--font-arabic), sans-serif;
+  font-size: 13px;
+  font-weight: 600;
+  fill: var(--color-text-primary);
+}
+.rt .gl-badge {
+  fill: var(--color-bg-inverse);
+}
+.rt .gl-plabel .gl-badge-n {
+  font-size: 11px;
+  fill: var(--color-text-inverse);
+}
+.rt .gl-pin {
+  cursor: pointer;
+  outline: none;
+}
+.rt .gl-pin-c {
+  fill: var(--color-bg-inverse);
+  stroke: var(--color-text-inverse);
+  stroke-width: 2.2;
+  transition: r var(--duration) var(--ease), fill var(--duration) var(--ease);
+}
+.rt .gl-pin.is-sel .gl-pin-c,
+.rt .gl-pin:focus-visible .gl-pin-c {
+  r: 16;
+  fill: var(--color-accent);
+}
+.rt .gl-pin-n {
+  font-family: var(--font-arabic), sans-serif;
+  font-size: 13px;
+  font-weight: 700;
+  fill: var(--color-text-inverse);
+  pointer-events: none;
+}
+.rt .gl-pin-l {
+  font-family: var(--brand-type);
+  font-size: 14px;
+  font-weight: 700;
+  fill: var(--color-text-inverse);
+  paint-order: stroke;
+  stroke: var(--color-atlas-depth);
+  stroke-width: 4px;
+  stroke-linejoin: round;
+  pointer-events: none;
+}
+.rt .gl-pulse {
+  fill: none;
+  stroke: var(--color-text-inverse);
+  stroke-width: 1.6;
+  animation: gl-p 2.2s ease-out infinite;
+  transform-box: fill-box;
+  transform-origin: center;
+  pointer-events: none;
+}
+@keyframes gl-p {
+  from {
+    transform: scale(0.6);
+    opacity: 0.9;
+  }
+  to {
+    transform: scale(1.85);
+    opacity: 0;
+  }
+}
+
+/* Pill city tabs */
+.rt .gl-tabs {
+  position: absolute;
+  z-index: 8;
+  bottom: 26px;
+  inset-inline: 20px 160px;
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+  scrollbar-width: none;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 500ms var(--ease) 200ms;
+  justify-content: flex-start;
+}
+.rt .gl-tabs::-webkit-scrollbar {
+  display: none;
+}
+.rt .gl-tabs.is-on {
+  opacity: 1;
+  pointer-events: auto;
+}
+.rt .gl-tabs button {
+  flex: none;
+  min-height: 44px;
+  padding: 8px 20px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-pill);
+  background: var(--color-gl-surface);
+  color: var(--color-text-primary);
+  font-family: var(--font-arabic), sans-serif;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  box-shadow: 0 4px 14px var(--color-shadow);
+  backdrop-filter: blur(8px);
+  transition:
+    background var(--duration) var(--ease),
+    color var(--duration) var(--ease),
+    border-color var(--duration) var(--ease);
+}
+.rt .gl-tabs button.is-on {
+  background: var(--color-bg-inverse);
+  color: var(--color-text-inverse);
+  border-color: var(--color-bg-inverse);
+}
+
+/* Return-to-Saudi mini-map button */
+.rt .gl-mini {
+  position: absolute;
+  z-index: 8;
+  bottom: 26px;
+  inset-inline-end: 20px;
+  width: 122px;
+  height: 76px;
+  border: 2px solid var(--color-text-inverse);
+  border-radius: var(--radius-card);
+  background: var(--color-bg-inverse) url("/globe/earth_1k.jpg") 62% 38% / 340% auto;
+  box-shadow: 0 6px 20px var(--color-shadow);
+  cursor: pointer;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  padding: 0;
+  overflow: hidden;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 450ms var(--ease), transform var(--duration) var(--ease);
+}
+.rt .gl-mini.is-on {
+  opacity: 1;
+  pointer-events: auto;
+}
+.rt .gl-mini span {
+  width: 100%;
+  text-align: center;
+  font-family: var(--font-arabic), sans-serif;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--color-text-inverse);
+  padding: 4px 0;
+  background: linear-gradient(transparent, var(--color-photo-scrim));
+}
+
+.rt .gl-credit {
+  position: absolute;
+  z-index: 5;
+  bottom: 6px;
+  inset-inline-start: 20px;
+  margin: 0;
+  font-size: 11px;
+  color: var(--color-text-inverse-muted);
+  opacity: 0.85;
+}
+.rt .gl-credit a {
+  color: var(--color-text-inverse);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+/* Inline CityMap container & frosted loader */
+.rt .gl-citywrap {
+  position: absolute;
+  inset: 0;
+  z-index: 7;
+  animation: gl-cm-in 750ms var(--ease) both;
+}
+@keyframes gl-cm-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+.rt .gl-cityload {
+  position: absolute;
+  inset: 0;
+  z-index: 9;
+  display: grid;
+  place-items: center;
+  background: var(--color-photo-scrim);
+  backdrop-filter: blur(14px);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity var(--duration) var(--ease);
+}
+.rt .gl-cityload.is-on {
+  opacity: 1;
+  pointer-events: auto;
+}
+.rt .gl-dots {
+  display: grid;
+  grid-template-columns: repeat(2, 14px);
+  gap: 6px;
+  animation: gl-spin 1.1s linear infinite;
+}
+.rt .gl-dots i {
+  width: 14px;
+  height: 14px;
+  border-radius: var(--radius-pill);
+  background: var(--color-text-inverse);
+}
+@keyframes gl-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* Inline CityMap controls styled with Rawasi tokens & navbar clearance */
+.rt .gl .cm,
+.rt .gl .cm-map {
+  position: relative;
+  width: 100%;
+  height: 100%;
+}
+.rt .gl .cm-map {
+  position: absolute;
+  inset: 0;
+}
+.rt .gl .cm-title {
+  position: absolute;
+  z-index: 3;
+  top: calc(var(--bar) + 14px);
+  inset-inline-start: 20px;
+  margin: 0;
+}
+.rt .gl .cm-title span {
+  display: inline-flex;
+  align-items: center;
+  min-height: 40px;
+  padding: 6px 18px;
+  border-radius: var(--radius-pill);
+  background: var(--color-gl-surface);
+  color: var(--color-text-primary);
+  font-family: var(--brand-type);
+  font-size: 16px;
+  font-weight: 700;
+  box-shadow: 0 4px 14px var(--color-shadow);
+}
+.rt .gl .cm-toggle {
+  position: absolute;
+  z-index: 3;
+  top: calc(var(--bar) + 14px);
+  inset-inline-end: 20px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 8px 18px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-pill);
+  background: var(--color-gl-surface);
+  color: var(--color-text-primary);
+  font-family: var(--font-arabic), sans-serif;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  box-shadow: 0 4px 14px var(--color-shadow);
+  transition: background var(--duration) var(--ease), color var(--duration) var(--ease);
+}
+.rt .gl .cm-toggle.is-on {
+  background: var(--color-bg-inverse);
+  color: var(--color-text-inverse);
+  border-color: var(--color-bg-inverse);
+}
+.rt .gl .cm .maplibregl-ctrl-bottom-right {
+  bottom: 112px;
+  right: 20px;
+}
+.rt .gl .cm .maplibregl-ctrl-attrib {
+  font-size: 11px;
+  color: var(--color-text-body);
+}
+.rt .gl .cm .maplibregl-ctrl-attrib a {
+  color: var(--color-text-primary);
+}
+.rt .gl .cm-mk {
+  border: 0;
+  background: none;
+  padding: 0 0 12px;
+  cursor: pointer;
+  position: relative;
+}
+.rt .gl .cm-mk span {
+  display: block;
+  padding: 8px 16px;
+  border-radius: var(--radius-btn);
+  background: var(--color-bg-surface);
+  color: var(--color-text-primary);
+  font-family: var(--brand-type);
+  font-size: 14px;
+  font-weight: 700;
+  white-space: nowrap;
+  box-shadow: 0 6px 16px var(--color-shadow);
+  transition: transform var(--duration) var(--ease);
+}
+.rt .gl .cm-mk::after {
+  content: "";
+  position: absolute;
+  bottom: 3px;
+  left: 50%;
+  width: 10px;
+  height: 10px;
+  margin-left: -5px;
+  border-radius: var(--radius-pill);
+  background: var(--color-bg-inverse);
+  border: 2px solid var(--color-bg-surface);
+}
+.rt .gl .cm-mk::before {
+  content: "";
+  position: absolute;
+  bottom: 8px;
+  left: 50%;
+  margin-left: -6px;
+  border: 6px solid transparent;
+  border-top-color: var(--color-bg-surface);
+}
+.rt .gl .cm-popup .maplibregl-popup-content {
+  padding: 0;
+  border-radius: var(--radius-card);
+  overflow: hidden;
+  box-shadow: 0 12px 32px var(--color-shadow);
+}
+.rt .gl .cm-pop-in {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px;
+  min-width: 250px;
+  background: var(--color-bg-surface);
+  font-family: var(--font-arabic), sans-serif;
+}
+.rt .gl .cm-pop-in img {
+  width: 64px;
+  height: 64px;
+  object-fit: cover;
+  border-radius: var(--radius-photo);
+  flex: none;
+}
+.rt .gl .cm-pop-in strong {
+  display: block;
+  color: var(--color-text-primary);
+  font-family: var(--brand-type);
+  font-size: 15px;
+  font-weight: 700;
+}
+.rt .gl .cm-pop-in small {
+  display: block;
+  color: var(--color-text-muted);
+  font-size: 12.5px;
+  margin: 2px 0 8px;
+}
+.rt .gl .cm-pop-in a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 32px;
+  padding: 4px 12px;
+  border-radius: var(--radius-btn);
+  background: var(--color-bg-inverse);
+  color: var(--color-text-inverse);
+  font-size: 12.5px;
+  font-weight: 600;
+  text-decoration: none;
+}
+.rt .gl .cm-pan {
+  position: absolute;
+  z-index: 4;
+  bottom: 16px;
+  inset-inline-start: 16px;
+  display: none;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 8px 16px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-pill);
+  background: var(--color-gl-surface);
+  color: var(--color-text-primary);
+  font-family: var(--font-arabic), sans-serif;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  box-shadow: 0 4px 14px var(--color-shadow);
+}
+.rt .gl .cm-pan.is-on {
+  background: var(--color-bg-inverse);
+  color: var(--color-text-inverse);
+  border-color: var(--color-bg-inverse);
+}
+.rt .gl .cm-hint {
+  position: absolute;
+  z-index: 4;
+  bottom: 68px;
+  inset-inline-start: 16px;
+  margin: 0;
+  padding: 7px 12px;
+  border-radius: var(--radius-btn);
+  background: var(--color-photo-scrim);
+  color: var(--color-text-inverse);
+  font-size: 12px;
+}
+
+/* Sliding side drawer (modern Rawasi card layout) */
+.rt .gl-panel {
+  position: absolute;
+  z-index: 10;
+  top: 0;
+  bottom: 0;
+  inset-inline-start: 0;
+  width: min(410px, 92vw);
+  padding: calc(var(--bar) + 16px) 22px 16px;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  background: var(--color-bg-surface);
+  color: var(--color-text-primary);
+  box-shadow: -16px 0 50px var(--color-shadow);
+  transform: translateX(104%);
+  visibility: hidden;
+  transition: transform 520ms var(--ease), visibility 0s 520ms;
+}
+.rt .gl-panel.is-open {
+  transform: none;
+  visibility: visible;
+  transition: transform 520ms var(--ease), visibility 0s;
+}
+.rt .gl-panel-head {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+.rt .gl-panel-head h3 {
+  flex: 1;
+  margin: 0;
+  font-family: var(--brand-type);
+  font-size: 21px;
+  font-weight: 700;
+  color: var(--color-text-primary);
+}
+.rt .gl-count {
+  min-width: 30px;
+  height: 30px;
+  border-radius: var(--radius-pill);
+  background: var(--color-bg-inverse);
+  color: var(--color-text-inverse);
+  display: grid;
+  place-items: center;
+  font-size: 13px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+.rt .gl-x {
+  width: 38px;
+  height: 38px;
+  display: grid;
+  place-items: center;
+  border: 1px solid var(--color-border-strong);
+  border-radius: var(--radius-pill);
+  background: var(--color-bg-surface);
+  color: var(--color-text-primary);
+  cursor: pointer;
+  transition:
+    background var(--duration) var(--ease),
+    color var(--duration) var(--ease),
+    transform var(--duration) var(--ease);
+}
+.rt .gl-clear {
+  align-self: flex-start;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 14px;
+  padding: 7px 14px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-pill);
+  background: var(--color-bg-subtle);
+  color: var(--color-text-primary);
+  font-family: var(--font-arabic), sans-serif;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background var(--duration) var(--ease), color var(--duration) var(--ease);
+}
+.rt .gl-list {
+  flex: 1;
+  min-height: 0;
+  overflow: auto;
+  padding-bottom: 16px;
+  scrollbar-width: thin;
+}
+.rt .gl-group {
+  margin-bottom: 20px;
+}
+.rt .gl-gk {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin: 0 0 10px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--color-text-muted);
+}
+.rt .gl-gk b {
+  margin-inline-start: auto;
+  background: var(--color-bg-subtle);
+  color: var(--color-accent);
+  padding: 1px 10px;
+  border-radius: var(--radius-pill);
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+}
+.rt .gl-empty {
+  font-size: 14px;
+  color: var(--color-text-muted);
+  line-height: 1.8;
+}
+.rt .gl-group ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 12px;
+}
+.rt .gl-group li {
+  display: grid;
+  grid-template-columns: 68px 1fr;
+  gap: 10px 14px;
+  align-items: center;
+  padding: 12px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-card);
+  background: var(--color-bg-surface);
+  opacity: 0;
+  transform: translateX(20px);
+  transition:
+    opacity 420ms var(--ease),
+    transform 420ms var(--ease),
+    border-color var(--duration) var(--ease);
+}
+.rt .gl-panel.is-open .gl-group li {
+  opacity: 1;
+  transform: none;
+}
+.rt .gl-panel.is-open .gl-group li:nth-child(1) {
+  transition-delay: 140ms;
+}
+.rt .gl-panel.is-open .gl-group li:nth-child(2) {
+  transition-delay: 220ms;
+}
+.rt .gl-panel.is-open .gl-group li:nth-child(n + 3) {
+  transition-delay: 280ms;
+}
+.rt .gl-group li img {
+  width: 68px;
+  height: 68px;
+  object-fit: cover;
+  border-radius: var(--radius-photo);
+}
+.rt .gl-group li strong {
+  display: block;
+  font-family: var(--brand-type);
+  font-size: 15.5px;
+  font-weight: 700;
+  color: var(--color-text-primary);
+}
+.rt .gl-group li > div span {
+  font-size: 13px;
+  color: var(--color-text-muted);
+}
+.rt .gl-group li .gl-go,
+.rt .gl-go {
+  grid-column: 1 / -1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 8px 16px;
+  border-radius: var(--radius-pill);
+  background: var(--color-bg-inverse);
+  color: var(--color-text-inverse);
+  font-size: 13.5px;
+  font-weight: 600;
+  text-decoration: none;
+  transition: background var(--duration) var(--ease);
+}
+.rt .gl-group li .gl-go span {
+  color: var(--color-text-inverse);
+}
+
+/* Mobile regions selector (hidden on desktop) */
+.rt .gl-regions-btn,
+.rt .gl-regions {
+  display: none;
+}
+
+.rt .gl :focus-visible {
+  outline: 3px solid var(--color-focus-on-dark);
+  outline-offset: 2px;
+}
+.rt .gl-panel :focus-visible,
+.rt .gl-tabs :focus-visible,
+.rt .gl-regions :focus-visible {
+  outline-color: var(--color-focus);
+}
+
+@media (hover: hover) {
+  .rt .gl-burger:hover {
+    background: var(--color-bg-inverse);
+    color: var(--color-text-inverse);
+    border-color: var(--color-bg-inverse);
+  }
+  .rt .gl-burger:hover b {
+    background: var(--color-bg-surface);
+    color: var(--color-text-primary);
+  }
+  .rt .gl-pin:hover .gl-pin-c {
+    r: 16;
+    fill: var(--color-accent);
+  }
+  .rt .gl-tabs button:not(.is-on):hover {
+    background: var(--color-bg-surface);
+    border-color: var(--color-bg-inverse);
+  }
+  .rt .gl-mini:hover {
+    transform: scale(1.04);
+  }
+  .rt .gl .cm-toggle:not(.is-on):hover {
+    background: var(--color-bg-surface);
+    border-color: var(--color-bg-inverse);
+  }
+  .rt .gl .cm-mk:hover span {
+    transform: scale(1.05);
+  }
+  .rt .gl-x:hover {
+    background: var(--color-bg-inverse);
+    color: var(--color-text-inverse);
+    transform: rotate(90deg);
+  }
+  .rt .gl-clear:hover {
+    background: var(--color-bg-inverse);
+    color: var(--color-text-inverse);
+  }
+  .rt .gl-group li:hover {
+    border-color: var(--color-accent);
+  }
+  .rt .gl-go:hover {
+    background: var(--color-accent);
+  }
+}
+
+@media (pointer: coarse) {
+  .rt .gl .cm-map,
+  .rt .gl .cm-map .maplibregl-canvas,
+  .rt .gl .cm-map .maplibregl-canvas-container {
+    touch-action: pan-y;
+  }
+  .rt .gl .cm-map.is-pan,
+  .rt .gl .cm-map.is-pan .maplibregl-canvas,
+  .rt .gl .cm-map.is-pan .maplibregl-canvas-container {
+    touch-action: none;
+  }
+  .rt .gl .cm-pan {
+    display: inline-flex;
+  }
+  .rt .gl .cm .maplibregl-ctrl-group button {
+    width: 42px;
+    height: 42px;
+  }
+}
+
+@media (max-width: 900px) {
+  .rt .gl {
+    height: 100svh;
+    min-height: 580px;
+    scroll-margin-top: -90px;
+  }
+  .rt .gl-head {
+    top: calc(var(--bar) + 12px);
+    inset-inline-start: 20px;
+    max-width: calc(100% - 40px);
+  }
+  .rt .gl-title {
+    font-size: clamp(24px, 7vw, 34px);
+    margin-bottom: 12px;
+  }
+  .rt .gl-tabs {
+    display: none;
+  }
+  .rt .gl-regions-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    position: absolute;
+    z-index: 8;
+    bottom: 24px;
+    inset-inline-start: 16px;
+    min-height: 44px;
+    padding: 8px 16px;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-pill);
+    background: var(--color-gl-surface);
+    color: var(--color-text-primary);
+    font-family: var(--font-arabic), sans-serif;
+    font-size: 13.5px;
+    font-weight: 600;
+    box-shadow: 0 6px 18px var(--color-shadow);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 350ms var(--ease);
+  }
+  .rt .gl-regions-btn.is-on {
+    opacity: 1;
+    pointer-events: auto;
+  }
+  .rt .gl-regions-btn b {
+    min-width: 22px;
+    height: 22px;
+    border-radius: var(--radius-pill);
+    background: var(--color-bg-inverse);
+    color: var(--color-text-inverse);
+    display: grid;
+    place-items: center;
+    font-size: 11px;
+  }
+  .rt .gl-regions {
+    flex-direction: column;
+    gap: 4px;
+    position: absolute;
+    z-index: 8;
+    bottom: 76px;
+    inset-inline-start: 16px;
+    width: min(230px, 70vw);
+    padding: 8px;
+    border-radius: var(--radius-card);
+    background: var(--color-gl-surface);
+    box-shadow: 0 14px 40px var(--color-shadow);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 260ms var(--ease);
+  }
+  .rt .gl-regions.is-open {
+    display: flex;
+    opacity: 1;
+    pointer-events: auto;
+  }
+  .rt .gl-regions button {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    width: 100%;
+    min-height: 44px;
+    padding: 8px 12px;
+    border: 0;
+    border-radius: var(--radius-btn);
+    background: transparent;
+    color: var(--color-text-primary);
+    font-family: var(--font-arabic), sans-serif;
+    font-size: 14px;
+    font-weight: 500;
+    text-align: start;
+  }
+  .rt .gl-regions button.is-on {
+    background: var(--color-bg-inverse);
+    color: var(--color-text-inverse);
+  }
+  .rt .gl-mini {
+    width: 98px;
+    height: 64px;
+    bottom: 24px;
+    inset-inline-end: 16px;
+  }
+  .rt .gl-credit {
+    display: none;
+  }
+  .rt .gl-panel {
+    top: auto;
+    bottom: 0;
+    inset-inline: 0;
+    width: 100%;
+    max-height: 56%;
+    padding: 16px 18px 14px;
+    border-radius: 18px 18px 0 0;
+    transform: translateY(102%);
+    box-shadow: 0 -16px 44px var(--color-shadow);
+  }
+  .rt .gl-panel.is-open {
+    transform: none;
+  }
+  .rt .gl-panel::before {
+    content: "";
+    display: block;
+    width: 44px;
+    height: 4px;
+    margin: -4px auto 12px;
+    border-radius: var(--radius-pill);
+    background: var(--color-border-strong);
+  }
+  .rt .gl .cm-title {
+    top: calc(var(--bar) + 12px);
+    inset-inline-start: 16px;
+  }
+  .rt .gl .cm-toggle {
+    top: calc(var(--bar) + 12px);
+    inset-inline-end: 16px;
+  }
+  .rt .gl .cm-pan {
+    top: calc(var(--bar) + 64px);
+    bottom: auto;
+    inset-inline-start: 16px;
+  }
+  .rt .gl .cm-hint {
+    top: calc(var(--bar) + 114px);
+    bottom: auto;
+    inset-inline-start: 16px;
+    max-width: calc(100% - 32px);
+  }
+  .rt .gl .cm .maplibregl-ctrl-top-left {
+    margin-top: calc(var(--bar) + 64px);
+  }
+  .rt .gl-plabel:not(.has) {
+    display: none;
+  }
+  .rt .gl-pin-l {
+    font-size: 12px;
   }
 }

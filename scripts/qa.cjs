@@ -143,16 +143,12 @@ async function ready(page) {
     await page.locator("#contact").waitFor();
     const atlas = page.locator("#world");
     await atlas.scrollIntoViewIfNeeded();
-    assert.equal(await atlas.locator(".atlas-list a").count(), 2);
-    await atlas.locator(".city-choices button").nth(1).click();
-    assert.equal(await atlas.locator(".atlas-list a").count(), 1);
-    assert.match(await atlas.locator(".atlas-list").innerText(), /صناعية الشمال/);
-    await atlas.locator(".city-choices button").last().click();
-    assert.match(await atlas.locator(".atlas-list").innerText(), /بالم هيلز/);
-    await atlas.locator(".geopin.riyadh").click();
-    await page.locator(".map-modal[open]").waitFor();
-    assert.match(await page.locator(".directions").innerText(), /صناعية الشمال/);
-    await page.locator(".modal-top button").click();
+    assert.equal(await page.locator(".map-modal").count(), 0);
+    await atlas.locator(".gl-tabs button[data-city='riyadh']").click();
+    await atlas.locator(".gl-citywrap").waitFor();
+    assert.match(await atlas.locator(".gl-panel").innerText(), /صناعية الشمال/);
+    await atlas.locator(".gl-mini").click();
+    await atlas.locator(".gl-citywrap").waitFor({ state: "detached" });
     await page.locator(".wide-nav button").click();
     await page.keyboard.press("Escape");
     assert.equal(await page.locator(".wide-nav button").getAttribute("aria-expanded"), "false");
@@ -163,8 +159,10 @@ async function ready(page) {
       reducedMotion: "reduce",
     });
     await touch.goto(base + "/ar");
-    await touch.locator(".city-choices button").nth(1).tap();
-    assert.match(await touch.locator(".atlas-list").innerText(), /صناعية الشمال/);
+    await touch.locator("#world").scrollIntoViewIfNeeded();
+    await touch.locator(".gl-regions-btn").tap();
+    await touch.locator("#gl-regions button", { hasText: "الرياض" }).tap();
+    assert.match(await touch.locator(".gl-panel").innerText(), /صناعية الشمال/);
     await touch.locator(".hamburger").tap();
     await touch.locator(".mobile-nav a[href='/ar/projects']").tap();
     await touch.waitForURL("**/ar/projects");

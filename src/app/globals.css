@@ -74,6 +74,10 @@
   --color-photo-scrim: rgba(12, 14, 18, 0.86);
   --color-photo-scrim-soft: rgba(12, 14, 18, 0.34);
   --color-photo-glass: rgba(12, 14, 18, 0.56);
+  --color-gl-prov: rgba(244, 222, 186, 0.34);
+  --color-gl-prov-has: rgba(244, 222, 186, 0.50);
+  --color-gl-prov-active: rgba(250, 236, 210, 0.74);
+  --color-gl-surface: rgba(255, 255, 255, 0.94);
   --color-shadow: rgba(2, 16, 44, .12);
   --duration-scene: 620ms;
   --duration-photo: 500ms;
