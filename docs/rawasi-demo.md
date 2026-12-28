@@ -335,3 +335,38 @@ npm run qa
 - `c:\Users\Musta\Desktop\temp\basheer\Rawasi\Rawasi\.qa\stage-05\elastic-focus-keyboard.png`
 - `c:\Users\Musta\Desktop\temp\basheer\Rawasi\Rawasi\.qa\stage-05\mobile-390-active.png`
 - `c:\Users\Musta\Desktop\temp\basheer\Rawasi\Rawasi\.qa\stage-05\stage-05-report.json`
+
+---
+
+## 14. Checkpoint 06 Summary — About Spread, Interactive `ProjectAtlas` Sync, & 4-Column Editorial Services
+
+**Status:** Passed (calm Saudi architectural editorial rhythm across About -> `ProjectAtlas` (`#world`) -> 4-column Services; Stage 05 `rawasi:project-focus` city sync wired cleanly with manual-override protection; all 10 `SERVICES` grouped and linked to `/ar/services#s1`..`#s10`; zero raw color values outside `:root`).
+
+### Changes Applied
+- **About Editorial Spread (`src/app/ar/page.tsx`, `src/app/experience.css`):**
+  - Upgraded `.story-slice` on `/ar` into a text-first RTL architectural spread (`عن رواسي` eyebrow with thin teal rule, headline `بدأنا من الرياض، ونطوّر لمستقبل المملكة`, quiet hairline-framed founding-year strip `2007` + `عام التأسيس · الرياض` with tabular numerals, factual `INTRO` copy from `src/lib/data/rawasi.ts` capped at `58ch`, and `تعرّف على رواسي ↖` linking to `/ar/about`).
+  - Paired on the left with `/images/hero.webp` framed at `4 / 3` with `--radius-photo` (`4px`) and hairline `--color-border` (zero heavy shadow, zero fabricated `STATS` counters). Stacks cleanly at `<= 768px`.
+- **Interactive `ProjectAtlas` Sync (`src/components/project-atlas.tsx`):**
+  - Preserved `ProjectAtlas`, `#world`, Three.js `OrbitalView`, Saudi province SVG, MapLibre `CityMap`, coordinates, city choices, project markers, and `.atlas-list` links 100% intact.
+  - Subscribed to `RAWASI_PROJECT_FOCUS_EVENT` (`rawasi:project-focus`) from `@/lib/project-events` and synced initial `data-last-city` from `.hps` on mount via `requestAnimationFrame` (React 19 `react-hooks/set-state-in-effect` clean). Updates active city automatically until the user manually selects a city (`.city-choices`) or opens the street map modal (`mode === "city"`).
+- **4-Column Editorial Services (`src/components/home-services.tsx`, `src/app/ar/page.tsx`, `src/app/experience.css`):**
+  - Replaced the 5-item `.service-preview` on `/ar` with `<HomeServices services={SERVICES} />` on `--color-bg-page` cream surface (`خدماتنا` / `كيف نخدم مشروعك؟` / `جميع الخدمات ↖`).
+  - Displays all 10 `SERVICES` once each in the exact verified 4-column RTL grouping (`01` دراسة الفرصة والاستثمار: `s6, s1, s5`; `02` التطوير والتنفيذ: `s2, s9`; `03` التسويق والوساطة: `s3, s10`; `04` إدارة الأصول: `s4, s7, s8`), preserving `/ar/services#<slug>` hash links, subtle teal `@media (hover: hover)` + `translate(-4px, -4px)` arrow shift, and clean multi-line wrapping for `s8` (`إنشاء وإدارة المحافظ العقارية والأوقاف الخاصة`).
+  - Responsive layout: 4 columns (`>= 1080px`), 2×2 grid (`700px–1079px`), and native accessible `<details>` disclosures (`<= 699px`) with group `01` open by default and `+`/`−` indicators (zero duplicate DOM headings).
+
+### Checks Run & Exact Outcomes
+| Check | Command | Outcome |
+| --- | --- | --- |
+| TypeScript | `npm run typecheck` | **EXIT 0** (`0` errors) |
+| ESLint (`src/` only) | `npx eslint src` | **EXIT 0** (`0` errors, `0` warnings) |
+| Production build | `npm run build` | **EXIT 0** (Next.js `16.5.3` Turbopack compiled in `1084ms`, TS `2.8s`, `34/34` static pages generated) |
+| Playwright Chrome QA | `http://127.0.0.1:3106` (`channel: "chrome"`) | **EXIT 0** across `1440×900`, `1024×768`, and `390×844`; section order verified (`HomePortfolioStage -> About -> #world -> Services`), `rawasi:project-focus` synced `riyadh` -> `/ar/projects/north-industrial`, manual `.city-choices` override held, `.geopin.riyadh` opened `dialog.map-modal[open]`, all 10 `/ar/services#s1`..`#s10` links verified, `/ar/services#s8` navigated and expanded cleanly, mobile `<details>` group `01` open by default and group `04` toggled cleanly with `0px` overflow; `0` console/page/hydration errors, `0` broken images, `0px` horizontal overflow, `0` listeners left on port `3106` |
+
+### Stage 06 Artifacts Saved (`.qa/stage-06/`)
+- `c:\Users\Musta\Desktop\temp\basheer\Rawasi\Rawasi\.qa\stage-06\about-1440.png`
+- `c:\Users\Musta\Desktop\temp\basheer\Rawasi\Rawasi\.qa\stage-06\atlas-1440.png`
+- `c:\Users\Musta\Desktop\temp\basheer\Rawasi\Rawasi\.qa\stage-06\services-1440.png`
+- `c:\Users\Musta\Desktop\temp\basheer\Rawasi\Rawasi\.qa\stage-06\services-1024.png`
+- `c:\Users\Musta\Desktop\temp\basheer\Rawasi\Rawasi\.qa\stage-06\about-390.png`
+- `c:\Users\Musta\Desktop\temp\basheer\Rawasi\Rawasi\.qa\stage-06\services-390.png`
+- `c:\Users\Musta\Desktop\temp\basheer\Rawasi\Rawasi\.qa\stage-06\stage-06-report.json`

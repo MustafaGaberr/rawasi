@@ -3,9 +3,10 @@ import Image from "next/image";
 import Link from "next/link";
 import { ArrowUpLeft } from "lucide-react";
 import { HomePortfolioStage } from "@/components/home-portfolio-stage";
+import { HomeServices } from "@/components/home-services";
 import { ProjectAtlas } from "@/components/project-atlas";
 import { getCities, getProjects } from "@/lib/data/repository";
-import { SERVICES, SITE } from "@/lib/data/rawasi";
+import { INTRO, SERVICES, SITE } from "@/lib/data/rawasi";
 import { media } from "@/lib/content";
 import { MediaCard } from "@/components/ui";
 
@@ -20,17 +21,20 @@ export default async function Home() {
   return (
     <>
       <HomePortfolioStage projects={projects} cities={cities} />
-      <section className="story-slice">
+      <section className="story-slice" aria-labelledby="home-about-title">
         <div className="frame">
           <div className="story-content">
             <p className="kicker">عن رواسي</p>
-            <h2>بدأنا من الرياض</h2>
-            <p>
-              منذ عام 2007، نطوّر الأراضي والمجمّعات السكنية والمناطق الصناعية في المملكة. نعمل مع شركائنا من
-              دراسة الموقع إلى إدارة العقار بعد تسليمه.
-            </p>
+            <h2 id="home-about-title">بدأنا من الرياض، ونطوّر لمستقبل المملكة</h2>
+            <div className="about-founded">
+              <span className="about-year" dir="ltr">
+                {SITE.founded}
+              </span>
+              <span className="about-founded-meta">عام التأسيس · الرياض</span>
+            </div>
+            <p className="about-intro">{INTRO}</p>
             <Link href="/ar/about" className="line-link">
-              تعرّف على رواسي <ArrowUpLeft />
+              تعرّف على رواسي <ArrowUpLeft size={19} aria-hidden="true" />
             </Link>
           </div>
           <div className="cut">
@@ -38,34 +42,13 @@ export default async function Home() {
               src="/images/hero.webp"
               alt="تصوّر معماري لحي سكني"
               fill
-              sizes="(max-width:760px) 100vw, 54vw"
+              sizes="(max-width:768px) 100vw, 50vw"
             />
           </div>
         </div>
       </section>
       <ProjectAtlas cities={cities} projects={projects} />
-      <section className="frame spread service-preview">
-        <div>
-          <p className="kicker">خدماتنا</p>
-          <h2>
-            من دراسة الأرض
-            <br />
-            إلى إدارة العقار
-          </h2>
-          <Link href="/ar/services" className="line-link">
-            جميع الخدمات <ArrowUpLeft />
-          </Link>
-        </div>
-        <div>
-          {SERVICES.slice(0, 5).map((s, i) => (
-            <Link key={s.slug} className="row-link" href={"/ar/services#" + s.slug}>
-              <small>0{i + 1}</small>
-              {s.title}
-              <ArrowUpLeft />
-            </Link>
-          ))}
-        </div>
-      </section>
+      <HomeServices services={SERVICES} />
       <section className="frame spread highlights">
         <div className="spread-head">
           <div>
