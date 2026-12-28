@@ -370,3 +370,36 @@ npm run qa
 - `c:\Users\Musta\Desktop\temp\basheer\Rawasi\Rawasi\.qa\stage-06\about-390.png`
 - `c:\Users\Musta\Desktop\temp\basheer\Rawasi\Rawasi\.qa\stage-06\services-390.png`
 - `c:\Users\Musta\Desktop\temp\basheer\Rawasi\Rawasi\.qa\stage-06\stage-06-report.json`
+
+---
+
+## 15. Checkpoint 07 Summary — Connected Media Carousel (`أخبار رواسي`)
+
+**Status:** Passed (Connected Carousel silhouette with organic white concave curved bridges & synchronized expansion replacing `.press-grid` on `/ar`; up to 5 newest verified `media` entries; zero pinned scroll, zero wheel capture, zero autoplay, zero vertical layout shift; zero raw color values outside `:root`).
+
+### Changes Applied
+- **Connected Media Carousel Component (`src/components/home-media-carousel.tsx`, `src/app/ar/page.tsx`, `src/app/experience.css`):**
+  - Replaced `.highlights` / `.press-grid` on `/ar` with `<HomeMediaCarousel items={media.slice(0, 5)} />` on `--color-bg-subtle` surface (preserving `/ar/media` and `/ar/media/[slug]` completely intact).
+  - Section header renders `المركز الإعلامي` eyebrow, `أخبار رواسي` heading, and separate archive link `المركز الإعلامي ↖` → `/ar/media`.
+  - Cleanly strips raw social `#` hashtag markers / `@` handles and double trailing dots from home carousel preview excerpts via a pure display helper without mutating `src/lib/articles.ts`.
+  - **Desktop (`>= 960px`):** Fixed-height (`416px` at `>= 1200px`, `384px` at `960–1199px`) flex track displaying all up to 5 items in RTL chronological order with progressively stepped heights (`100%` active → `78%` flanking → `60%` outer → `48%` / `42%`) and synchronized `flex-grow` / `height` transitions (`420ms var(--ease)`), guaranteeing zero vertical layout jump.
+  - **Active Card:** Pure white `--color-bg-surface` card (`1px solid var(--color-border)`, `--radius-card` `8px`) with RTL 2-column split: right editorial column (`--color-accent-subtle`/`--color-accent-border` category pill, date, bold `<h3>`, 2-line clamped excerpt, explicit `اقرأ المزيد ↖` link) and left edge-to-edge article photograph (max `1.04` hover scale inside `@media (hover: hover)`).
+  - **Organic Curved Concave Bridges:** Adjacent cards are fused by `aria-hidden="true"` / `pointer-events: none` SVG concave bridges (`--color-bg-surface` fill + `1px` `--color-border` non-scaling concave top/bottom strokes) whose heights transition in lockstep with adjacent cards, paired with a `6px` white frame on preview cards for a continuous white architectural silhouette.
+  - **Controls & Interactions:** Below-carousel `48px` circular prev/next buttons (`الخبر السابق` / `الخبر التالي` with clean wrap), synchronized segmented progress indicator pills (active pill expands smoothly in `--color-accent`), tabular counter (`01 / 05`), keyboard `ArrowLeft`/`ArrowRight`/`Home`/`End` navigation on the carousel region, horizontal pointer/touch swipe (`>= 40px`, `touch-action: pan-y`) cleanly distinguished from clicks, and instant switches under `prefers-reduced-motion: reduce`.
+  - **Mobile (`<= 959px`):** Stacked active white card (`16 / 10` top photo, RTL editorial body & `اقرأ المزيد ↖`) + compact 5-item thumbnail selector strip + circular prev/next controls + progress pills + horizontal swipe (`0px` horizontal overflow).
+
+### Checks Run & Exact Outcomes
+| Check | Command | Outcome |
+| --- | --- | --- |
+| TypeScript | `npm run typecheck` | **EXIT 0** (`0` errors) |
+| ESLint (`src/` only) | `npx eslint src` | **EXIT 0** (`0` errors, `0` warnings) |
+| Production build | `npm run build` | **EXIT 0** (Next.js `16.5.3` Turbopack compiled in `1025ms`, TS `2.6s`, `34/34` static pages generated) |
+| Playwright Chrome QA | `http://127.0.0.1:3107` (`channel: "chrome"`) | **EXIT 0** across `1440×900`, `1024×768`, and `390×844`; verified 5 slots + 4 `pointer-events: none` bridges, side-preview click expansion (`01 / 05` → `02 / 05` → `03 / 05`) with `trackHeight=416px` invariant (`0px` jump), rapid prev/next wrap, keyboard `ArrowLeft`/`ArrowRight`, `اقرأ المزيد` → `/ar/media/article-8` (`200`) → Back to `/ar`, mobile thumbnail selector; `0` console/page/hydration errors, `0` broken images, `0px` horizontal overflow (`1440/1024/390`), `0` listeners left on port `3107` |
+
+### Stage 07 Artifacts Saved (`.qa/stage-07/`)
+- `c:\Users\Musta\Desktop\temp\basheer\Rawasi\Rawasi\.qa\stage-07\media-1440-slide1.png`
+- `c:\Users\Musta\Desktop\temp\basheer\Rawasi\Rawasi\.qa\stage-07\media-1440-slide2.png`
+- `c:\Users\Musta\Desktop\temp\basheer\Rawasi\Rawasi\.qa\stage-07\media-1440-slide3.png`
+- `c:\Users\Musta\Desktop\temp\basheer\Rawasi\Rawasi\.qa\stage-07\media-1024.png`
+- `c:\Users\Musta\Desktop\temp\basheer\Rawasi\Rawasi\.qa\stage-07\media-390.png`
+- `c:\Users\Musta\Desktop\temp\basheer\Rawasi\Rawasi\.qa\stage-07\stage-07-report.json`

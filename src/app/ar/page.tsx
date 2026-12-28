@@ -2,13 +2,13 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowUpLeft } from "lucide-react";
+import { HomeMediaCarousel } from "@/components/home-media-carousel";
 import { HomePortfolioStage } from "@/components/home-portfolio-stage";
 import { HomeServices } from "@/components/home-services";
 import { ProjectAtlas } from "@/components/project-atlas";
 import { getCities, getProjects } from "@/lib/data/repository";
 import { INTRO, SERVICES, SITE } from "@/lib/data/rawasi";
 import { media } from "@/lib/content";
-import { MediaCard } from "@/components/ui";
 
 export const metadata: Metadata = {
   alternates: { canonical: "/ar" },
@@ -49,22 +49,7 @@ export default async function Home() {
       </section>
       <ProjectAtlas cities={cities} projects={projects} />
       <HomeServices services={SERVICES} />
-      <section className="frame spread highlights">
-        <div className="spread-head">
-          <div>
-            <p className="kicker">المركز الإعلامي</p>
-            <h2>أخبار رواسي</h2>
-          </div>
-          <Link className="line-link" href="/ar/media">
-            كل الأخبار <ArrowUpLeft />
-          </Link>
-        </div>
-        <div className="press-grid">
-          {media.slice(0, 3).map((m) => (
-            <MediaCard key={m.id} item={m} />
-          ))}
-        </div>
-      </section>
+      <HomeMediaCarousel items={media.slice(0, 5)} />
       <section className="outreach frame" id="contact">
         <h2>نتحدّث عن مشروعك؟</h2>
         <a dir="ltr" href={SITE.phoneHref}>
