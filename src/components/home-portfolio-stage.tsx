@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowUpLeft, Map } from "lucide-react";
+import { ArrowUpLeft } from "lucide-react";
 import { useCallback, useEffect, useRef } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
@@ -290,21 +290,11 @@ export function HomePortfolioStage({
       {/* Part 2: Editorial Statement Bridge */}
       <div className="ol-intro">
         <div className="frame ol-intro-inner">
-          <p className="ol-intro-kicker">مشاريع رواسي · جدة، الرياض، القصيم</p>
+          <p className="ol-intro-kicker">مشاريع رواسي</p>
           <h2 className="ol-intro-statement">
             نطوّر وجهات <span className="ol-intro-accent">عمرانية وصناعية</span> تصنع قيمة مستدامة
-            في المملكة.
+            في المملكة
           </h2>
-          <div className="ol-intro-actions">
-            <Link className="ol-intro-btn" href="/ar/projects">
-              <span>استكشف جميع المشاريع</span>
-              <ArrowUpLeft size={18} aria-hidden="true" />
-            </Link>
-            <Link className="ol-intro-map" href="#world">
-              <Map size={18} aria-hidden="true" />
-              <span>على الخريطة</span>
-            </Link>
-          </div>
         </div>
       </div>
 
