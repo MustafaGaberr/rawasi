@@ -3629,17 +3629,22 @@ html:has(dialog[open]) {
 }
 @supports (mask-image: url("")) {
   .rt .hps-slogan {
-    width: min(4.92em, 90vw);
+    width: min(clamp(300px, 42vw, 560px), 88vw);
     line-height: 1;
     display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    justify-items: center;
     gap: 0.16em;
     padding-block: 0.08em;
   }
   .rt .hps-slogan :is(strong, span) {
     display: block;
     width: 100%;
+    min-width: 0;
+    overflow: hidden;
     white-space: nowrap;
-    font-size: 1em;
+    font-size: 0;
+    line-height: 0;
     background: currentColor;
     mask: var(--phrase) center / contain no-repeat;
     -webkit-text-fill-color: transparent;
@@ -3656,6 +3661,9 @@ html:has(dialog[open]) {
 @media (forced-colors: active) {
   .rt .hps-slogan :is(strong, span) {
     mask: none;
+    font-size: 1em;
+    line-height: 1.08;
+    overflow: visible;
     -webkit-text-fill-color: currentColor;
   }
 }
