@@ -435,3 +435,32 @@ npm run qa
 - `c:\Users\Musta\Desktop\temp\basheer\Rawasi\Rawasi\.qa\stage-08\footer-390.png`
 - `c:\Users\Musta\Desktop\temp\basheer\Rawasi\Rawasi\.qa\stage-08\about-footer-1440.png`
 - `c:\Users\Musta\Desktop\temp\basheer\Rawasi\Rawasi\.qa\stage-08\stage-08-report.json`
+
+---
+
+## 17. Checkpoint 09 Summary — Full Release-Quality QA Rehearsal & Targeted Fixes
+
+**Status:** Passed (zero failures across all 90 route/viewport checks, zero axe-core WCAG 2.1 AA violations across all sitemap routes + `/credits`, zero raw color additions outside `:root`, zero broken images, zero console/page errors, and full extended interactive rehearsal passed).
+
+### Cumulative Diff & Hygiene Audit (vs `1de65d2`)
+- Confirmed zero trace of door leaves, villa interior, pencil sketch, storyboard controls, redundant `Showcase`, or PR #58 artifacts on `/ar` (`src/app/ar/page.tsx` renders `HomePortfolioStage` → `.story-slice` → `ProjectAtlas` → `HomeServices` → `HomeMediaCarousel` → `HomeContactCta` → `RtFooter`).
+- Confirmed **0** new raw hex/`rgb()`/`hsl()`/named CSS color declarations across all modified/added `src/` files outside `:root` in `src/app/globals.css` (`globals.css` diff adds only `--radius-*` tokens in `:root`).
+- Updated **only** the 2 obsolete door-hero lines (`136–137`) in `scripts/qa.cjs` to assert the unified `#portfolio` stage (4 `.hps-card` links matching `/^\/ar\/projects\//`) alongside `.home-services`, `.home-media`, and `#contact`. All other assertions, sitemap routes, axe-core WCAG 2.1 AA checks, filters, Ajdal plot map, services accordion, lightbox, atlas, and touch tests remain 100% intact.
+
+### Checks Run & Exact Outcomes
+| Check | Command | Outcome |
+| --- | --- | --- |
+| TypeScript | `npm run typecheck` | **EXIT 0** (`0` errors) |
+| ESLint (`src/` only) | `npx eslint src` | **EXIT 0** (`0` errors, `0` warnings) |
+| Production build | `npm run build` | **EXIT 0** (Next.js `16.5.3` Turbopack compiled in `913ms`, TS `2.6s`, `34/34` static pages generated) |
+| Full Repo QA + axe-core WCAG 2.1 AA | `$env:QA_BASE_URL='http://127.0.0.1:3109'; npm run qa` | **EXIT 0** — `Pages 90 links 22`, **`Problems 0 []`**, `0` axe-core WCAG 2.1 AA violations across all routes (`1440`, `1024`, `768`, `430`, `390`, `375`), all keyboard/touch/filter/map/plot/gallery/enquiry/reduced-motion assertions passed |
+| Extended Playwright Chrome Rehearsal (`/ar`) | `http://127.0.0.1:3109` (`channel: "chrome"`) | **EXIT 0** across `1440×900`, `1366×768`, `1024×768`, `390×844`, `375×812`, `430×932`; verified Plan A mid-reveal (`inset(0% 38.256%)`) / settled / curved (`02 / 04`) / reverse scroll, hidden `?reveal=b` Plan B vertical clip (`inset(29.1331% 0%)`), elastic hover expansion on `01`, `02` (`p3-1.jpg` crossfade `opacity ≈ 1`), and `04` with exact pin-spacer invariance (`3582px`), repeated `/ar/projects/ajdal` → browser Back navigation (`pinSpacerCount=1`, `3582px`, `0px` overflow), `ProjectAtlas` Riyadh city sync + offline map-tile abort fallback (`modalLinks=1`, `0` uncaught `pageErrors`), all 10 `/ar/services#s1`..`#s10` links, Connected Media Carousel advance (`01/05` → `02/05`, invariant `416px` height), Contact CTA + Footer, and blocked `*rawasi-sa.com*` test (`0` legacy requests, `0` failed requests, `0` broken images); port `3109` stopped cleanly (`0` listeners remaining) |
+
+### Stage 09 Artifacts Saved (`.qa/stage-09/`)
+- `c:\Users\Musta\Desktop\temp\basheer\Rawasi\Rawasi\.qa\stage-09\desktop-1440-hero.png`
+- `c:\Users\Musta\Desktop\temp\basheer\Rawasi\Rawasi\.qa\stage-09\desktop-1440-mid-reveal.png`
+- `c:\Users\Musta\Desktop\temp\basheer\Rawasi\Rawasi\.qa\stage-09\desktop-1440-curve-hover.png`
+- `c:\Users\Musta\Desktop\temp\basheer\Rawasi\Rawasi\.qa\stage-09\desktop-1366-hero.png`
+- `c:\Users\Musta\Desktop\temp\basheer\Rawasi\Rawasi\.qa\stage-09\desktop-1440-full-reduced.png`
+- `c:\Users\Musta\Desktop\temp\basheer\Rawasi\Rawasi\.qa\stage-09\mobile-390-full-reduced.png`
+- `c:\Users\Musta\Desktop\temp\basheer\Rawasi\Rawasi\.qa\stage-09\stage-09-report.json`

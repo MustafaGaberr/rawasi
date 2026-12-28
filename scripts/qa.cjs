@@ -133,8 +133,14 @@ async function ready(page) {
     await page.keyboard.press("Escape");
     assert.ok(!(await page.locator(".viewer").isVisible()));
     await goto("/ar");
-    await page.locator(".storyboard button[aria-label='الرسم المعماري']").click();
-    assert.equal(await page.locator(".passage").getAttribute("data-sketch"), "true");
+    await page.locator("#portfolio").waitFor();
+    const hpsCards = page.locator("#portfolio .hps-card");
+    assert.equal(await hpsCards.count(), 4);
+    for (const href of await hpsCards.evaluateAll((els) => els.map((el) => el.getAttribute("href"))))
+      assert.match(href || "", /^\/ar\/projects\//);
+    await page.locator(".home-services").waitFor();
+    await page.locator(".home-media").waitFor();
+    await page.locator("#contact").waitFor();
     const atlas = page.locator("#world");
     await atlas.scrollIntoViewIfNeeded();
     assert.equal(await atlas.locator(".atlas-list a").count(), 2);
