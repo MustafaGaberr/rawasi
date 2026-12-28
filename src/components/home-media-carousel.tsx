@@ -14,6 +14,7 @@ function cleanCarouselExcerpt(raw: string): string {
   return raw
     .replace(/@[A-Za-z0-9_]+/g, "")
     .replace(/#([^\s]+)/g, (_, tag: string) => tag.replace(/_/g, " "))
+    .replace(/ريال\s+ملهمة/g, "ريال، ملهمة")
     .replace(/\s*\.\.+\s*$/g, ".")
     .replace(/\s+/g, " ")
     .trim();

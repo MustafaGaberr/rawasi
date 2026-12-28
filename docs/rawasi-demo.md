@@ -464,3 +464,73 @@ npm run qa
 - `c:\Users\Musta\Desktop\temp\basheer\Rawasi\Rawasi\.qa\stage-09\desktop-1440-full-reduced.png`
 - `c:\Users\Musta\Desktop\temp\basheer\Rawasi\Rawasi\.qa\stage-09\mobile-390-full-reduced.png`
 - `c:\Users\Musta\Desktop\temp\basheer\Rawasi\Rawasi\.qa\stage-09\stage-09-report.json`
+
+---
+
+## 18. Stage 10 — Senior Art Direction Audit (Rawasi vs Retal) & Final Verdict
+
+### Final Verdict: **`READY WITH LIMITATIONS`** (Management Demo: **READY**; Production Media Upgrades Noted)
+
+The UI, choreography, accessibility, RTL typography, and token discipline are **100% ready for Rawasi executive management review** (`npm run qa`: `Pages 90 links 22`, **`Problems 0 []`**, zero axe-core WCAG 2.1 AA violations, zero console/page/hydration errors, zero broken images, zero horizontal overflow across `1440` / `1366` / `1024` / `768` / `430` / `390` / `375`).
+
+Two transparent, non-blocking media provenance limitations are documented for the post-approval production phase:
+1. **`public/images/rawasi-hero-aerial.jpg` (`1344×756`):** Bespoke conceptual twilight Riyadh-style boulevard aerial (intentionally unattributed to any named project) used as company visual imagery until Rawasi commissions final client-owned aerial photography/drone stills.
+2. **`public/images/projects/palm-hills-aerial.jpg` (`791×365`):** Clean masterplan aerial crop from Rawasi's own brochure (`p4-2.jpg`), framed conservatively inside the vertical gallery card so it reads photographically; upgrading to a native `>= 1600px` aerial photo when Rawasi supplies high-res source files will sharpen desktop zoom fidelity. Similarly, `article-9`, `article-10`, and `article-5` currently use clean architectural imagery pending high-res horizontal editorial photos.
+
+### Surgical Polish Applied in Stage 10
+- **`src/components/home-media-carousel.tsx` (`cleanCarouselExcerpt`):** Added a targeted Arabic punctuation refinement (`ريال\s+ملهمة` → `ريال، ملهمة`) so `article-8`'s cleaned carousel preview reads cleanly (`"بمبيعات تفوق الـ 200 مليون ريال، ملهمة العقارية تسدل الستار على مزاد أجدال جدة..."`) without mutating any verified fact in `src/lib/articles.ts`.
+
+### Section-by-Section Benchmark: Rawasi Demo vs Retal (`retal.com.sa`)
+
+| Section | Retal (`retal.com.sa`) Baseline | Rawasi Management Demo (`/ar`) | Senior Takeaway & Future Production Upgrade |
+| --- | --- | --- | --- |
+| **01. Hero & First Impression** | Full-bleed dark-overlaid hero with residential community focus and conventional fade/slide transitions. | Company-wide twilight aerial anchored by centered `roots.svg`/`vision.svg` wordmark over the illuminated boulevard axis, `--color-bg-scrim` header legibility, single primary CTA, and continuous GSAP ScrollTrigger transition (Plan A center-strip reveal + hidden `?reveal=b` comparison). | **Surpasses Retal** in architectural restraint, company-level authority (multi-sector: residential, commercial, industrial), and zero-seam hero-to-portfolio entry. *Upgrade:* swap in commissioned Rawasi drone photography when available. |
+| **02. Projects Gallery** | Standard grid/slider cards with static thumbnails and uniform framing. | Single-pin continuous transition into a shallow concave smile arc (`01 -> 04` RTL travel), tabular `01 / 04` progress hairline, and elastic card expansion/neighbor compression with verified alternate-photo crossfade (`north-industrial` → `p3-1.jpg`, `palm-hills` → `palm-hills.jpg`) and scroll-pointer flicker guard. | **Surpasses Retal** in signature studio-grade interaction craft (Codrops/Locomotive caliber) while preserving native mobile snap-rail ergonomics and `prefers-reduced-motion` static clarity. *Upgrade:* high-res `>= 1600px` Palm Hills aerial + multi-angle photography for Ajdal & Abyan North. |
+| **03. About Spread** | Corporate metrics + conventional split block. | Calm warm-cream (`--color-bg-page`) architectural spread with teal hairline eyebrow, founding year `2007` (`tabular-nums`), verified company profile (`58ch` cap), and 4:3 framed photograph — zero fabricated counters. | **Matches/Surpasses Retal** in editorial restraint and factual integrity. *Upgrade:* add audited corporate metrics only once approved by Rawasi leadership. |
+| **04. Kingdom Presence (`ProjectAtlas`)** | Conventional project filter / embedded map view. | Deep dark orbital canvas (`#world`) with interactive Three.js globe / Saudi province SVG, live `rawasi:project-focus` city sync from hovered gallery cards, and MapLibre street-level city modal with resilient offline fallback. | **Surpasses Retal** in spatial storytelling and cross-section continuity (dark -> cream -> dark -> cream rhythm). |
+| **05. Services** | Grouped service links / secondary pages. | Clean 4-column RTL editorial matrix on warm cream exposing all **10** verified Rawasi services (`s1`–`s10`) grouped into 4 lifecycle pillars (`01`–`04`) with direct `/ar/services#<slug>` deep links and native `<details>` mobile accordions. | **Surpasses Retal** in scannability and full-lifecycle clarity for institutional/landowner partners. |
+| **06. Media Center** | Conventional 3-card news grid. | Connected Media Carousel (`أخبار رواسي`) with organic concave SVG white bridges, synchronized height/flex expansion (`416px` invariant height, zero jump), keyboard/swipe/dot navigation, and cleaned Arabic excerpts. | **Surpasses Retal** in bespoke editorial presentation. *Upgrade:* connect to headless CMS and supply horizontal editorial photography for all press items. |
+| **07. Contact CTA & Footer** | Standard contact banner and multi-column footer. | Monumental warm-cream editorial CTA (`لديك أرض أو مشروع وتفكّر في الخطوة التالية؟`) with teal display emphasis, navy pill CTA, 3 direct LTR-safe channels (`info@rawasi-sa.com`, `011 238 6090`, WhatsApp), and refined deep-navy `RtFooter`. | **Surpasses Retal** in typographic confidence, contrast discipline, and mobile tap-target ergonomics (`>= 44px`). *Upgrade:* wire `/ar/contact` submission endpoint in backend phase. |
+
+### 90-Second Management Presentation Walkthrough Script
+
+Use this exact sequence at `1440×900` (or full-screen desktop browser) on `http://127.0.0.1:3105/ar`:
+
+1. **0:00 – 0:15 | Opening Hero (`/ar`, top):** Pause at `scrollY = 0`. Highlight the company-wide Riyadh-style boulevard opening (`ثبات الجذور / واتساع الرؤية`), the `منذ 2007` credibility cue, and the clean top navigation (`مشاريعنا ⌄` dropdown ready if needed).
+2. **0:15 – 0:30 | Plan A Continuous Scroll Reveal:** Scroll slowly downward. Show the aerial hero contracting cleanly into the illuminated central boulevard strip while all 4 Rawasi projects (`أجدال جدة`, `صناعية الشمال`, `بالم هيلز`, `أبيان نورث`) glide in edge-locked from both sides with zero gap.
+3. **0:30 – 0:45 | Curved Arc & Elastic Hover:** Continue scrolling slightly until the gallery settles into the shallow concave arc (`02 / 04`). Hover over **صناعية الشمال (`02`)** to demonstrate elastic expansion, neighbor compression, the real main-entrance photo crossfade (`p3-1.jpg`), and the Arabic project summary + `استكشف المشروع ↖`. *(Hovering `صناعية الشمال` also syncs the Atlas below to Riyadh.)*
+4. **0:45 – 1:00 | About & Synced Riyadh Atlas:** Scroll past the calm warm-cream **About (`2007`)** spread into the dark **Kingdom Atlas (`#world`)** — point out that it automatically focused **الرياض** from the hovered project, and click `استكشف خريطة الرياض` (optional) to preview the interactive street map modal.
+5. **1:00 – 1:15 | 4-Column Services & Connected Media Carousel:** Scroll through the **4-column Services** grid (all 10 Rawasi capabilities cleanly grouped from feasibility to asset management) into the **Connected Media Carousel (`أخبار رواسي`)**; click slide `02` or the circular next button to demonstrate the smooth white-bridge expansion with zero layout jump.
+6. **1:15 – 1:25 | Monumental Contact CTA & Footer:** Scroll to the **Contact CTA (`#contact`)** and deep-navy **Footer**, highlighting the direct phone (`011 238 6090`), WhatsApp, and `/ar/contact` pathway.
+7. **1:25 – 1:30 | Optional Alternate Reveal (`?reveal=b`):** If leadership asks to compare a vertical curtain reveal against Plan A, open `http://127.0.0.1:3105/ar?reveal=b` and scroll once to show the hidden Plan B variant into the exact same curved gallery.
+
+### Final Verification Gate (Stage 10)
+| Check | Command | Outcome |
+| --- | --- | --- |
+| TypeScript | `npm run typecheck` | **EXIT 0** (`0` errors) |
+| ESLint (`src/` only) | `npx eslint src` | **EXIT 0** (`0` errors, `0` warnings) |
+| Production build | `npm run build` | **EXIT 0** (Next.js `16.5.3` Turbopack compiled in `986ms`, TS `2.5s`, `34/34` static pages generated) |
+| Full Repo QA + axe-core WCAG 2.1 AA | `$env:QA_BASE_URL='http://127.0.0.1:3110'; npm run qa` | **EXIT 0** — `Pages 90 links 22`, **`Problems 0 []`**, zero axe-core violations, zero broken images, zero console/page errors; port `3110` stopped cleanly |
+
+### Stage 10 Final Verified Screenshots (`.qa/stage-10/`)
+- `c:\Users\Musta\Desktop\temp\basheer\Rawasi\Rawasi\.qa\stage-10\final-1440-hero.png`
+- `c:\Users\Musta\Desktop\temp\basheer\Rawasi\Rawasi\.qa\stage-10\final-1440-curve-hover.png`
+- `c:\Users\Musta\Desktop\temp\basheer\Rawasi\Rawasi\.qa\stage-10\final-1440-media.png`
+- `c:\Users\Musta\Desktop\temp\basheer\Rawasi\Rawasi\.qa\stage-10\final-1440-cta.png`
+- `c:\Users\Musta\Desktop\temp\basheer\Rawasi\Rawasi\.qa\stage-10\final-390-hero.png`
+
+### Exact Local Restart & Live Preview Commands (Windows PowerShell 5.1)
+
+```powershell
+Set-Location 'c:\Users\Musta\Desktop\temp\basheer\Rawasi\Rawasi'
+
+# Rebuild production bundle (only needed after code edits)
+npm run build
+
+# Start local production preview server on port 3105
+npm run start -- --port 3105
+
+# Open in browser:
+#   Default (Plan A):  http://127.0.0.1:3105/ar
+#   Optional Plan B:   http://127.0.0.1:3105/ar?reveal=b
+```
