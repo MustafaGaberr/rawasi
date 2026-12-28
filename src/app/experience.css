@@ -5229,6 +5229,33 @@ html:has(dialog[open]) {
   outline: 3px solid var(--color-focus);
   outline-offset: 3px;
 }
+.rt .home-cta-wa-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 44px;
+  padding-inline: 20px;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--color-accent-border);
+  background: var(--color-accent-subtle);
+  color: var(--color-accent);
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.4;
+  text-decoration: none;
+  transition:
+    background-color var(--duration) var(--ease),
+    border-color var(--duration) var(--ease),
+    color var(--duration) var(--ease);
+}
+.rt .home-cta-wa-btn .home-cta-channel-arrow {
+  color: currentColor;
+}
+.rt .home-cta-wa-btn:focus-visible {
+  outline: 3px solid var(--color-focus);
+  outline-offset: 3px;
+}
 
 /* Entrance motion — armed only below the fold, SSR & reduced-motion visible by default */
 .rt .home-cta[data-reveal="armed"] .home-cta-rule {
@@ -5260,6 +5287,15 @@ html:has(dialog[open]) {
   }
   .rt .home-cta-channel-link:hover .home-cta-channel-arrow {
     color: var(--color-accent);
+    transform: translate(-3px, -3px);
+  }
+  .rt .home-cta-wa-btn:hover {
+    background: var(--color-accent);
+    border-color: var(--color-accent);
+    color: var(--color-on-accent);
+  }
+  .rt .home-cta-wa-btn:hover .home-cta-channel-arrow {
+    color: var(--color-on-accent);
     transform: translate(-3px, -3px);
   }
 }
@@ -5334,6 +5370,28 @@ html:has(dialog[open]) {
   gap: 2px;
   min-width: 0;
 }
+.rt .base .base-contact-icons {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 12px;
+  margin-top: 6px;
+}
+.rt .base a.base-icon-link {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  min-height: 44px;
+  padding: 0;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--color-border-on-dark);
+  color: var(--color-text-inverse);
+  transition:
+    color var(--duration) var(--ease),
+    border-color var(--duration) var(--ease),
+    background-color var(--duration) var(--ease);
+}
 .rt .base a {
   color: var(--color-text-inverse);
   font-size: 15px;
@@ -5374,6 +5432,11 @@ html:has(dialog[open]) {
 }
 
 @media (hover: hover) {
+  .rt .base a.base-icon-link:hover {
+    color: var(--color-accent-on-dark);
+    border-color: var(--color-accent-on-dark);
+    text-decoration: none;
+  }
   .rt .base a:hover {
     color: var(--color-accent-on-dark);
     text-decoration: underline;
