@@ -20,19 +20,51 @@ const links = [
 export function RtHeader({ projects = [], cities = [] }: { projects?: Project[]; cities?: City[] }) {
   const path = usePathname();
   const [raised, setRaised] = useState(false);
+  const [hidden, setHidden] = useState(false);
   const [expanded, setExpanded] = useState(false);
+  const [menuOpen, setMenuOpen] = useState(false);
+  const lastY = useRef(0);
   const panel = useRef<HTMLDialogElement>(null);
   const dropdown = useRef<HTMLDivElement>(null);
   const button = useRef<HTMLButtonElement>(null);
-  const photo = path === "/ar" || path.startsWith("/ar/projects/");
+  const photo = path === "/" || path === "/ar" || path.startsWith("/ar/projects/");
   const lightLogo = photo || raised;
   const current = (href: string) => path === href || (href !== "/ar" && path.startsWith(href + "/"));
   function close() {
     setExpanded(false);
+    setMenuOpen(false);
     panel.current?.close();
   }
   useEffect(() => {
-    const scroll = () => setRaised(window.scrollY > 46);
+    lastY.current = Math.max(0, window.scrollY);
+    const raf = window.requestAnimationFrame(() => {
+      const startY = Math.max(0, window.scrollY);
+      lastY.current = startY;
+      setRaised(startY > 80);
+      setHidden(false);
+    });
+    const onScroll = () => {
+      const y = Math.max(0, window.scrollY);
+      const d = y - lastY.current;
+      setRaised(y > 80);
+      if (y <= 80) {
+        setHidden(false);
+        lastY.current = y;
+      } else if (d > 6) {
+        setHidden(true);
+        lastY.current = y;
+      } else if (d < -4) {
+        setHidden(false);
+        lastY.current = y;
+      }
+    };
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => {
+      window.cancelAnimationFrame(raf);
+      window.removeEventListener("scroll", onScroll);
+    };
+  }, [path]);
+  useEffect(() => {
     const outside = (e: Event) => {
       if (!dropdown.current?.contains(e.target as Node)) setExpanded(false);
     };
@@ -46,14 +78,11 @@ export function RtHeader({ projects = [], cities = [] }: { projects?: Project[];
       if (innerWidth > 960) panel.current?.close();
       else setExpanded(false);
     };
-    scroll();
-    window.addEventListener("scroll", scroll, { passive: true });
     window.addEventListener("resize", resize);
     document.addEventListener("pointerdown", outside);
     document.addEventListener("focusin", outside);
     document.addEventListener("keydown", escape);
     return () => {
-      window.removeEventListener("scroll", scroll);
       window.removeEventListener("resize", resize);
       document.removeEventListener("pointerdown", outside);
       document.removeEventListener("focusin", outside);
@@ -61,7 +90,11 @@ export function RtHeader({ projects = [], cities = [] }: { projects?: Project[];
     };
   }, [expanded, path]);
   return (
-    <header className={["mast", photo && "over", raised && "raised"].filter(Boolean).join(" ")}>
+    <header
+      className={["mast", photo && "over", raised && "raised", hidden && !expanded && !menuOpen && "is-hidden"]
+        .filter(Boolean)
+        .join(" ")}
+    >
       <div className="frame mast-in">
         <Link href="/ar" className="brand" onClick={close}>
           <Image
@@ -119,7 +152,10 @@ export function RtHeader({ projects = [], cities = [] }: { projects?: Project[];
             type="button"
             aria-label="فتح القائمة"
             className="hamburger"
-            onClick={() => panel.current?.showModal()}
+            onClick={() => {
+              setMenuOpen(true);
+              panel.current?.showModal();
+            }}
           >
             <Menu />
           </button>
@@ -129,6 +165,7 @@ export function RtHeader({ projects = [], cities = [] }: { projects?: Project[];
         className="mobile-nav"
         aria-label="القائمة الرئيسية"
         ref={panel}
+        onClose={() => setMenuOpen(false)}
         onClick={(e) => {
           if (e.target === panel.current) close();
         }}

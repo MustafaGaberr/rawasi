@@ -58,7 +58,8 @@
   isolation: isolate;
   transition:
     background-color var(--duration) var(--ease),
-    height var(--duration) var(--ease);
+    height var(--duration) var(--ease),
+    transform 360ms var(--ease);
 }
 .rt .mast.over {
   background: transparent;
@@ -81,6 +82,22 @@
 }
 .rt .mast.over.raised::before {
   opacity: 0;
+}
+.rt .mast.is-hidden {
+  transform: translateY(-110%);
+  pointer-events: none;
+}
+.rt .mast.is-hidden:focus-within {
+  transform: none;
+  pointer-events: auto;
+}
+.rt .mast.over.is-hidden::before {
+  opacity: 0;
+}
+@media (prefers-reduced-motion: reduce) {
+  .rt .mast {
+    transition: none;
+  }
 }
 .mast-in,
 .mast-actions,
