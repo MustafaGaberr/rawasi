@@ -120,11 +120,12 @@ export function HomePortfolioStage({
             heroTl.to(
               heroFrame,
               {
-                scale: 0.91,
-                rotateX: 6,
-                borderRadius: 20,
+                scale: 0.78,
+                rotateX: 12,
+                borderRadius: 32,
+                yPercent: -6,
                 duration: 0.84,
-                ease: "power1.inOut",
+                ease: "power2.inOut",
               },
               0.16
             );
@@ -148,9 +149,10 @@ export function HomePortfolioStage({
             if (!card || !mediaParallax || !content || !topMeta) return;
 
             gsap.set(card, {
-              scale: 0.9,
-              rotateX: -6,
-              borderRadius: 20,
+              scale: 0.76,
+              rotateX: -12,
+              borderRadius: 32,
+              yPercent: 6,
               transformOrigin: "50% 50%",
               force3D: true,
             });
@@ -177,8 +179,9 @@ export function HomePortfolioStage({
                 scale: 1,
                 rotateX: 0,
                 borderRadius: 0,
+                yPercent: 0,
                 duration: 0.415,
-                ease: "power1.out",
+                ease: "power2.out",
               },
               0
             );
@@ -215,11 +218,12 @@ export function HomePortfolioStage({
             tl.to(
               card,
               {
-                scale: 0.9,
-                rotateX: 6,
-                borderRadius: 20,
+                scale: 0.76,
+                rotateX: 12,
+                borderRadius: 32,
+                yPercent: -6,
                 duration: 0.415,
-                ease: "power1.in",
+                ease: "power2.in",
               },
               0.585
             );
