@@ -78,6 +78,9 @@
   --color-gl-prov-has: rgba(244, 222, 186, 0.50);
   --color-gl-prov-active: rgba(250, 236, 210, 0.74);
   --color-gl-surface: rgba(255, 255, 255, 0.94);
+  --color-gl-glass: rgba(255, 255, 255, 0.72);
+  --color-gl-glass-card: rgba(255, 255, 255, 0.78);
+  --color-gl-glass-edge: rgba(255, 255, 255, 0.62);
   --color-shadow: rgba(2, 16, 44, .12);
   --duration-scene: 620ms;
   --duration-photo: 500ms;

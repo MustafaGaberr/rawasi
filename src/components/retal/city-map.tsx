@@ -92,7 +92,7 @@ export function CityMap({
       });
       map.addControl(
         new ml.NavigationControl({ showCompass: true }),
-        matchMedia("(max-width:900px)").matches ? "top-left" : "bottom-right",
+        matchMedia("(max-width:900px)").matches ? "top-left" : "bottom-left",
       );
 
       const orig = new Map<string, unknown>();
