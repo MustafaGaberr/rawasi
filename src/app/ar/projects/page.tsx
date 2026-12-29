@@ -6,7 +6,7 @@ import { projects } from "@/lib/content";
 export const metadata: Metadata = {
   title: "مشاريعنا",
   alternates: { canonical: "/ar/projects" },
-  description: "اكتشف أجدال جدة وأبيان نورث وصناعية الشمال وبالم هيلز على خريطة مشاريع رواسي.",
+  description: "اكتشف أجدال جدة وأبيان نورث وصناعية الشمال وبالم هيلز ومستودعات رواسي اللوجستية على خريطة مشاريع رواسي.",
 };
 
 export default async function Projects({ searchParams }: { searchParams: Promise<Record<string, string>> }) {
@@ -18,7 +18,7 @@ export default async function Projects({ searchParams }: { searchParams: Promise
     <>
       <PageIntro
         title="مشاريعنا"
-        description="من مجمّعات جدة السكنية إلى صناعية الشمال في الرياض ومخطط بالم هيلز في القصيم."
+        description="من مجمّعات جدة السكنية إلى صناعية الشمال في الرياض ومخطط بالم هيلز في القصيم ومستودعات رواسي اللوجستية في الدمام."
       />
       <ProjectBrowser
         key={[category, city, type].join()}

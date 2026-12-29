@@ -83,7 +83,7 @@ export default function About() {
         <div className="inner-cta-band">
           <SectionHeading
             title="تعرّف على أعمالنا"
-            description="أربعة مشاريع في جدة والرياض والقصيم، بين التطوير السكني والصناعي ومتعدد الاستخدامات."
+            description="خمسة مشاريع في جدة والرياض والقصيم والدمام، بين التطوير السكني والصناعي واللوجستي ومتعدد الاستخدامات."
           />
           <ActionLink href="/ar/projects">استكشف المشاريع</ActionLink>
         </div>

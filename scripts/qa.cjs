@@ -87,7 +87,7 @@ async function ready(page) {
     await page.setViewportSize({ width: 1440, height: 900 });
     await goto("/ar/projects");
     const cards = page.locator(".project-card");
-    assert.equal(await cards.count(), 4);
+    assert.equal(await cards.count(), 5);
     await page.getByLabel("القطاع", { exact: true }).selectOption("سكني");
     assert.equal(await cards.count(), 2);
     await page.getByLabel("المدينة", { exact: true }).selectOption("الرياض");
@@ -135,7 +135,7 @@ async function ready(page) {
     await goto("/ar");
     await page.locator("#portfolio").waitFor();
     const hpsCards = page.locator("#portfolio .hps-card");
-    assert.equal(await hpsCards.count(), 4);
+    assert.equal(await hpsCards.count(), 5);
     for (const href of await hpsCards.evaluateAll((els) => els.map((el) => el.getAttribute("href"))))
       assert.match(href || "", /^\/ar\/projects\//);
     await page.locator(".home-services").waitFor();
