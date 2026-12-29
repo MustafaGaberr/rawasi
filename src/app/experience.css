@@ -4184,34 +4184,49 @@ html:has(dialog[open]) {
   color: var(--color-text-primary);
   margin: 0;
 }
-.rt .about-founded {
-  display: flex;
-  align-items: baseline;
-  gap: 16px;
-  padding-block: 16px;
-  margin-block: 24px 20px;
-  border-block-start: 1px solid var(--color-border-strong);
-  border-block-end: 1px solid var(--color-border);
-}
-.rt .about-year {
-  font-family: var(--brand-type);
-  font-size: clamp(30px, 2.6vw, 42px);
-  font-weight: 700;
-  line-height: 1;
-  color: var(--color-text-primary);
-  font-variant-numeric: tabular-nums;
-}
-.rt .about-founded-meta {
-  font-size: 14px;
-  font-weight: 500;
-  color: var(--color-text-muted);
-}
 .rt .story-content p.about-intro {
-  font-size: clamp(16px, 1.15vw, 19px);
-  line-height: 1.95;
+  font-size: clamp(19px, 1.55vw, 24px);
+  line-height: 1.85;
   color: var(--color-text-body);
-  max-width: 58ch;
-  margin-block: 0 28px;
+  max-width: 52ch;
+  margin-block: 24px 32px;
+}
+.rt .about-cta-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 50px;
+  padding: 12px 28px;
+  border-radius: var(--radius-pill);
+  border: 1.5px solid var(--color-text-primary);
+  background: transparent;
+  color: var(--color-text-primary);
+  font-size: 14.5px;
+  font-weight: 600;
+  text-decoration: none;
+  white-space: nowrap;
+  transition:
+    background-color var(--duration) var(--ease),
+    color var(--duration) var(--ease),
+    border-color var(--duration) var(--ease);
+}
+.rt .about-cta-btn svg {
+  transition: transform var(--duration) var(--ease);
+}
+.rt .about-cta-btn:focus-visible {
+  outline: 2px solid var(--color-focus);
+  outline-offset: 3px;
+}
+@media (hover: hover) {
+  .rt .about-cta-btn:hover {
+    background: var(--color-bg-inverse);
+    color: var(--color-text-inverse);
+    border-color: var(--color-bg-inverse);
+  }
+  .rt .about-cta-btn:hover svg {
+    transform: translate(-4px, -4px);
+  }
 }
 .rt .story-slice .cut {
   aspect-ratio: 4 / 3;
@@ -4228,13 +4243,11 @@ html:has(dialog[open]) {
     grid-template-columns: 100%;
     gap: 28px;
   }
-  .rt .about-founded {
-    margin-block: 20px 16px;
-    padding-block: 14px;
-  }
   .rt .story-content p.about-intro {
-    max-width: 58ch;
-    margin-block: 0 24px;
+    font-size: clamp(18px, 4.6vw, 21px);
+    line-height: 1.85;
+    max-width: 52ch;
+    margin-block: 18px 26px;
   }
 }
 

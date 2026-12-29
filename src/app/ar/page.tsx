@@ -8,7 +8,7 @@ import { HomePortfolioStage } from "@/components/home-portfolio-stage";
 import { HomeServices } from "@/components/home-services";
 import { ProjectAtlas } from "@/components/project-atlas";
 import { getCities, getProjects } from "@/lib/data/repository";
-import { INTRO, SERVICES, SITE } from "@/lib/data/rawasi";
+import { INTRO, SERVICES } from "@/lib/data/rawasi";
 import { media } from "@/lib/content";
 
 export const metadata: Metadata = {
@@ -27,21 +27,16 @@ export default async function Home() {
           <div className="story-content">
             <p className="kicker">عن رواسي</p>
             <h2 id="home-about-title">بدأنا من الرياض، ونطوّر لمستقبل المملكة</h2>
-            <div className="about-founded">
-              <span className="about-year" dir="ltr">
-                {SITE.founded}
-              </span>
-              <span className="about-founded-meta">عام التأسيس · الرياض</span>
-            </div>
             <p className="about-intro">{INTRO}</p>
-            <Link href="/ar/about" className="line-link">
-              تعرّف على رواسي <ArrowUpLeft size={19} aria-hidden="true" />
+            <Link href="/ar/about" className="about-cta-btn">
+              <span>تعرّف على رواسي</span>
+              <ArrowUpLeft size={17} aria-hidden="true" />
             </Link>
           </div>
           <div className="cut">
             <Image
-              src="/images/hero.webp"
-              alt="تصوّر معماري لحي سكني"
+              src="/images/rawasi-hq.jpg"
+              alt="مبنى شركة رواسي العقارية في الرياض"
               fill
               sizes="(max-width:768px) 100vw, 50vw"
             />

@@ -19,7 +19,7 @@ export default function About() {
         description={`منذ عام ${SITE.founded}، نعمل من الرياض في تطوير الأراضي والاستثمار وإدارة الممتلكات.`}
       />
       <div className="container about-cover">
-        <EditorialImage src="/images/hero.webp" alt="تصوّر لحي سكني" priority caption={false} />
+        <EditorialImage src="/images/rawasi-hq.jpg" alt="مبنى شركة رواسي العقارية في الرياض" priority caption={false} />
       </div>
       <section className="container about-story section-space">
         <div className="story-title">
