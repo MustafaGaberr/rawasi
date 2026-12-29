@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import { notFound } from "next/navigation";
-import { MapPin, ArrowDown, ArrowUpLeft } from "lucide-react";
+import { MapPin, ArrowDown } from "lucide-react";
 import Link from "next/link";
 import { PROJECTS, CITIES } from "@/lib/projects";
 import { Breadcrumb } from "@/components/ui";
@@ -92,16 +92,16 @@ export default async function ProjectDetail({ params }: { params: Promise<{ slug
             target="_blank"
             rel="noreferrer"
           >
-            الموقع على الخريطة <ArrowUpLeft size={18} />
+            الموقع على الخريطة
           </a>
           {p.website && (
             <a className="line-link" href={p.website} target="_blank" rel="noreferrer">
-              موقع المشروع <ArrowUpLeft size={18} />
+              موقع المشروع
             </a>
           )}
           {p.mapUrl && (
             <a className="line-link" href={p.mapUrl} target="_blank" rel="noreferrer">
-              خريطة القطع الخارجية <ArrowUpLeft size={18} />
+              خريطة القطع الخارجية
             </a>
           )}
         </aside>
@@ -120,18 +120,18 @@ export default async function ProjectDetail({ params }: { params: Promise<{ slug
       <section id="project-contact" className="frame outreach">
         <h2>استفسر عن {p.title}</h2>
         <Link className="line-link" href={"/ar/contact?project=" + p.slug}>
-          تواصل مع فريق رواسي <ArrowUpLeft />
+          تواصل مع فريق رواسي
         </Link>
       </section>
       <div className="frame continue">
         <Link className="line-link" href="/ar/projects">
-          كل المشاريع <ArrowUpLeft />
+          كل المشاريع
         </Link>
         <Link className="line-link" href="/ar#world">
           خريطة المشاريع <MapPin size={18} />
         </Link>
         <Link className="line-link" href={"/ar/projects/" + next.slug}>
-          التالي، {next.title} <ArrowUpLeft />
+          التالي، {next.title}
         </Link>
       </div>
     </>

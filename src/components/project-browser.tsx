@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useState } from "react";
-import { ArrowUpLeft, LayoutGrid, List, Map, RotateCcw } from "lucide-react";
+import { LayoutGrid, List, Map, RotateCcw } from "lucide-react";
 import { projects } from "@/lib/content";
 import { ProjectCard } from "./ui";
 import { RawasiSelect } from "./rawasi-select";
@@ -89,7 +89,7 @@ export function ProjectBrowser({
           <h2>لا توجد مشاريع تطابق اختياراتك</h2>
           <p>جرّب مدينة أو قطاعًا آخر.</p>
           <button type="button" className="button" onClick={() => update(empty)}>
-            عرض كل المشاريع <ArrowUpLeft size={19} aria-hidden="true" />
+            عرض كل المشاريع
           </button>
         </div>
       )}

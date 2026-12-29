@@ -1,6 +1,6 @@
 "use client";
 import { memo, useCallback, useEffect, useMemo, useRef, useState } from "react";
-import { ArrowUpLeft, Search, Plus, Minus, Maximize2, Link2, X, Info } from "lucide-react";
+import { Search, Plus, Minus, Maximize2, Link2, X, Info } from "lucide-react";
 import type { PlotRecord, PlotStatus, ViewBox } from "@/lib/data/types";
 import Link from "next/link";
 import { Reveal } from "./reveal";
@@ -483,7 +483,6 @@ export function PlotMap({
                 </p>
                 <Link className="aj-cta-btn" href={"/ar/contact?project=ajdal&plot=" + cur.n}>
                   <span>استفسر عن القطعة</span>
-                  <ArrowUpLeft size={16} aria-hidden="true" />
                 </Link>
               </>
             ) : (
@@ -498,7 +497,6 @@ export function PlotMap({
                   <p className="aj-panel-k">هل لديك استفسار عن المشروع؟</p>
                   <Link className="aj-cta-btn" href="/ar/contact?project=ajdal">
                     <span>تواصل مع فريق المبيعات</span>
-                    <ArrowUpLeft size={16} aria-hidden="true" />
                   </Link>
                 </div>
                 {SHOW_STATUS && (

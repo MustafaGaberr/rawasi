@@ -2,7 +2,6 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowUpLeft } from "lucide-react";
 import { useCallback, useEffect, useRef } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
@@ -368,7 +367,6 @@ export function HomePortfolioStage({
                       <div className="ol-col-cta">
                         <span className="ol-cta-btn">
                           <span>تفاصيل المشروع</span>
-                          <ArrowUpLeft size={17} aria-hidden="true" />
                         </span>
                       </div>
                     </div>

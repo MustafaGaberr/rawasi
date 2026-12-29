@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowUpLeft } from "lucide-react";
 import { HomeContactCta } from "@/components/home-contact-cta";
 import { HomeMediaCarousel } from "@/components/home-media-carousel";
 import { HomePortfolioStage } from "@/components/home-portfolio-stage";
@@ -30,7 +29,6 @@ export default async function Home() {
             <p className="about-intro">{INTRO}</p>
             <Link href="/ar/about" className="about-cta-btn">
               <span>تعرّف على رواسي</span>
-              <ArrowUpLeft size={17} aria-hidden="true" />
             </Link>
           </div>
           <div className="cut">

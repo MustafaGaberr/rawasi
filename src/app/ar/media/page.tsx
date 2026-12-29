@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import Image from "next/image";
-import { ArrowUpLeft } from "lucide-react";
 import { PageIntro } from "@/components/ui";
 import { MediaBrowser } from "@/components/media-browser";
 import { ARTICLES } from "@/lib/articles";
@@ -51,7 +50,6 @@ export default function Media() {
             <p>{feature.excerpt}</p>
             <Link href={`/ar/media/${feature.slug}`} className="text-link">
               اقرأ الخبر
-              <ArrowUpLeft size={19} aria-hidden="true" />
             </Link>
           </div>
         </section>

@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowDown, ArrowUpLeft, MapPin, Mouse } from "lucide-react";
+import { ArrowDown, MapPin, Mouse } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 
 // The two leaves are cut from the same 1600×900 photograph as the facade.
@@ -175,14 +175,13 @@ export function RtHero() {
               <span>واتساع الرؤية</span>
             </h1>
             <Link className="tour-action" href="/ar/projects">
-              استكشف مشاريعنا <ArrowUpLeft size={21} />
+              استكشف مشاريعنا
             </Link>
           </div>
           <div className="scene-card">
             <Link href="/ar/projects/abyan-north">
               <MapPin size={17} />
               أبيان نورث، جدة
-              <ArrowUpLeft size={19} />
             </Link>
             <div className="storyboard" role="group" aria-label="مشاهد الجولة">
               <button
@@ -226,7 +225,7 @@ export function RtHero() {
               إلى تفاصيله
             </h2>
             <Link className="tour-action" href="/ar/projects?category=سكني">
-              مشاريعنا السكنية <ArrowUpLeft size={20} />
+              مشاريعنا السكنية
             </Link>
           </div>
           <small>تصوّر داخلي توضيحي</small>

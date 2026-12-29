@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { ArrowUpLeft, ArrowLeft, ArrowRight, MapPin } from "lucide-react";
+import { ArrowLeft, ArrowRight, MapPin } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 import { projects } from "@/lib/content";
@@ -45,9 +45,6 @@ export function Showcase() {
               className={i === index ? "visible" : ""}
             />
           ))}
-          <span className="view-mark">
-            <ArrowUpLeft />
-          </span>
         </Link>
         <div className="stage-caption">
           <Link href={"/ar/projects/" + current.slug} aria-live="polite">

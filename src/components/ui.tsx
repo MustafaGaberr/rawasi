@@ -1,6 +1,6 @@
 import Link from "next/link";
 import Image from "next/image";
-import { ArrowUpLeft, MapPin } from "lucide-react";
+import { MapPin } from "lucide-react";
 import { conceptualImageCaption, type Project, type MediaRecord } from "@/lib/content";
 
 export function SectionHeading({
@@ -33,7 +33,6 @@ export function ActionLink({
   return (
     <Link className={`button${secondary ? " secondary" : ""}${light ? " on-dark" : ""}`} href={href}>
       {children}
-      <ArrowUpLeft size={19} aria-hidden="true" />
     </Link>
   );
 }
@@ -71,9 +70,6 @@ export function ProjectCard({ project, large = false }: { project: Project; larg
             sizes="(max-width:760px) 100vw, 45vw"
             style={{ objectPosition: project.imagePosition }}
           />
-          <span className="view-mark">
-            <ArrowUpLeft />
-          </span>
         </div>
         <div className="spec">
           <div>

@@ -2,7 +2,6 @@
 
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
-import { ArrowUpLeft } from "lucide-react";
 import { SITE } from "@/lib/data/rawasi";
 
 type RevealState = "ready" | "armed" | "shown";
@@ -83,7 +82,6 @@ export function HomeContactCta() {
           <div className="home-cta-action">
             <Link href="/ar/contact" className="home-cta-btn">
               <span>ناقش مشروعك معنا</span>
-              <ArrowUpLeft size={20} aria-hidden="true" />
             </Link>
           </div>
 
@@ -126,11 +124,6 @@ export function HomeContactCta() {
                   <path d="M9.6 9.3c.2-.4.5-.5.8-.5h.5c.2 0 .4.1.5.4l.7 1.6c.1.2 0 .5-.1.6l-.5.6c-.1.1-.1.3 0 .5a7 7 0 0 0 3 2.7c.2.1.4.1.5-.1l.6-.7c.2-.2.4-.2.6-.1l1.5.7c.2.1.3.3.3.5v.5c0 .4-.2.7-.6.9-.6.3-1.4.4-2.1.2a10.4 10.4 0 0 1-5.8-5.1c-.4-.8-.6-1.7-.4-2.6z" />
                 </svg>
                 <span>واتساب</span>
-                <ArrowUpLeft
-                  size={15}
-                  aria-hidden="true"
-                  className="home-cta-channel-arrow"
-                />
               </a>
             </div>
           </div>

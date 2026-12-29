@@ -41,6 +41,8 @@
   --color-border-strong:  var(--neutral-300);
   --color-border-control: var(--neutral-500);
   --color-border-on-dark: rgba(255,255,255,.24);
+  --color-surface-on-dark: rgba(255, 255, 255, 0.08);
+  --color-surface-on-dark-hover: rgba(255, 255, 255, 0.14);
   --color-separator:      var(--neutral-200);
 
   --color-accent:         var(--teal-600);

@@ -2,7 +2,6 @@
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
-import { ArrowUpLeft } from "lucide-react";
 import type { Service } from "@/lib/data/rawasi";
 
 export type ServiceGroupDef = {
@@ -66,7 +65,7 @@ export function HomeServices({ services }: Props) {
             <h2 id="home-services-title">كيف نخدم مشروعك؟</h2>
           </div>
           <Link href="/ar/services" className="line-link">
-            جميع الخدمات <ArrowUpLeft size={19} aria-hidden="true" />
+            جميع الخدمات
           </Link>
         </div>
 
@@ -95,11 +94,6 @@ export function HomeServices({ services }: Props) {
                         className="hs-link"
                       >
                         <span className="hs-link-text">{service.title}</span>
-                        <ArrowUpLeft
-                          size={17}
-                          className="hs-arrow"
-                          aria-hidden="true"
-                        />
                       </Link>
                     </li>
                   ))}
@@ -125,11 +119,6 @@ export function HomeServices({ services }: Props) {
                         className="hs-link"
                       >
                         <span className="hs-link-text">{service.title}</span>
-                        <ArrowUpLeft
-                          size={17}
-                          className="hs-arrow"
-                          aria-hidden="true"
-                        />
                       </Link>
                     </li>
                   ))}

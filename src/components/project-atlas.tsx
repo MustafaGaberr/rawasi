@@ -4,7 +4,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import dynamic from "next/dynamic";
-import { ArrowUpLeft, Compass, MapPin, Menu, X } from "lucide-react";
+import { Compass, MapPin, Menu, X } from "lucide-react";
 import { SA_PROV, SA_VIEW, saProject, saUnproject } from "@/lib/sa-geo";
 import { projectHref, type City, type Project } from "@/lib/projects";
 
@@ -870,7 +870,6 @@ export function ProjectAtlas({ cities, projects }: Props) {
                             </span>
                             <Link href={projectHref(p)} className="gl-go" aria-label={`صفحة ${p.title}`}>
                               <span>عرض المشروع</span>
-                              <ArrowUpLeft size={15} aria-hidden="true" />
                             </Link>
                           </div>
                         </li>

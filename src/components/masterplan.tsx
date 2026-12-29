@@ -3,7 +3,6 @@ import { useRef, useState } from "react";
 import {
   Search,
   MousePointer2,
-  ArrowUpLeft,
   RotateCcw,
   MoveHorizontal,
   Compass,
@@ -157,7 +156,6 @@ export function PlanPreview() {
         </p>
         <Link className="text-link" href="/ar/projects/ajdal#masterplan">
           جرّب المخطط التفاعلي
-          <ArrowUpLeft size={18} aria-hidden="true" />
         </Link>
         <small>نموذج توضيحي لا يمثل المخطط الرسمي</small>
       </div>
@@ -327,7 +325,6 @@ export function Masterplan() {
               </dl>
               <Link className="button light-button" href="#project-contact">
                 استفسر عن المشروع
-                <ArrowUpLeft size={17} aria-hidden="true" />
               </Link>
               <small>
                 هذا الاختيار للتجربة فقط، ولا يُعد حجزًا أو عرض بيع.

@@ -1,6 +1,6 @@
 "use client";
 import { useEffect, useState, type ReactNode } from "react";
-import { ArrowUpLeft, CheckCircle2, X } from "lucide-react";
+import { CheckCircle2, X } from "lucide-react";
 
 /** Button that opens the contact form in a modal, with the same fields as /ar/contact. */
 export function ContactModalButton({ className = "rt-cta-btn", children = "تواصل معنا" }: { className?: string; children?: ReactNode }) {
@@ -51,7 +51,7 @@ export function ContactModalButton({ className = "rt-cta-btn", children = "تو�
                 </select>
               </label>
               <label>الرسالة<textarea name="message" rows={4} maxLength={800} placeholder="كيف نقدر نساعدك؟" /></label>
-              <button type="submit">إرسال الرسالة <ArrowUpLeft size={18} aria-hidden="true" /></button>
+              <button type="submit">إرسال الرسالة</button>
               {sent && (
                 <div className="rt-modal-ok" role="status">
                   <CheckCircle2 size={18} aria-hidden="true" />

@@ -3,7 +3,7 @@ import { useState, useEffect, useRef } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { usePathname } from "next/navigation";
-import { Menu, X, ArrowUpLeft, Globe2 } from "lucide-react";
+import { Menu, X, Globe2 } from "lucide-react";
 import { navigation } from "@/lib/content";
 
 export function Header() {
@@ -68,7 +68,6 @@ export function Header() {
             </span>
             <Link className="header-contact" href="/ar#contact">
               تواصل معنا
-              <ArrowUpLeft size={17} aria-hidden="true" />
             </Link>
             <button
               ref={trigger}
@@ -96,7 +95,6 @@ export function Header() {
                 aria-current={pathname === n.href ? "page" : undefined}
               >
                 {n.label}
-                <ArrowUpLeft size={18} aria-hidden="true" />
               </Link>
             ))}
             <Link href="/ar#contact" onClick={() => setOpen(false)}>

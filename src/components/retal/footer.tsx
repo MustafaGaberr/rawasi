@@ -1,6 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowUp, ArrowUpLeft, Mail, Phone } from "lucide-react";
+import { ArrowUp, Mail, Phone } from "lucide-react";
 import { SITE } from "@/lib/data/rawasi";
 import { projects } from "@/lib/content";
 
@@ -89,7 +89,6 @@ export function RtFooter() {
           {SITE.socials.map((s) => (
             <a key={s.href} href={s.href} target="_blank" rel="noreferrer">
               {s.label}
-              <ArrowUpLeft size={16} aria-hidden="true" />
             </a>
           ))}
           <a href="#main" className="base-top-link">

@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { ArrowUpLeft, Copy, Mail, MapPin, MessageCircle, PencilLine, Phone } from "lucide-react";
+import { Copy, Mail, MapPin, MessageCircle, PencilLine, Phone } from "lucide-react";
 import { SITE } from "@/lib/data/rawasi";
 import { projects } from "@/lib/content";
 import { RawasiSelect } from "./rawasi-select";
@@ -38,7 +38,6 @@ export function Contact({ subject = "" }: { subject?: string }) {
                 <bdi dir="ltr">+966112386090</bdi>
               </strong>
             </span>
-            <ArrowUpLeft size={18} aria-hidden="true" className="desk-channel-arrow" />
           </a>
           <a href={SITE.whatsappHref} target="_blank" rel="noreferrer" className="desk-channel-card">
             <span className="desk-channel-icon" aria-hidden="true">
@@ -48,7 +47,6 @@ export function Contact({ subject = "" }: { subject?: string }) {
               <small>واتساب</small>
               <strong>خدمة العملاء المباشرة</strong>
             </span>
-            <ArrowUpLeft size={18} aria-hidden="true" className="desk-channel-arrow" />
           </a>
           <a href={"mailto:" + SITE.email} className="desk-channel-card">
             <span className="desk-channel-icon" aria-hidden="true">
@@ -60,7 +58,6 @@ export function Contact({ subject = "" }: { subject?: string }) {
                 <bdi dir="ltr">{SITE.email}</bdi>
               </strong>
             </span>
-            <ArrowUpLeft size={18} aria-hidden="true" className="desk-channel-arrow" />
           </a>
           <a href={SITE.offices[0].mapHref} target="_blank" rel="noreferrer" className="desk-channel-card">
             <span className="desk-channel-icon" aria-hidden="true">
@@ -70,7 +67,6 @@ export function Contact({ subject = "" }: { subject?: string }) {
               <small>المقر الرئيسي</small>
               <strong>{SITE.address}</strong>
             </span>
-            <ArrowUpLeft size={18} aria-hidden="true" className="desk-channel-arrow" />
           </a>
         </div>
       </div>
@@ -125,7 +121,6 @@ export function Contact({ subject = "" }: { subject?: string }) {
         {!draft ? (
           <button className="solid" type="submit">
             <span>معاينة الرسالة</span>
-            <ArrowUpLeft size={19} aria-hidden="true" />
           </button>
         ) : (
           <div className="draft-review" role="status">

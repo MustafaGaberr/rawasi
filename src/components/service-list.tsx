@@ -3,7 +3,6 @@
 import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useState } from "react";
-import { ArrowUpLeft } from "lucide-react";
 import { SERVICES } from "@/lib/data/rawasi";
 
 const photos = [
@@ -72,7 +71,7 @@ export function ServiceList() {
                 <p key={j}>{p}</p>
               ))}
               <Link className="line-link" href={"/ar/contact?service=" + s.slug}>
-                استفسر عن الخدمة <ArrowUpLeft size={18} />
+                استفسر عن الخدمة
               </Link>
             </div>
           </article>

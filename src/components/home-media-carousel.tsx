@@ -5,7 +5,7 @@ import type { KeyboardEvent, PointerEvent } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { motion } from "framer-motion";
-import { ArrowUpLeft, ChevronLeft, ChevronRight } from "lucide-react";
+import { ChevronLeft, ChevronRight } from "lucide-react";
 import type { MediaRecord } from "@/lib/content";
 
 type Props = {
@@ -273,7 +273,7 @@ export function HomeMediaCarousel({
             <h2 id="home-media-title">أخبار رواسي</h2>
           </div>
           <Link className="line-link" href="/ar/media">
-            المركز الإعلامي <ArrowUpLeft size={19} aria-hidden="true" />
+            المركز الإعلامي
           </Link>
         </div>
 
@@ -621,7 +621,6 @@ export function HomeMediaCarousel({
                           <div className="hmc-actions">
                             <Link href={item.href} className="hmc-read-link">
                               <span>اقرأ المزيد</span>
-                              <ArrowUpLeft size={18} aria-hidden="true" />
                             </Link>
                           </div>
                         </div>
