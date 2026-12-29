@@ -144,8 +144,13 @@ async function ready(page) {
     const atlas = page.locator("#world");
     await atlas.scrollIntoViewIfNeeded();
     assert.equal(await page.locator(".map-modal").count(), 0);
-    await atlas.locator(".gl-tabs button[data-city='riyadh']").click();
+    assert.equal(await atlas.locator(".gl-credit").count(), 0);
+    await atlas.locator(".gl-fluid-trigger").click();
+    await atlas.locator(".gl-fluid-item[data-city='riyadh']").click();
     await atlas.locator(".gl-citywrap").waitFor();
+    assert.equal(await atlas.locator(".gl-panel.is-open").count(), 0);
+    await atlas.locator(".cm-mk").first().click();
+    await atlas.locator(".gl-panel.is-open").waitFor();
     assert.match(await atlas.locator(".gl-panel").innerText(), /صناعية الشمال/);
     await atlas.locator(".gl-mini").click();
     await atlas.locator(".gl-citywrap").waitFor({ state: "detached" });
@@ -160,9 +165,10 @@ async function ready(page) {
     });
     await touch.goto(base + "/ar");
     await touch.locator("#world").scrollIntoViewIfNeeded();
-    await touch.locator(".gl-regions-btn").tap();
-    await touch.locator("#gl-regions button", { hasText: "الرياض" }).tap();
-    assert.match(await touch.locator(".gl-panel").innerText(), /صناعية الشمال/);
+    await touch.locator(".gl-fluid-trigger").tap();
+    await touch.locator(".gl-fluid-item[data-city='riyadh']").tap();
+    await touch.locator(".gl-citywrap").waitFor();
+    assert.equal(await touch.locator(".gl-panel.is-open").count(), 0);
     await touch.locator(".hamburger").tap();
     await touch.locator(".mobile-nav a[href='/ar/projects']").tap();
     await touch.waitForURL("**/ar/projects");

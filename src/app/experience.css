@@ -5621,51 +5621,200 @@ html:has(dialog[open]) {
   }
 }
 
-/* Pill city tabs */
-.rt .gl-tabs {
+/* Fluid navigation menu (@deepaksslibra/fluid-menu style) */
+.rt .gl-fluid {
   position: absolute;
-  z-index: 8;
-  bottom: 26px;
-  inset-inline: 20px 160px;
+  z-index: 9;
+  bottom: 24px;
+  inset-inline-start: 20px;
   display: flex;
-  gap: 8px;
-  overflow-x: auto;
-  scrollbar-width: none;
+  flex-direction: column-reverse;
+  align-items: flex-start;
   opacity: 0;
   pointer-events: none;
-  transition: opacity 500ms var(--ease) 200ms;
-  justify-content: flex-start;
+  transition: opacity 420ms var(--ease);
 }
-.rt .gl-tabs::-webkit-scrollbar {
-  display: none;
-}
-.rt .gl-tabs.is-on {
+.rt .gl-fluid.is-on {
   opacity: 1;
   pointer-events: auto;
 }
-.rt .gl-tabs button {
-  flex: none;
-  min-height: 44px;
-  padding: 8px 20px;
+.rt .gl-fluid-trigger {
+  position: relative;
+  z-index: 2;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 52px;
+  padding: 6px 16px 6px 8px;
   border: 1px solid var(--color-border);
   border-radius: var(--radius-pill);
   background: var(--color-gl-surface);
+  backdrop-filter: blur(16px);
+  color: var(--color-text-primary);
+  font-family: var(--font-arabic), sans-serif;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 0 10px 28px var(--color-shadow);
+  transition:
+    background-color var(--duration) var(--ease),
+    border-color var(--duration) var(--ease),
+    transform var(--duration) var(--ease);
+}
+.rt .gl-fluid-icon {
+  position: relative;
+  width: 36px;
+  height: 36px;
+  border-radius: var(--radius-pill);
+  background: var(--color-bg-inverse);
+  color: var(--color-text-inverse);
+  display: grid;
+  place-items: center;
+  flex: none;
+  transition: background-color 280ms var(--ease);
+}
+.rt .gl-fluid[data-expanded="true"] .gl-fluid-icon {
+  background: var(--color-accent);
+}
+.rt .gl-fi-open,
+.rt .gl-fi-close {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  transition:
+    transform 300ms cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 240ms var(--ease);
+}
+.rt .gl-fi-open {
+  opacity: 1;
+  transform: scale(1) rotate(0deg);
+}
+.rt .gl-fi-close {
+  opacity: 0;
+  transform: scale(0) rotate(-180deg);
+}
+.rt .gl-fluid[data-expanded="true"] .gl-fi-open {
+  opacity: 0;
+  transform: scale(0) rotate(180deg);
+}
+.rt .gl-fluid[data-expanded="true"] .gl-fi-close {
+  opacity: 1;
+  transform: scale(1) rotate(0deg);
+}
+.rt .gl-fluid-badge {
+  min-width: 24px;
+  height: 24px;
+  padding-inline: 6px;
+  border-radius: var(--radius-pill);
+  background: var(--color-bg-subtle);
+  color: var(--color-text-primary);
+  display: grid;
+  place-items: center;
+  font-size: 12px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+.rt .gl-fluid-stack {
+  display: flex;
+  flex-direction: column-reverse;
+  align-items: flex-start;
+  gap: 8px;
+  padding-bottom: 10px;
+  pointer-events: none;
+}
+.rt .gl-fluid[data-expanded="true"] .gl-fluid-stack {
+  pointer-events: auto;
+}
+.rt .gl-fluid-item {
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  min-width: 156px;
+  min-height: 46px;
+  padding: 8px 16px 8px 10px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-pill);
+  background: var(--color-gl-surface);
+  backdrop-filter: blur(16px);
   color: var(--color-text-primary);
   font-family: var(--font-arabic), sans-serif;
   font-size: 14px;
   font-weight: 600;
   cursor: pointer;
-  box-shadow: 0 4px 14px var(--color-shadow);
-  backdrop-filter: blur(8px);
+  box-shadow: 0 8px 24px var(--color-shadow);
+  opacity: 0;
+  transform: translateY(calc((var(--idx, 0) + 1) * 28px)) scale(0.84);
+  pointer-events: none;
+  will-change: transform, opacity;
   transition:
-    background var(--duration) var(--ease),
+    transform 360ms cubic-bezier(0.22, 1, 0.36, 1) calc(var(--idx, 0) * 35ms),
+    opacity 260ms var(--ease) calc(var(--idx, 0) * 30ms),
+    background-color var(--duration) var(--ease),
     color var(--duration) var(--ease),
     border-color var(--duration) var(--ease);
 }
-.rt .gl-tabs button.is-on {
+.rt .gl-fluid[data-expanded="true"] .gl-fluid-item {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+  pointer-events: auto;
+}
+.rt .gl-fluid-item b {
+  min-width: 24px;
+  height: 24px;
+  padding-inline: 6px;
+  border-radius: var(--radius-pill);
+  background: var(--color-bg-subtle);
+  color: var(--color-text-secondary);
+  display: grid;
+  place-items: center;
+  font-size: 12px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+.rt .gl-fluid-item.is-on {
   background: var(--color-bg-inverse);
   color: var(--color-text-inverse);
   border-color: var(--color-bg-inverse);
+}
+.rt .gl-fluid-item.is-on b {
+  background: var(--color-accent);
+  color: var(--color-text-inverse);
+}
+.rt .gl-city-projects {
+  position: absolute;
+  z-index: 4;
+  top: calc(var(--bar) + 14px);
+  inset-inline-start: 118px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 6px 14px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-pill);
+  background: var(--color-gl-surface);
+  backdrop-filter: blur(12px);
+  color: var(--color-text-primary);
+  font-family: var(--font-arabic), sans-serif;
+  font-size: 13.5px;
+  font-weight: 600;
+  cursor: pointer;
+  box-shadow: 0 4px 14px var(--color-shadow);
+  transition: background-color var(--duration) var(--ease), color var(--duration) var(--ease);
+}
+.rt .gl-city-projects b {
+  min-width: 22px;
+  height: 22px;
+  padding-inline: 5px;
+  border-radius: var(--radius-pill);
+  background: var(--color-bg-inverse);
+  color: var(--color-text-inverse);
+  display: grid;
+  place-items: center;
+  font-size: 11.5px;
+  font-variant-numeric: tabular-nums;
 }
 
 /* Return-to-Saudi mini-map button */
@@ -5706,19 +5855,7 @@ html:has(dialog[open]) {
 }
 
 .rt .gl-credit {
-  position: absolute;
-  z-index: 5;
-  bottom: 6px;
-  inset-inline-start: 20px;
-  margin: 0;
-  font-size: 11px;
-  color: var(--color-text-inverse-muted);
-  opacity: 0.85;
-}
-.rt .gl-credit a {
-  color: var(--color-text-inverse);
-  text-decoration: underline;
-  text-underline-offset: 2px;
+  display: none;
 }
 
 /* Inline CityMap container & frosted loader */
@@ -5832,18 +5969,13 @@ html:has(dialog[open]) {
   right: 20px;
 }
 .rt .gl .cm .maplibregl-ctrl-attrib {
-  font-size: 11px;
-  color: var(--color-text-body);
-}
-.rt .gl .cm .maplibregl-ctrl-attrib a {
-  color: var(--color-text-primary);
+  display: none;
 }
 .rt .gl .cm-mk {
   border: 0;
   background: none;
   padding: 0 0 12px;
   cursor: pointer;
-  position: relative;
 }
 .rt .gl .cm-mk span {
   display: block;
@@ -5878,6 +6010,17 @@ html:has(dialog[open]) {
   margin-left: -6px;
   border: 6px solid transparent;
   border-top-color: var(--color-bg-surface);
+}
+.rt .gl .cm-mk.is-active span {
+  background: var(--color-bg-inverse);
+  color: var(--color-text-inverse);
+  transform: scale(1.06);
+}
+.rt .gl .cm-mk.is-active::before {
+  border-top-color: var(--color-bg-inverse);
+}
+.rt .gl .cm-mk.is-active::after {
+  background: var(--color-accent);
 }
 .rt .gl .cm-popup .maplibregl-popup-content {
   padding: 0;
@@ -5964,41 +6107,57 @@ html:has(dialog[open]) {
   font-size: 12px;
 }
 
-/* Sliding side drawer (modern Rawasi card layout) */
+/* Sliding floating side drawer (modern Rawasi card layout) */
 .rt .gl-panel {
   position: absolute;
   z-index: 10;
-  top: 0;
-  bottom: 0;
-  inset-inline-start: 0;
-  width: min(410px, 92vw);
-  padding: calc(var(--bar) + 16px) 22px 16px;
+  top: calc(var(--bar) + 16px);
+  bottom: 20px;
+  inset-inline-start: 20px;
+  width: min(390px, calc(100vw - 40px));
+  padding: 20px;
   display: flex;
   flex-direction: column;
   min-height: 0;
-  background: var(--color-bg-surface);
+  border-radius: 16px;
+  border: 1px solid var(--color-border);
+  background: var(--color-gl-surface);
+  backdrop-filter: blur(20px);
   color: var(--color-text-primary);
-  box-shadow: -16px 0 50px var(--color-shadow);
-  transform: translateX(104%);
+  box-shadow: 0 24px 64px var(--color-shadow);
+  transform: translateX(calc(100% + 36px));
   visibility: hidden;
-  transition: transform 520ms var(--ease), visibility 0s 520ms;
+  transition: transform 460ms var(--ease), visibility 0s 460ms;
 }
 .rt .gl-panel.is-open {
   transform: none;
   visibility: visible;
-  transition: transform 520ms var(--ease), visibility 0s;
+  transition: transform 460ms var(--ease), visibility 0s;
 }
 .rt .gl-panel-head {
   display: flex;
   align-items: center;
   gap: 12px;
-  margin-bottom: 12px;
+  padding-bottom: 14px;
+  margin-bottom: 14px;
+  border-bottom: 1px solid var(--color-border);
+}
+.rt .gl-panel-title {
+  flex: 1;
+  min-width: 0;
+  display: grid;
+  gap: 2px;
+}
+.rt .gl-panel-kicker {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--color-accent);
+  line-height: 1.3;
 }
 .rt .gl-panel-head h3 {
-  flex: 1;
   margin: 0;
   font-family: var(--brand-type);
-  font-size: 21px;
+  font-size: 20px;
   font-weight: 700;
   color: var(--color-text-primary);
 }
@@ -6015,8 +6174,8 @@ html:has(dialog[open]) {
   font-variant-numeric: tabular-nums;
 }
 .rt .gl-x {
-  width: 38px;
-  height: 38px;
+  width: 40px;
+  height: 40px;
   display: grid;
   place-items: center;
   border: 1px solid var(--color-border-strong);
@@ -6034,11 +6193,12 @@ html:has(dialog[open]) {
   display: inline-flex;
   align-items: center;
   gap: 6px;
+  min-height: 38px;
   margin-bottom: 14px;
-  padding: 7px 14px;
+  padding: 6px 14px;
   border: 1px solid var(--color-border);
   border-radius: var(--radius-pill);
-  background: var(--color-bg-subtle);
+  background: var(--color-bg-surface);
   color: var(--color-text-primary);
   font-family: var(--font-arabic), sans-serif;
   font-size: 13px;
@@ -6050,11 +6210,14 @@ html:has(dialog[open]) {
   flex: 1;
   min-height: 0;
   overflow: auto;
-  padding-bottom: 16px;
+  padding-bottom: 8px;
   scrollbar-width: thin;
 }
 .rt .gl-group {
   margin-bottom: 20px;
+}
+.rt .gl-group:last-child {
+  margin-bottom: 0;
 }
 .rt .gl-gk {
   display: flex;
@@ -6084,57 +6247,93 @@ html:has(dialog[open]) {
   margin: 0;
   padding: 0;
   display: grid;
-  gap: 12px;
+  gap: 14px;
 }
 .rt .gl-group li {
-  display: grid;
-  grid-template-columns: 68px 1fr;
-  gap: 10px 14px;
-  align-items: center;
-  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  padding: 0;
+  overflow: hidden;
   border: 1px solid var(--color-border);
   border-radius: var(--radius-card);
   background: var(--color-bg-surface);
   opacity: 0;
-  transform: translateX(20px);
+  transform: translateY(14px);
   transition:
-    opacity 420ms var(--ease),
-    transform 420ms var(--ease),
-    border-color var(--duration) var(--ease);
+    opacity 360ms var(--ease),
+    transform 360ms var(--ease),
+    border-color var(--duration) var(--ease),
+    box-shadow var(--duration) var(--ease);
+}
+.rt .gl-group li.is-active {
+  border-color: var(--color-accent);
+  box-shadow: 0 0 0 1px var(--color-accent);
 }
 .rt .gl-panel.is-open .gl-group li {
   opacity: 1;
   transform: none;
 }
 .rt .gl-panel.is-open .gl-group li:nth-child(1) {
-  transition-delay: 140ms;
+  transition-delay: 80ms;
 }
 .rt .gl-panel.is-open .gl-group li:nth-child(2) {
-  transition-delay: 220ms;
+  transition-delay: 140ms;
 }
 .rt .gl-panel.is-open .gl-group li:nth-child(n + 3) {
-  transition-delay: 280ms;
+  transition-delay: 200ms;
 }
-.rt .gl-group li img {
-  width: 68px;
-  height: 68px;
+.rt .gl-card-media {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  background: var(--color-bg-subtle);
+}
+.rt .gl-card-media img {
   object-fit: cover;
-  border-radius: var(--radius-photo);
+  transition: transform var(--duration-photo) var(--ease);
 }
-.rt .gl-group li strong {
+.rt .gl-card-chip,
+.rt .gl-card-badge {
+  position: absolute;
+  top: 10px;
+  padding: 4px 10px;
+  border-radius: var(--radius-pill);
+  font-size: 11.5px;
+  font-weight: 600;
+  line-height: 1.4;
+}
+.rt .gl-card-chip {
+  inset-inline-start: 10px;
+  background: var(--color-photo-glass);
+  backdrop-filter: blur(8px);
+  color: var(--color-text-inverse);
+}
+.rt .gl-card-badge {
+  inset-inline-end: 10px;
+  background: var(--color-accent);
+  color: var(--color-text-inverse);
+}
+.rt .gl-card-body {
+  padding: 14px 16px 16px;
+  display: grid;
+  gap: 6px;
+}
+.rt .gl-card-body strong {
   display: block;
   font-family: var(--brand-type);
-  font-size: 15.5px;
+  font-size: 16.5px;
   font-weight: 700;
   color: var(--color-text-primary);
+  line-height: 1.35;
 }
-.rt .gl-group li > div span {
+.rt .gl-card-body > span {
   font-size: 13px;
   color: var(--color-text-muted);
 }
-.rt .gl-group li .gl-go,
+.rt .gl-card-body .gl-go,
 .rt .gl-go {
-  grid-column: 1 / -1;
+  margin-top: 8px;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -6149,23 +6348,11 @@ html:has(dialog[open]) {
   text-decoration: none;
   transition: background var(--duration) var(--ease);
 }
-.rt .gl-group li .gl-go span {
+.rt .gl-card-body .gl-go span {
   color: var(--color-text-inverse);
 }
-
-/* Mobile regions selector (hidden on desktop) */
-.rt .gl-regions-btn,
-.rt .gl-regions {
-  display: none;
-}
-
-.rt .gl :focus-visible {
-  outline: 3px solid var(--color-focus-on-dark);
-  outline-offset: 2px;
-}
 .rt .gl-panel :focus-visible,
-.rt .gl-tabs :focus-visible,
-.rt .gl-regions :focus-visible {
+.rt .gl-fluid :focus-visible {
   outline-color: var(--color-focus);
 }
 
@@ -6183,9 +6370,24 @@ html:has(dialog[open]) {
     r: 16;
     fill: var(--color-accent);
   }
-  .rt .gl-tabs button:not(.is-on):hover {
+  .rt .gl-fluid-trigger:hover {
+    border-color: var(--color-bg-inverse);
+  }
+  .rt .gl-fluid-item:not(.is-on):hover {
     background: var(--color-bg-surface);
     border-color: var(--color-bg-inverse);
+  }
+  .rt .gl-city-projects:hover {
+    background: var(--color-bg-inverse);
+    color: var(--color-text-inverse);
+    border-color: var(--color-bg-inverse);
+  }
+  .rt .gl-city-projects:hover b {
+    background: var(--color-bg-surface);
+    color: var(--color-text-primary);
+  }
+  .rt .gl-group li:hover .gl-card-media img {
+    transform: scale(1.04);
   }
   .rt .gl-mini:hover {
     transform: scale(1.04);
@@ -6249,105 +6451,29 @@ html:has(dialog[open]) {
     font-size: clamp(24px, 7vw, 34px);
     margin-bottom: 12px;
   }
-  .rt .gl-tabs {
-    display: none;
-  }
-  .rt .gl-regions-btn {
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    position: absolute;
-    z-index: 8;
-    bottom: 24px;
+  .rt .gl-fluid {
+    bottom: 20px;
     inset-inline-start: 16px;
-    min-height: 44px;
-    padding: 8px 16px;
-    border: 1px solid var(--color-border);
-    border-radius: var(--radius-pill);
-    background: var(--color-gl-surface);
-    color: var(--color-text-primary);
-    font-family: var(--font-arabic), sans-serif;
-    font-size: 13.5px;
-    font-weight: 600;
-    box-shadow: 0 6px 18px var(--color-shadow);
-    opacity: 0;
-    pointer-events: none;
-    transition: opacity 350ms var(--ease);
   }
-  .rt .gl-regions-btn.is-on {
-    opacity: 1;
-    pointer-events: auto;
-  }
-  .rt .gl-regions-btn b {
-    min-width: 22px;
-    height: 22px;
-    border-radius: var(--radius-pill);
-    background: var(--color-bg-inverse);
-    color: var(--color-text-inverse);
-    display: grid;
-    place-items: center;
-    font-size: 11px;
-  }
-  .rt .gl-regions {
-    flex-direction: column;
-    gap: 4px;
-    position: absolute;
-    z-index: 8;
-    bottom: 76px;
-    inset-inline-start: 16px;
-    width: min(230px, 70vw);
-    padding: 8px;
-    border-radius: var(--radius-card);
-    background: var(--color-gl-surface);
-    box-shadow: 0 14px 40px var(--color-shadow);
-    opacity: 0;
-    pointer-events: none;
-    transition: opacity 260ms var(--ease);
-  }
-  .rt .gl-regions.is-open {
-    display: flex;
-    opacity: 1;
-    pointer-events: auto;
-  }
-  .rt .gl-regions button {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 10px;
-    width: 100%;
-    min-height: 44px;
-    padding: 8px 12px;
-    border: 0;
-    border-radius: var(--radius-btn);
-    background: transparent;
-    color: var(--color-text-primary);
-    font-family: var(--font-arabic), sans-serif;
-    font-size: 14px;
-    font-weight: 500;
-    text-align: start;
-  }
-  .rt .gl-regions button.is-on {
-    background: var(--color-bg-inverse);
-    color: var(--color-text-inverse);
+  .rt .gl-city-projects {
+    top: calc(var(--bar) + 12px);
+    inset-inline-start: 108px;
   }
   .rt .gl-mini {
     width: 98px;
     height: 64px;
-    bottom: 24px;
+    bottom: 20px;
     inset-inline-end: 16px;
-  }
-  .rt .gl-credit {
-    display: none;
   }
   .rt .gl-panel {
     top: auto;
     bottom: 0;
     inset-inline: 0;
     width: 100%;
-    max-height: 56%;
-    padding: 16px 18px 14px;
-    border-radius: 18px 18px 0 0;
-    transform: translateY(102%);
+    max-height: 62%;
+    padding: 16px 18px 18px;
+    border-radius: 20px 20px 0 0;
+    transform: translateY(104%);
     box-shadow: 0 -16px 44px var(--color-shadow);
   }
   .rt .gl-panel.is-open {

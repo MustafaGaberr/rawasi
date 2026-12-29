@@ -2,7 +2,7 @@
 import { useEffect, useRef, useState } from "react";
 import { Layers, Move, Lock } from "lucide-react";
 import "maplibre-gl/dist/maplibre-gl.css";
-import { projectHref, type City, type Project } from "@/lib/projects";
+import type { City, Project } from "@/lib/projects";
 
 /**
  * Real interactive map (MapLibre GL, BSD-3).
@@ -18,18 +18,38 @@ const AR_TEXT = ["coalesce", ["get", "name:ar"], ["get", "name:latin"], ["get", 
 export function CityMap({
   city,
   projects,
+  activeProjectSlug,
   onReady,
+  onSelectProject,
+  onMapInteract,
 }: {
   city: City;
   projects: Project[];
+  activeProjectSlug?: string | null;
   onReady?: () => void;
+  onSelectProject?: (slug: string) => void;
+  onMapInteract?: () => void;
 }) {
   const box = useRef<HTMLDivElement>(null);
   const mapRef = useRef<import("maplibre-gl").Map | null>(null);
+  const markersRef = useRef<Map<string, HTMLButtonElement>>(new Map());
+  const onSelectRef = useRef(onSelectProject);
+  const onInteractRef = useRef(onMapInteract);
   const [sat, setSat] = useState(false);
   const satRef = useRef(false);
   const [pan, setPan] = useState(false);
   const apply = useRef<() => void>(() => {});
+
+  useEffect(() => {
+    onSelectRef.current = onSelectProject;
+    onInteractRef.current = onMapInteract;
+  }, [onSelectProject, onMapInteract]);
+
+  useEffect(() => {
+    markersRef.current.forEach((btn, slug) => {
+      btn.classList.toggle("is-active", slug === activeProjectSlug);
+    });
+  }, [activeProjectSlug]);
 
   useEffect(() => {
     let disposed = false;
@@ -58,14 +78,18 @@ export function CityMap({
         map.touchPitch.disable();
         map.scrollZoom.disable();
       }
-      map.addControl(
-        new ml.AttributionControl({
-          compact: true,
-          customAttribution:
-            'Satellite: <a href="https://cloudless.eox.at" target="_blank" rel="noopener">EOxCloudless</a> by EOX IT Services GmbH (Contains modified Copernicus Sentinel data 2016 &amp; 2017), CC BY 4.0',
-        }),
-        "bottom-left",
-      );
+      const notifyInteract = () => onInteractRef.current?.();
+      map.on("dragstart", notifyInteract);
+      map.on("dragend", notifyInteract);
+      map.on("movestart", (ev) => {
+        if (ev.originalEvent) notifyInteract();
+      });
+      map.on("zoomstart", (ev) => {
+        if (ev.originalEvent) notifyInteract();
+      });
+      map.on("rotatestart", (ev) => {
+        if (ev.originalEvent) notifyInteract();
+      });
       map.addControl(
         new ml.NavigationControl({ showCompass: true }),
         matchMedia("(max-width:900px)").matches ? "top-left" : "bottom-right",
@@ -121,41 +145,32 @@ export function CityMap({
           if (/shield/.test(l.id)) map.setLayoutProperty(l.id, "visibility", "none");
         apply.current();
 
+        const markers = markersRef.current;
+        markers.clear();
         const bounds = new ml.LngLatBounds();
         projects.forEach((p) => {
           const lng = p.lng,
             lat = p.lat;
           bounds.extend([lng, lat]);
           const el = document.createElement("button");
+          el.type = "button";
           el.className = "cm-mk";
+          el.dataset.project = p.slug;
           el.setAttribute("aria-label", p.title);
+          if (p.slug === activeProjectSlug) el.classList.add("is-active");
           const t = document.createElement("span");
           t.textContent = p.title;
           el.appendChild(t);
-          const popup = new ml.Popup({
-            offset: 34,
-            closeButton: false,
-            className: "cm-popup",
-            maxWidth: "280px",
+          el.addEventListener("click", (ev) => {
+            ev.stopPropagation();
+            onSelectRef.current?.(p.slug);
+            map.easeTo({
+              center: [lng, lat],
+              duration: matchMedia("(prefers-reduced-motion: reduce)").matches ? 0 : 650,
+            });
           });
-          const pop = document.createElement("div");
-          pop.className = "cm-pop-in";
-          pop.dir = "rtl";
-          const img = document.createElement("img");
-          img.src = p.image;
-          img.alt = "";
-          const tx = document.createElement("div");
-          const s1 = document.createElement("strong");
-          s1.textContent = p.title;
-          const s2 = document.createElement("small");
-          s2.textContent = `${p.category} · ${city.name}`;
-          const a = document.createElement("a");
-          a.href = projectHref(p);
-          a.textContent = "عرض المشروع";
-          tx.append(s1, s2, a);
-          pop.append(img, tx);
-          popup.setDOMContent(pop);
-          new ml.Marker({ element: el, anchor: "bottom" }).setLngLat([lng, lat]).setPopup(popup).addTo(map);
+          markers.set(p.slug, el);
+          new ml.Marker({ element: el, anchor: "bottom" }).setLngLat([lng, lat]).addTo(map);
         });
         // Arrival framing. Desktop keeps the cinematic 3D tilt on the city centre.
         // Touch screens get a flat view fitted to the pins, so no pin or its label is cut by the map edge.
@@ -186,8 +201,10 @@ export function CityMap({
       mapRef.current?.remove();
       mapRef.current = null;
     });
+    const markers = markersRef.current;
     return () => {
       disposed = true;
+      markers.clear();
       mapRef.current?.remove();
       mapRef.current = null;
     };
@@ -206,8 +223,17 @@ export function CityMap({
     const stop = (e: TouchEvent) => {
       if (pan) e.preventDefault();
     };
+    const onPointerDown = (e: PointerEvent) => {
+      if (!(e.target as Element).closest?.(".cm-mk, .maplibregl-ctrl-group")) {
+        onInteractRef.current?.();
+      }
+    };
     el.addEventListener("touchmove", stop, { passive: false });
-    return () => el.removeEventListener("touchmove", stop);
+    el.addEventListener("pointerdown", onPointerDown, { passive: true });
+    return () => {
+      el.removeEventListener("touchmove", stop);
+      el.removeEventListener("pointerdown", onPointerDown);
+    };
   }, [pan]);
 
   useEffect(() => {
@@ -230,11 +256,17 @@ export function CityMap({
       <p className="cm-title">
         <span>{city.name}</span>
       </p>
-      <button className={`cm-pan ${pan ? "is-on" : ""}`} onClick={() => setPan((v) => !v)} aria-pressed={pan}>
+      <button
+        type="button"
+        className={`cm-pan ${pan ? "is-on" : ""}`}
+        onClick={() => setPan((v) => !v)}
+        aria-pressed={pan}
+      >
         {pan ? <Lock size={15} /> : <Move size={15} />} {pan ? "قفل التحريك" : "تحريك الخريطة"}
       </button>
       {pan && <p className="cm-hint">اسحب بإصبع واحد لتحريك الخريطة · + و − للتكبير</p>}
       <button
+        type="button"
         className={`cm-toggle ${sat ? "is-on" : ""}`}
         onClick={() => setSat((s) => !s)}
         aria-pressed={sat}

@@ -4,7 +4,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import dynamic from "next/dynamic";
-import { ArrowUpLeft, ChevronDown, MapPin, Menu, X } from "lucide-react";
+import { ArrowUpLeft, Compass, MapPin, Menu, X } from "lucide-react";
 import { SA_PROV, SA_VIEW, saProject, saUnproject } from "@/lib/sa-geo";
 import { projectHref, type City, type Project } from "@/lib/projects";
 
@@ -45,9 +45,13 @@ type Props = { cities: City[]; projects: Project[] };
 
 export function ProjectAtlas({ cities, projects }: Props) {
   const [drawer, setDrawer] = useState(false);
-  const [regions, setRegions] = useState(false);
+  const [activeProjectSlug, setActiveProjectSlug] = useState<string | null>(null);
+  const [fluidOpen, setFluidOpen] = useState(false);
   const stage = useRef<HTMLDivElement>(null);
   const mount = useRef<HTMLDivElement>(null);
+  const fluidRef = useRef<HTMLDivElement>(null);
+  const drawerRef = useRef(false);
+  const autoCloseRef = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
   const [mode, setMode] = useState<Mode>("loading");
   const [pct, setPct] = useState(0);
   const [ov, setOv] = useState<Ov | null>(null);
@@ -69,11 +73,44 @@ export function ProjectAtlas({ cities, projects }: Props) {
     cvRef.current = cityView;
   }, [cityView]);
 
+  const cancelAutoClose = useCallback(() => {
+    if (autoCloseRef.current) {
+      clearTimeout(autoCloseRef.current);
+      autoCloseRef.current = undefined;
+    }
+  }, []);
+
+  const scheduleAutoClose = useCallback(() => {
+    cancelAutoClose();
+    if (!drawerRef.current) return;
+    autoCloseRef.current = setTimeout(() => {
+      setDrawer(false);
+      autoCloseRef.current = undefined;
+    }, 3000);
+  }, [cancelAutoClose]);
+
+  useEffect(() => {
+    drawerRef.current = drawer;
+    if (!drawer) cancelAutoClose();
+  }, [drawer, cancelAutoClose]);
+
+  useEffect(() => {
+    if (!fluidOpen) return;
+    const onPointerDown = (e: PointerEvent) => {
+      if (!fluidRef.current?.contains(e.target as Node)) setFluidOpen(false);
+    };
+    document.addEventListener("pointerdown", onPointerDown);
+    return () => document.removeEventListener("pointerdown", onPointerDown);
+  }, [fluidOpen]);
+
   const openCity = useCallback(
     (slug: string) => {
       clearTimeout(loadT.current);
+      cancelAutoClose();
       setSel({ kind: "city", id: slug });
-      setDrawer(true);
+      setActiveProjectSlug(null);
+      setDrawer(false);
+      setFluidOpen(false);
       if (cvRef.current) {
         setCityView(slug);
         return;
@@ -88,7 +125,16 @@ export function ProjectAtlas({ cities, projects }: Props) {
         loadT.current = setTimeout(() => setCityLoad(false), 8000);
       });
     },
-    [cities],
+    [cities, cancelAutoClose],
+  );
+
+  const handleSelectProject = useCallback(
+    (slug: string) => {
+      cancelAutoClose();
+      setActiveProjectSlug(slug);
+      setDrawer(true);
+    },
+    [cancelAutoClose],
   );
 
   const mapReady = useCallback(() => {
@@ -98,27 +144,38 @@ export function ProjectAtlas({ cities, projects }: Props) {
 
   const backToGlobe = useCallback(() => {
     clearTimeout(loadT.current);
+    cancelAutoClose();
     setCityLoad(false);
     setSel(null);
+    setActiveProjectSlug(null);
+    setDrawer(false);
+    setFluidOpen(false);
     if (!cvRef.current) {
-      setDrawer(false);
       return;
     }
     setCityView(null);
     const ms = matchMedia("(prefers-reduced-motion: reduce)").matches ? 10 : 1150;
     flyRef.current(SAUDI.lat, SAUDI.lon, null, ms, true, () => setFlying(false));
-  }, []);
+  }, [cancelAutoClose]);
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
-      if (e.key === "Escape") backToGlobe();
+      if (e.key !== "Escape") return;
+      if (fluidOpen) {
+        setFluidOpen(false);
+      } else if (drawerRef.current) {
+        setDrawer(false);
+      } else if (cvRef.current) {
+        backToGlobe();
+      }
     };
     window.addEventListener("keydown", onKey);
     return () => {
       window.removeEventListener("keydown", onKey);
       clearTimeout(loadT.current);
+      cancelAutoClose();
     };
-  }, [backToGlobe]);
+  }, [backToGlobe, fluidOpen, cancelAutoClose]);
 
   const provCount = useMemo(() => {
     const m: Record<string, number> = {};
@@ -474,7 +531,15 @@ export function ProjectAtlas({ cities, projects }: Props) {
       ? cities.filter((c) => c.slug === sel.id)
       : cities.filter((c) => c.province === sel.id);
   const groups = selCities
-    .map((c) => ({ c, items: projects.filter((p) => p.citySlug === c.slug) }))
+    .map((c) => {
+      const items = projects.filter((p) => p.citySlug === c.slug);
+      const sorted = activeProjectSlug
+        ? [...items].sort((a, b) =>
+            a.slug === activeProjectSlug ? -1 : b.slug === activeProjectSlug ? 1 : 0,
+          )
+        : items;
+      return { c, items: sorted };
+    })
     .filter((g) => g.items.length);
   const shown = groups.reduce((n, g) => n + g.items.length, 0);
   const selName = !sel
@@ -483,6 +548,20 @@ export function ProjectAtlas({ cities, projects }: Props) {
       ? cityOf(sel.id).name
       : (SA_PROV.find((p) => p.id === sel.id)?.name ?? "");
   const activeProv = sel ? (sel.kind === "prov" ? sel.id : cityOf(sel.id).province) : null;
+  const fluidItems = [
+    {
+      id: "all",
+      label: "الكل",
+      count: projects.length,
+      active: !sel,
+    },
+    ...cities.map((c) => ({
+      id: c.slug,
+      label: c.name,
+      count: projects.filter((p) => p.citySlug === c.slug).length,
+      active: sel?.kind === "city" && sel.id === c.slug,
+    })),
+  ];
 
   return (
     <section id="world" className="gl" aria-labelledby="atlas-title">
@@ -506,7 +585,13 @@ export function ProjectAtlas({ cities, projects }: Props) {
         </div>
 
         <div className="gl-stage" ref={stage}>
-          <div className="gl-canvas-wrap" ref={mount} />
+          <div
+            className="gl-canvas-wrap"
+            ref={mount}
+            onPointerDown={() => {
+              if (drawerRef.current) scheduleAutoClose();
+            }}
+          />
 
           <div className={`gl-loader ${mode === "loading" ? "is-on" : ""}`} aria-hidden={mode !== "loading"}>
             <div className="gl-ring">
@@ -530,8 +615,27 @@ export function ProjectAtlas({ cities, projects }: Props) {
               <CityMap
                 city={cityOf(cityView)}
                 projects={projects.filter((p) => p.citySlug === cityView)}
+                activeProjectSlug={activeProjectSlug}
                 onReady={mapReady}
+                onSelectProject={handleSelectProject}
+                onMapInteract={scheduleAutoClose}
               />
+              {!drawer && (
+                <button
+                  type="button"
+                  className="gl-city-projects"
+                  onClick={() => {
+                    cancelAutoClose();
+                    setDrawer(true);
+                  }}
+                  aria-expanded={drawer}
+                  aria-controls="gl-drawer"
+                >
+                  <Menu size={16} aria-hidden="true" />
+                  <span>المشاريع</span>
+                  <b>{shown}</b>
+                </button>
+              )}
             </div>
           )}
 
@@ -647,71 +751,54 @@ export function ProjectAtlas({ cities, projects }: Props) {
             </svg>
           )}
 
-          <div className={`gl-tabs ${mode === "ready" ? "is-on" : ""}`} role="tablist" aria-label="المدن">
-            <button
-              type="button"
-              role="tab"
-              aria-selected={!sel}
-              className={!sel ? "is-on" : ""}
-              onClick={backToGlobe}
-            >
-              الكل
-            </button>
-            {cities.map((c) => (
-              <button
-                type="button"
-                key={c.slug}
-                role="tab"
-                data-city={c.slug}
-                aria-selected={sel?.kind === "city" && sel.id === c.slug}
-                className={sel?.kind === "city" && sel.id === c.slug ? "is-on" : ""}
-                onClick={() => openCity(c.slug)}
-              >
-                {c.name}
-              </button>
-            ))}
-          </div>
-
-          <button
-            type="button"
-            className={`gl-regions-btn ${mode === "ready" && !cityView ? "is-on" : ""}`}
-            aria-expanded={regions}
-            aria-controls="gl-regions"
-            onClick={() => setRegions((v) => !v)}
+          <div
+            ref={fluidRef}
+            className={`gl-fluid ${mode === "ready" ? "is-on" : ""}`}
+            data-expanded={fluidOpen}
           >
-            <MapPin size={15} aria-hidden="true" />
-            <span>المناطق</span>
-            <b>{cities.length}</b>
-            {regions ? <X size={14} aria-hidden="true" /> : <ChevronDown size={14} aria-hidden="true" />}
-          </button>
-          <div id="gl-regions" className={`gl-regions ${regions ? "is-open" : ""}`} aria-hidden={!regions}>
             <button
               type="button"
-              className={!sel ? "is-on" : ""}
-              onClick={() => {
-                backToGlobe();
-                setRegions(false);
-              }}
+              className="gl-fluid-trigger"
+              aria-expanded={fluidOpen}
+              aria-controls="gl-fluid-menu"
+              aria-haspopup="menu"
+              onClick={() => setFluidOpen((v) => !v)}
             >
-              كل المملكة
+              <span className="gl-fluid-icon" aria-hidden="true">
+                <span className="gl-fi-open">
+                  <Compass size={18} />
+                </span>
+                <span className="gl-fi-close">
+                  <X size={18} />
+                </span>
+              </span>
+              <span className="gl-fluid-label">{selName || "الكل"}</span>
+              <b className="gl-fluid-badge">{shown}</b>
             </button>
-            {cities.map((c) => {
-              const n = projects.filter((p) => p.citySlug === c.slug).length;
-              return (
+            <div
+              id="gl-fluid-menu"
+              className="gl-fluid-stack"
+              role="menu"
+              aria-label="المدن والمحافظات"
+              aria-hidden={!fluidOpen}
+            >
+              {fluidItems.map((item, idx) => (
                 <button
+                  key={item.id}
                   type="button"
-                  key={c.slug}
-                  className={sel?.kind === "city" && sel.id === c.slug ? "is-on" : ""}
-                  onClick={() => {
-                    openCity(c.slug);
-                    setRegions(false);
-                  }}
+                  role="menuitemradio"
+                  aria-checked={item.active}
+                  data-city={item.id}
+                  tabIndex={fluidOpen ? 0 : -1}
+                  style={{ "--idx": idx } as React.CSSProperties}
+                  className={`gl-fluid-item ${item.active ? "is-on" : ""}`}
+                  onClick={() => (item.id === "all" ? backToGlobe() : openCity(item.id))}
                 >
-                  <span>{c.name}</span>
-                  <b>{n}</b>
+                  <span>{item.label}</span>
+                  <b>{item.count}</b>
                 </button>
-              );
-            })}
+              ))}
+            </div>
           </div>
 
           <button
@@ -723,22 +810,24 @@ export function ProjectAtlas({ cities, projects }: Props) {
             <span>السعودية</span>
           </button>
 
-          <p className="gl-credit">
-            خريطة الأرض:{" "}
-            <a href="https://www.solarsystemscope.com/textures/" target="_blank" rel="noopener noreferrer">
-              Solar System Scope
-            </a>{" "}
-            (CC BY 4.0)
-          </p>
-
           <aside
             id="gl-drawer"
             className={`gl-panel ${drawer ? "is-open" : ""}`}
             aria-live="polite"
             aria-hidden={!drawer}
+            onPointerDown={cancelAutoClose}
+            onPointerMove={cancelAutoClose}
+            onPointerEnter={cancelAutoClose}
+            onTouchStart={cancelAutoClose}
+            onWheel={cancelAutoClose}
+            onScroll={cancelAutoClose}
+            onFocusCapture={cancelAutoClose}
           >
             <div className="gl-panel-head">
-              <h3>{sel ? `مشاريع ${selName}` : "جميع المشاريع"}</h3>
+              <div className="gl-panel-title">
+                <span className="gl-panel-kicker">{sel ? "مشاريع المدينة" : "محفظة رواسي"}</span>
+                <h3>{sel ? `مشاريع ${selName}` : "جميع المشاريع"}</h3>
+              </div>
               <span className="gl-count">{shown}</span>
               <button
                 type="button"
@@ -752,7 +841,7 @@ export function ProjectAtlas({ cities, projects }: Props) {
             {sel && (
               <button type="button" className="gl-clear" onClick={backToGlobe}>
                 <X size={14} aria-hidden="true" />
-                <span>عرض كل المشاريع</span>
+                <span>العودة لعرض كل المملكة</span>
               </button>
             )}
             <div className="gl-list">
@@ -765,19 +854,28 @@ export function ProjectAtlas({ cities, projects }: Props) {
                     <b>{items.length}</b>
                   </p>
                   <ul>
-                    {items.map((p) => (
-                      <li key={p.slug}>
-                        <Image src={p.image} width={68} height={68} alt="" />
-                        <div>
-                          <strong>{p.title}</strong>
-                          <span>{p.category}</span>
-                        </div>
-                        <Link href={projectHref(p)} className="gl-go" aria-label={`صفحة ${p.title}`}>
-                          <span>عرض المشروع</span>
-                          <ArrowUpLeft size={15} aria-hidden="true" />
-                        </Link>
-                      </li>
-                    ))}
+                    {items.map((p) => {
+                      const isActive = p.slug === activeProjectSlug;
+                      return (
+                        <li key={p.slug} className={isActive ? "is-active" : undefined}>
+                          <div className="gl-card-media">
+                            <Image src={p.image} fill sizes="(max-width: 900px) 92vw, 350px" alt="" />
+                            <span className="gl-card-chip">{p.category}</span>
+                            {isActive && <span className="gl-card-badge">المشروع المحدد</span>}
+                          </div>
+                          <div className="gl-card-body">
+                            <strong>{p.title}</strong>
+                            <span>
+                              {c.name} · {p.type}
+                            </span>
+                            <Link href={projectHref(p)} className="gl-go" aria-label={`صفحة ${p.title}`}>
+                              <span>عرض المشروع</span>
+                              <ArrowUpLeft size={15} aria-hidden="true" />
+                            </Link>
+                          </div>
+                        </li>
+                      );
+                    })}
                   </ul>
                 </div>
               ))}
